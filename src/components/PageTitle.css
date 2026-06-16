@@ -1,0 +1,43 @@
+.page-title {
+  max-width: 360px;
+}
+
+.page-title--right {
+  text-align: right;
+}
+
+.page-title__index {
+  font-family: var(--serif);
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.page-title__zh {
+  font-family: var(--serif);
+  font-size: clamp(26px, 2.4vw, 36px);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.page-title__en {
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-top: 6px;
+}
+
+.page-title__intro {
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--ink-soft);
+  margin-top: 12px;
+}
+
+.page-title--right .page-title__intro {
+  margin-left: auto;
+}

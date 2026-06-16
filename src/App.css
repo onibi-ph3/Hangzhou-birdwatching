@@ -1,0 +1,107 @@
+.app { height: 100vh; overflow: hidden; }
+
+/* ---------- 整页吸附滚动容器 ---------- */
+.snap {
+  --vh: calc(100vh - var(--header-h));
+  position: fixed;
+  top: var(--header-h);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow-y: scroll;
+  overflow-x: hidden;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+}
+
+/* ---------- 滚动淡入 ---------- */
+.scroll-section { opacity: 1; }
+.geo-sec {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.geo-sec.is-seen { opacity: 1; transform: translateY(0); }
+
+/* ---------- Page 1 + 2：左侧滚动 + 右侧粘性地图 ---------- */
+.geo {
+  display: flex;
+  align-items: flex-start;
+  transition: opacity 0.5s ease;
+}
+.geo.is-faded { opacity: 0; }
+
+.geo__scroll {
+  width: 42%;
+  flex-shrink: 0;
+}
+
+.geo-sec {
+  height: var(--vh);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 30px;
+  padding: 40px;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* 让空间类型图占比更大，推荐列表更紧凑 */
+.geo-sec__inner--space { flex: 0 0 auto; }
+.geo-sec__inner--rec { flex: 0 0 auto; }
+
+.geo__map {
+  width: 58%;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  height: var(--vh);
+  padding: 24px 28px 16px;
+}
+
+.geo__title {
+  position: absolute;
+  top: 30px;
+  right: 36px;
+  z-index: 5;
+  animation: fade-in 0.6s ease;
+}
+
+@keyframes fade-in { from { opacity: 0; transform: translateY(-6px); } }
+@keyframes fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ---------- Footer：作为收尾 section ---------- */
+.app__footer {
+  min-height: var(--vh);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 5vw;
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.app__footer-inner { text-align: center; max-width: 760px; }
+.app__footer p { font-size: 13px; color: var(--ink-soft); }
+.app__footer-note { margin-top: 8px; font-size: 12px; }
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 900px) {
+  .snap { scroll-snap-type: y proximity; }
+  .geo { flex-direction: column-reverse; }
+  .geo__map {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: 52vh;
+    z-index: 1;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  .geo__title { position: static; margin-bottom: 8px; }
+  .geo__title .page-title { max-width: none; }
+  .geo__scroll { width: 100%; }
+  .geo-sec { height: auto; min-height: var(--vh); padding: 28px 20px; }
+}

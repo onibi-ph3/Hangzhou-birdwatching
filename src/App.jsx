@@ -1,0 +1,132 @@
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import './App.css'
+
+import Header from './components/Header'
+import PageTitle from './components/PageTitle'
+import ScrollSection from './components/ScrollSection'
+import BirdMap from './components/BirdMap'
+import SpaceTypeChart from './components/SpaceTypeChart'
+import RecommendedPlaces from './components/RecommendedPlaces'
+import BirdTypeComposition from './components/BirdTypeComposition'
+import CommonBirdMatrix from './components/CommonBirdMatrix'
+import Page3 from './components/Page3'
+
+const INITIAL = {
+  activePage: 1,
+  hoveredLocation: null,
+  selectedLocation: null,
+  hoveredSpaceType: null,
+  selectedSpaceType: null,
+  hoveredBirdType: null,
+  selectedBirdType: null,
+  hoveredSpecies: null,
+  selectedSpecies: null,
+}
+
+const PAGES = {
+  1: {
+    index: '01',
+    title: '去哪里观鸟？',
+    en: 'Where to Watch Birds',
+    intro: '基于公开观测记录，探索杭州不同城市空间中的观鸟机会。气泡大小表示观测记录数，颜色表示物种丰富度。',
+  },
+  2: {
+    index: '02',
+    title: '可以看到哪些鸟？',
+    en: 'What Birds Can You See',
+    intro: '从鸟类功能群和常见鸟矩阵理解杭州观鸟体验。不同类型的鸟对应不同空间，也形成不同的观看线索。',
+  },
+  3: {
+    index: '03',
+    title: '什么时候更容易看到鸟？',
+    en: 'When to Watch Birds',
+    intro: '将一年中的记录数、物种数、季节变化与地点差异放在同一画布中，帮助理解杭州观鸟的时间节奏。',
+  },
+}
+
+export default function App() {
+  const [state, setState] = useState(INITIAL)
+  const [mapEntered, setMapEntered] = useState(false)
+
+  useEffect(() => {
+    const t = setTimeout(() => setMapEntered(true), 120)
+    return () => clearTimeout(t)
+  }, [])
+
+  const patch = useCallback((p) => setState((s) => ({ ...s, ...p })), [])
+
+  const actions = useMemo(
+    () => ({
+      setPage: (activePage) => setState((s) => (s.activePage === activePage ? s : { ...s, activePage })),
+      // hover：仅临时高亮
+      hover: (kind, value) => patch({ ['hovered' + kind]: value }),
+      // select：锁定。地点与物种互斥，空间类型 / 功能群独立
+      select: (kind, value) =>
+        setState((s) => {
+          const next = { ...s, ['selected' + kind]: value }
+          if (kind === 'Location' && value) next.selectedSpecies = null
+          if (kind === 'Species' && value) next.selectedLocation = null
+          return next
+        }),
+    }),
+    [patch]
+  )
+
+  const onGeoPage1 = useCallback(() => actions.setPage(1), [actions])
+  const onGeoPage2 = useCallback(() => actions.setPage(2), [actions])
+  const onPage3 = useCallback(() => actions.setPage(3), [actions])
+
+  const titleData = PAGES[state.activePage === 3 ? 2 : state.activePage]
+
+  return (
+    <div className="app">
+      <Header />
+
+      {/* 整页吸附滚动容器：Page1 / Page2 / Page3 / Footer 各为独立 section */}
+      <main className="snap">
+        {/* Page 1 + Page 2 共享同一张地图 */}
+        <div className={`geo ${state.activePage === 3 ? 'is-faded' : ''}`}>
+          <div className="geo__scroll">
+            <ScrollSection scene={1} onActive={onGeoPage1} className="geo-sec">
+              <div className="geo-sec__inner geo-sec__inner--space">
+                <SpaceTypeChart state={state} actions={actions} />
+              </div>
+              <div className="geo-sec__inner geo-sec__inner--rec">
+                <RecommendedPlaces state={state} actions={actions} />
+              </div>
+            </ScrollSection>
+
+            <ScrollSection scene={2} onActive={onGeoPage2} className="geo-sec">
+              <div className="geo-sec__inner">
+                <BirdTypeComposition state={state} actions={actions} />
+              </div>
+              <div className="geo-sec__inner">
+                <CommonBirdMatrix state={state} actions={actions} />
+              </div>
+            </ScrollSection>
+          </div>
+
+          <div className="geo__map">
+            <BirdMap state={state} actions={actions} entered={mapEntered} />
+            <div className="geo__title" key={titleData.index}>
+              <PageTitle {...titleData} />
+            </div>
+          </div>
+        </div>
+
+        {/* Page 3：固定标题 + 4 段图表分屏滚动叙事，无地图 */}
+        <Page3 title={PAGES[3]} active={state.activePage === 3} onActive={onPage3} />
+
+        <footer className="app__footer">
+          <div className="app__footer-inner">
+            <p>杭州观鸟地图 · Hangzhou Birdwatching Map — 数据可视化课程项目 Demo</p>
+            <p className="app__footer-note">
+              占位演示，地图与 Page 1/2 数据来自 <code>src/data/mockData.js</code>；
+              Page 3 时间主题整合自《观鸟时间demo》。数据表达“观鸟机会”与“记录活跃度”，非真实鸟类数量。
+            </p>
+          </div>
+        </footer>
+      </main>
+    </div>
+  )
+}

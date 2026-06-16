@@ -1,0 +1,87 @@
+.space-chart { width: 100%; }
+
+/* 通用信息图表头 */
+.ig-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1.5px solid var(--ink);
+  padding-bottom: 6px;
+  margin-bottom: 4px;
+}
+
+.ig-head__title {
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.ig-legend {
+  display: flex;
+  gap: 14px;
+  font-size: 11px;
+  color: var(--ink-soft);
+  align-items: center;
+}
+.ig-legend span { display: inline-flex; align-items: center; gap: 4px; }
+.ig-legend__rarity { gap: 2px; }
+.sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+
+.ig-axis-note {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--ink-faint);
+  margin-bottom: 8px;
+  padding: 0 2px;
+}
+
+.space-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.space-row {
+  display: grid;
+  grid-template-columns: 1fr 78px 1fr;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 2px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--line);
+  transition: background 0.2s ease, opacity 0.2s ease;
+}
+.space-row:last-child { border-bottom: none; }
+.space-row:hover { background: rgba(62, 134, 184, 0.05); }
+.space-row.is-active { background: rgba(62, 134, 184, 0.09); }
+.space-row.is-dim { opacity: 0.35; }
+
+.space-row__side { display: flex; align-items: center; gap: 6px; }
+.space-row__side.left { justify-content: flex-end; }
+.space-row__side.right { justify-content: flex-start; }
+
+.bar-track { height: 14px; flex: 1; display: flex; }
+.bar-track.left { justify-content: flex-end; }
+
+.bar {
+  height: 100%;
+  transition: width 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.bar.record { background: var(--chart-blue); border-radius: 2px 0 0 2px; }
+.bar.species { display: flex; overflow: hidden; background: #C9E0DA; border-radius: 0 2px 2px 0; }
+.bar.species span { height: 100%; }
+
+.space-row__label {
+  text-align: center;
+  font-size: 12px;
+  color: var(--ink);
+}
+
+.space-row__val {
+  font-size: 11px;
+  color: var(--ink-soft);
+  min-width: 30px;
+}
+.space-row__side.left .space-row__val { text-align: right; }

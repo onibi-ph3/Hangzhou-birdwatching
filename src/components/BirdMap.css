@@ -1,0 +1,117 @@
+.bird-map {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bird-map__svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* 原始观测点入场 */
+.raw-dot { opacity: 0; }
+.bird-map.is-entered .raw-dot { animation: raw-in 0.5s ease-out forwards; }
+@keyframes raw-in { to { opacity: 0.28; } }
+
+/* 地图底图淡入 */
+.map-backdrop { opacity: 0; transition: opacity 0.9s ease; }
+.bird-map.is-entered .map-backdrop { opacity: 1; }
+
+/* 气泡 */
+.bubble { cursor: pointer; opacity: 1; }
+.bird-map.is-entered .bubble {
+  opacity: 0;
+  animation: bubble-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes bubble-in {
+  from { opacity: 0; transform: translateY(6px) scale(0.5); }
+}
+
+.bubble__core,
+.bubble__rec {
+  transition: r 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+.bubble.is-dimmed { opacity: 0.18; }
+.bubble.is-hi .bubble__core { stroke: #1F2925; stroke-width: 1.6; }
+
+.bubble__rec { animation: rec-pulse 2.8s ease-in-out infinite; }
+@keyframes rec-pulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+
+.bubble__label {
+  font-size: 13px;
+  font-weight: 500;
+  fill: #1F2925;
+  font-family: var(--sans);
+  paint-order: stroke;
+  stroke: rgba(255, 255, 255, 0.92);
+  stroke-width: 3px;
+  pointer-events: none;
+}
+
+/* 图例 —— 轻量、无重边框 */
+.map-legend {
+  position: absolute;
+  left: 8px;
+  bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+
+.map-legend__row { display: flex; align-items: center; gap: 8px; }
+
+.map-legend__dots { display: inline-flex; align-items: center; gap: 4px; }
+.map-legend__dots .d { background: #5aa0bd; border-radius: 50%; display: inline-block; }
+.map-legend__dots .d.s { width: 6px; height: 6px; }
+.map-legend__dots .d.m { width: 10px; height: 10px; }
+.map-legend__dots .d.l { width: 15px; height: 15px; }
+
+.map-legend__ramp {
+  width: 40px; height: 8px; border-radius: 999px;
+  background: linear-gradient(90deg, #B8E0DC, #2C7DA0);
+}
+.map-legend__rec {
+  width: 12px; height: 12px; border-radius: 50%;
+  border: 1.6px solid #D9963E;
+}
+.map-legend__raw {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: #3A423D; opacity: 0.3;
+}
+
+/* 选中地点的注释浮层 */
+.map-annot {
+  position: absolute;
+  z-index: 6;
+  width: 178px;
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--accent);
+  padding: 12px 14px;
+  font-size: 12px;
+  box-shadow: 0 6px 22px rgba(31, 41, 37, 0.1);
+  animation: annot-in 0.3s ease;
+}
+@keyframes annot-in { from { opacity: 0; transform-origin: left center; } }
+
+.map-annot__close {
+  position: absolute;
+  top: 6px; right: 8px;
+  border: none; background: none;
+  font-size: 16px; line-height: 1;
+  color: var(--ink-faint); cursor: pointer;
+}
+.map-annot__close:hover { color: var(--ink); }
+
+.map-annot__name { font-family: var(--serif); font-size: 16px; color: var(--ink); padding-right: 14px; }
+.map-annot__tag { font-size: 11px; color: var(--accent); margin: 2px 0 8px; }
+.map-annot__stats { display: flex; gap: 16px; margin-bottom: 8px; }
+.map-annot__stats b { font-size: 16px; color: var(--bubble-deep); margin-right: 3px; }
+.map-annot__row { color: var(--ink-soft); line-height: 1.7; }

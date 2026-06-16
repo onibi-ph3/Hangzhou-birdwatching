@@ -1,0 +1,22 @@
+{
+  "name": "hangzhou-birdwatching-map",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "杭州观鸟地图 / Hangzhou Birdwatching Map — interactive data-vis demo (mock data)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "d3": "^7.9.0",
+    "d3-sankey": "^0.12.3",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^5.4.10"
+  }
+}

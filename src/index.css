@@ -1,0 +1,87 @@
+:root {
+  /* 背景 / 文字 */
+  --bg: #F7F7F4;
+  --bg-alt: #FAFAF7;
+  --paper: #FFFFFF;
+  --ink: #1F2925;
+  --ink-soft: #6F7772;
+  --ink-faint: #9AA09B;
+
+  /* 地图 */
+  --map-line: #D6D8D4;
+  --water: #BFDCEB;
+  --green: #DDEAD8;
+  --bubble-light: #B8E0DC;
+  --bubble-deep: #2C7DA0;
+  --accent: #D9963E;
+
+  /* 图表 */
+  --chart-blue: #3E86B8;
+  --chart-green: #6DAF92;
+  --line: #E1E1DC;
+
+  --header-h: 64px;
+
+  --serif: 'Songti SC', 'STSong', 'Noto Serif SC', 'Source Han Serif SC',
+    'Source Han Serif CN', SimSun, 'Times New Roman', serif;
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', Roboto, Helvetica, Arial, sans-serif;
+
+  font-family: var(--sans);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+h1, h2, h3, h4 {
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+button {
+  font-family: inherit;
+}
+
+ol, ul {
+  list-style: none;
+}
+
+code {
+  font-family: 'SF Mono', ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  background: rgba(31, 41, 37, 0.05);
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+/* 细滚动条 */
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-thumb {
+  background: #dad7cd;
+  border-radius: 999px;
+  border: 3px solid var(--bg);
+}
+::-webkit-scrollbar-thumb:hover { background: #c9c6ba; }
+
+/* 数字 / 英文用紧凑无衬线观感 */
+.num {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}

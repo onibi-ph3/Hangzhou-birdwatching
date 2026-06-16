@@ -1,0 +1,52 @@
+.bw-tooltip {
+  position: fixed;
+  z-index: 1000;
+  transform: translate(14px, 14px);
+  pointer-events: none;
+  max-width: 240px;
+  padding: 10px 12px;
+  background: rgba(36, 48, 43, 0.94);
+  color: #f4f2ec;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  box-shadow: 0 8px 24px rgba(36, 48, 43, 0.28);
+  backdrop-filter: blur(4px);
+  animation: bw-tip-in 140ms ease-out;
+}
+
+@keyframes bw-tip-in {
+  from {
+    opacity: 0;
+    transform: translate(14px, 18px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(14px, 14px);
+  }
+}
+
+.bw-tooltip__title {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.bw-tooltip__sci {
+  font-size: 11px;
+  font-style: italic;
+  color: #b9bfb9;
+  margin-bottom: 6px;
+}
+
+.bw-tooltip__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: #cdd3cd;
+}
+
+.bw-tooltip__row strong {
+  color: #f4f2ec;
+  font-weight: 600;
+}
