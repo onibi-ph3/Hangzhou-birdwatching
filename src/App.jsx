@@ -15,6 +15,8 @@ const INITIAL = {
   activePage: 1,
   hoveredLocation: null,
   selectedLocation: null,
+  selectedPlaceId: null,
+  selectedBirdGroup: null,
   hoveredSpaceType: null,
   selectedSpaceType: null,
   hoveredBirdType: null,
@@ -28,19 +30,19 @@ const PAGES = {
     index: '01',
     title: '去哪里观鸟？',
     en: 'Where to Watch Birds',
-    intro: '基于公开观测记录，探索杭州不同城市空间中的观鸟机会。气泡大小表示观测记录数，颜色表示物种丰富度。',
+    intro: ['基于公开观测记录，探索杭州不同城市空间中的观鸟机会。', '气泡大小表示观测记录数，颜色表示物种丰富度。'],
   },
   2: {
     index: '02',
     title: '可以看到哪些鸟？',
     en: 'What Birds Can You See',
-    intro: '从鸟类功能群和常见鸟矩阵理解杭州观鸟体验。不同类型的鸟对应不同空间，也形成不同的观看线索。',
+    intro: ['从鸟类生态群和常见鸟矩阵理解杭州观鸟体验。', '不同类型的鸟对应不同空间，也形成不同的观看线索。'],
   },
   3: {
     index: '03',
     title: '什么时候更容易看到鸟？',
     en: 'When to Watch Birds',
-    intro: '将一年中的记录数、物种数、季节变化与地点差异放在同一画布中，帮助理解杭州观鸟的时间节奏。',
+    intro: ['将一年中的记录数、物种数、季节变化与地点差异放在同一画布中。', '帮助理解杭州观鸟的时间节奏。'],
   },
 }
 
@@ -64,8 +66,28 @@ export default function App() {
       select: (kind, value) =>
         setState((s) => {
           const next = { ...s, ['selected' + kind]: value }
-          if (kind === 'Location' && value) next.selectedSpecies = null
+          if (kind === 'Location' && value) {
+            next.selectedSpecies = null
+            if (s.activePage === 2) next.selectedPlaceId = value
+          }
+          if (kind === 'PlaceId') {
+            next.selectedPlaceId = value
+            next.selectedLocation = value
+            next.selectedSpecies = null
+          }
+          if (kind === 'BirdGroup') {
+            next.selectedBirdGroup = value
+            next.selectedSpecies = null
+          }
           if (kind === 'Species' && value) next.selectedLocation = null
+          if (kind === 'Species' && value) {
+            next.selectedBirdType = null
+            next.hoveredBirdType = null
+          }
+          if (kind === 'BirdType' && value) {
+            next.selectedSpecies = null
+            next.hoveredSpecies = null
+          }
           return next
         }),
     }),
@@ -75,12 +97,23 @@ export default function App() {
   const onGeoPage1 = useCallback(() => actions.setPage(1), [actions])
   const onGeoPage2 = useCallback(() => actions.setPage(2), [actions])
   const onPage3 = useCallback(() => actions.setPage(3), [actions])
+  const onHeaderPage = useCallback(
+    (page) => {
+      actions.setPage(page)
+      const target =
+        page === 3
+          ? document.querySelector('.page3')
+          : document.querySelector(`.scroll-section[data-scene="${page}"]`)
+      target?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    },
+    [actions]
+  )
 
   const titleData = PAGES[state.activePage === 3 ? 2 : state.activePage]
 
   return (
     <div className="app">
-      <Header />
+      <Header activePage={state.activePage} onSelectPage={onHeaderPage} />
 
       {/* 整页吸附滚动容器：Page1 / Page2 / Page3 / Footer 各为独立 section */}
       <main className="snap">
@@ -101,15 +134,19 @@ export default function App() {
                 <BirdTypeComposition state={state} actions={actions} />
               </div>
               <div className="geo-sec__inner">
-                <CommonBirdMatrix state={state} actions={actions} />
+                <CommonBirdMatrix state={state} actions={actions} active={state.activePage === 2} />
               </div>
             </ScrollSection>
           </div>
 
-          <div className="geo__map">
-            <BirdMap state={state} actions={actions} entered={mapEntered} />
-            <div className="geo__title" key={titleData.index}>
+          <div className="geo__map right-panel">
+            <div className="geo__title section-intro" key={titleData.index}>
               <PageTitle {...titleData} />
+            </div>
+            <div className="map-section">
+              <div className="map-wrapper">
+                <BirdMap state={state} actions={actions} entered={mapEntered} />
+              </div>
             </div>
           </div>
         </div>

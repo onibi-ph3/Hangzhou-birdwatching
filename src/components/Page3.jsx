@@ -56,22 +56,20 @@ export default function Page3({ title, active, onActive }) {
   return (
     <section className={`page3 ${active ? 'is-active' : ''}`}>
       <div className="page3__pin">
-        {/* 左侧 step 导轨 */}
-        <nav className="page3__rail" aria-label="时间分析步骤">
-          {STEPS.map((s, i) => (
-            <button
-              key={s.n}
-              className={`p3-step ${step === i + 1 ? 'is-on' : ''}`}
-              onClick={() => goToStep(i + 1)}
-            >
-              <span className="p3-step__n">{s.n}</span>
-              <span className="p3-step__label">{s.label}</span>
-            </button>
-          ))}
-        </nav>
-
         <div className="page3__main">
           <div className="page3__bar">
+            <nav className="page3__rail" aria-label="时间分析步骤">
+              {STEPS.map((s, i) => (
+                <button
+                  key={s.n}
+                  className={`p3-step ${step === i + 1 ? 'is-on' : ''}`}
+                  onClick={() => goToStep(i + 1)}
+                >
+                  <span className="p3-step__n">{s.n}</span>
+                  <span className="p3-step__label">{s.label}</span>
+                </button>
+              ))}
+            </nav>
             <PageTitle {...title} />
           </div>
           <div className="page3__stage">

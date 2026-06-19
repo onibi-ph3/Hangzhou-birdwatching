@@ -33,9 +33,12 @@ export default function SpaceTypeChart({ state, actions }) {
   return (
     <section className="space-chart" onMouseMove={(e) => setTip((t) => (t.visible ? { ...t, x: e.clientX, y: e.clientY } : t))}>
       <div className="ig-head">
-        <h3 className="ig-head__title">空间类型比较</h3>
+        <div className="section-title-deco">
+          <h3 className="ig-head__title">空间类型比较</h3>
+          <span aria-hidden="true">Space Type Comparison</span>
+        </div>
         <div className="ig-legend">
-          <span><i className="sw" style={{ background: 'var(--chart-blue)' }} />记录数</span>
+          <span><i className="sw" style={{ background: 'var(--chart-record)' }} />记录数</span>
           <span className="ig-legend__rarity">
             物种数
             {RARITY_COLORS.map((c, i) => (

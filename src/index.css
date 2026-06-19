@@ -1,26 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Ms+Madi&display=swap');
+
 :root {
-  /* 背景 / 文字 */
-  --bg: #F7F7F4;
-  --bg-alt: #FAFAF7;
+  /* 基础视觉色：背景、纸张、文字、分割线 */
+  --bg: #FCFCF8;
+  --bg-alt: #FDFDF9;
   --paper: #FFFFFF;
-  --ink: #1F2925;
-  --ink-soft: #6F7772;
-  --ink-faint: #9AA09B;
 
-  /* 地图 */
-  --map-line: #D6D8D4;
-  --water: #BFDCEB;
-  --green: #DDEAD8;
-  --bubble-light: #B8E0DC;
-  --bubble-deep: #2C7DA0;
-  --accent: #D9963E;
+  --ink: #21452E;
+  --ink-soft: #687567;
+  --ink-faint: #9BA79A;
+  --line: #DDE3D1;
 
-  /* 图表 */
-  --chart-blue: #3E86B8;
-  --chart-green: #6DAF92;
-  --line: #E1E1DC;
+  /* 主色：参考图中的明亮生命力绿色 */
+  --primary: #7EA94E;
+  --primary-deep: #5F8838;
+  --primary-soft: #DDEBC8;
+  --primary-pale: #F1F7E7;
+
+  /* 地图环境色：只用于水域、绿地、地图边线 */
+  --map-line: #D7DDCC;
+  --map-water: #A9DDE8;
+  --map-green: #DDEFB6;
+
+  /* 数据与分类色：记录数、物种数、强调状态 */
+  --chart-record: #6BAEA2;
+  --chart-record-soft: #D9EEE7;
+  --chart-species: #7EA94E;
+  --chart-species-soft: #DDEBC8;
+  --progress-track: #DDE1D6;
+  --row-hover: rgba(107, 174, 162, 0.12);
+  --row-active: rgba(107, 174, 162, 0.18);
+  --bubble-light: #B9E7D6;
+  --bubble-deep: #3BA89A;
+  --accent: #F08FA3;
+  --accent-warm: #E7B84F;
 
   --header-h: 64px;
+  --page-max: 1440px;
+  --page-pad: 48px;
+  --main-col-left: 520px;
+  --main-col-gap: 72px;
+
+  --text-main: var(--ink);
+  --text-sub: var(--ink-soft);
+  --line-soft: var(--line);
+  --font-title-cn: 30px;
+  --font-section-title: 18px;
+  --font-body: 14px;
+  --font-small: 12px;
+
+  --paper-grid:
+    linear-gradient(rgba(33, 69, 46, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(33, 69, 46, 0.035) 1px, transparent 1px),
+    url('./imports/UI/background.png');
+  --paper-grid-size: 28px 28px, 28px 28px, 28px 28px;
 
   --serif: 'Songti SC', 'STSong', 'Noto Serif SC', 'Source Han Serif SC',
     'Source Han Serif CN', SimSun, 'Times New Roman', serif;
@@ -35,6 +68,41 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+.section-title-deco {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  margin-bottom: -2px;
+}
+
+.section-title-deco h3 {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: var(--font-section-title);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.section-title-deco span {
+  position: absolute;
+  z-index: 1;
+  left: calc(100% - 54px);
+  top: 50%;
+  transform: translateY(-52%);
+  font-family: "Ms Madi", cursive;
+  font-size: 42px;
+  font-weight: 400;
+  line-height: 1;
+  color: #87A85A;
+  opacity: 0.28;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -46,6 +114,7 @@ html {
 }
 
 body {
+  min-width: 0;
   background: var(--bg);
   color: var(--ink);
 }

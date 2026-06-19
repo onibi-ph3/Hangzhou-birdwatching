@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import * as d3 from 'd3'
 import { sankey as d3sankey, sankeyLinkHorizontal } from 'd3-sankey'
 import './TimeDashboard.css'
+import { BIRD_TYPES, MONTH_COLORS, SEASONS, monthToSeason } from '../data/mockData'
+import paperTexture from '../imports/UI/background.png'
 
 /**
  * TimeDashboard —— Page 3「什么时候更容易看到鸟」
@@ -13,12 +15,43 @@ import './TimeDashboard.css'
  * 数据与交互逻辑保持一致，仅重排为同一页 dashboard 并改为本站白底青蓝绿配色。
  */
 
-/* ===== 配色（本站化）===== */
-const C_BLUE = '#2C7DA0'
-const C_ACCENT = '#D9963E'
-const C_INK = '#1F2925'
-const C_GRID = '#ECEBE5'
-const SEASON_C = { 春: '#6DAF92', 夏: '#E0B05A', 秋: '#D9963E', 冬: '#3E86B8' }
+/* ===== 配色：按数据含义引用全站 token / birdGroupStyle ===== */
+const C_RECORD = 'var(--chart-record)'
+const C_SPECIES = 'var(--chart-species)'
+const C_ACCENT = 'var(--accent)'
+const C_INK = 'var(--ink)'
+const C_SOFT = 'var(--ink-soft)'
+const C_FAINT = 'var(--ink-faint)'
+const C_GRID = 'var(--line)'
+const C_PAPER = 'var(--paper)'
+const C_BG_ALT = 'var(--bg-alt)'
+const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim()
+const LOCATION_COLORS = {
+  xixi: C_RECORD,
+  xihu: C_SPECIES,
+  qiantang: C_ACCENT,
+  liangzhu: C_INK,
+}
+const GUILD_COLORS = {
+  游禽: BIRD_TYPES.waterfowl.color,
+  涉禽: BIRD_TYPES.wading.color,
+  陆禽: BIRD_TYPES.landbird.color,
+  猛禽: BIRD_TYPES.raptor.color,
+  攀禽: BIRD_TYPES.climbing.color,
+  鸣禽: BIRD_TYPES.songbird.color,
+}
+const SEASON_COLORS = {
+  春季: '#7EA94E',
+  夏季: '#4FA6A0',
+  秋季: '#D9A84A',
+  冬季: '#6F8FBF',
+}
+const RESIDENCE_COLORS = {
+  留鸟: '#6BAEA2',
+  夏候鸟: '#9BB567',
+  冬候鸟: '#E58A9D',
+  旅鸟: '#2F5438',
+}
 
 /* ===== 数据（来自同学 demo，原样保留）===== */
 const M = ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月']
@@ -29,12 +62,20 @@ const dRose = M.map((m, i) => ({ m, i, r: RR[i], s: SS[i], b: BIRDS_BY_M[i] }))
 const dDual = M.map((m, i) => ({ m, r: RR[i], s: SS[i] }))
 const dStack = M.map((m, i) => ({ m, 留鸟: [210, 195, 250, 280, 260, 240, 230, 215, 250, 245, 235, 225][i], 夏候鸟: [20, 18, 95, 140, 130, 60, 35, 28, 45, 38, 25, 20][i], 冬候鸟: [80, 55, 25, 15, 20, 15, 20, 22, 70, 78, 80, 85][i], 旅鸟: [10, 12, 80, 85, 70, 45, 25, 25, 45, 19, 10, 10][i] }))
 const dPara = {
-  xixi: { n: '西溪湿地', c: '#6DAF92', v: [45, 38, 72, 85, 78, 62, 55, 48, 68, 58, 52, 48] },
-  xihu: { n: '西湖', c: '#3E86B8', v: [85, 78, 95, 110, 105, 88, 75, 72, 92, 85, 80, 78] },
-  qiantang: { n: '钱塘江', c: '#9B7BB0', v: [55, 48, 82, 95, 88, 68, 58, 52, 78, 72, 65, 58] },
-  liangzhu: { n: '良渚遗址', c: '#D9763E', v: [35, 32, 58, 68, 62, 48, 42, 38, 52, 48, 42, 38] },
+  xixi: { n: '西溪湿地', c: LOCATION_COLORS.xixi, v: [45, 38, 72, 85, 78, 62, 55, 48, 68, 58, 52, 48] },
+  xihu: { n: '西湖', c: LOCATION_COLORS.xihu, v: [85, 78, 95, 110, 105, 88, 75, 72, 92, 85, 80, 78] },
+  qiantang: { n: '钱塘江', c: LOCATION_COLORS.qiantang, v: [55, 48, 82, 95, 88, 68, 58, 52, 78, 72, 65, 58] },
+  liangzhu: { n: '良渚遗址', c: LOCATION_COLORS.liangzhu, v: [35, 32, 58, 68, 62, 48, 42, 38, 52, 48, 42, 38] },
 }
-const dGuild = M.map((m, i) => ({ m, 水鸟: [55, 52, 78, 85, 82, 68, 62, 58, 75, 70, 65, 58][i], 林鸟: [45, 42, 62, 72, 68, 58, 52, 48, 58, 55, 50, 48][i], 猛禽: [12, 10, 22, 28, 25, 18, 15, 12, 20, 18, 15, 12][i], 涉禽: [28, 25, 45, 52, 48, 35, 30, 28, 42, 38, 32, 28][i], 城市常见鸟: [85, 82, 95, 98, 92, 88, 85, 82, 90, 88, 86, 82][i] }))
+const dGuild = M.map((m, i) => ({
+  m,
+  游禽: [55, 52, 78, 85, 82, 68, 62, 58, 75, 70, 65, 58][i],
+  涉禽: [28, 25, 45, 52, 48, 35, 30, 28, 42, 38, 32, 28][i],
+  陆禽: [22, 20, 30, 34, 32, 26, 24, 22, 28, 26, 24, 22][i],
+  猛禽: [12, 10, 22, 28, 25, 18, 15, 12, 20, 18, 15, 12][i],
+  攀禽: [18, 16, 36, 44, 40, 30, 24, 20, 28, 24, 20, 18][i],
+  鸣禽: [85, 82, 95, 98, 92, 88, 85, 82, 90, 88, 86, 82][i],
+}))
 const dChord = [[0, 85, 62, 45], [88, 0, 38, 72], [58, 42, 0, 55], [48, 78, 65, 0]]
 const dHeatData = [
   { name: '麻雀', type: '留鸟', vals: [82, 85, 88, 85, 88, 92, 92, 95, 96, 94, 91, 89, 87, 86, 84, 85, 84, 82, 80, 82, 84, 85, 87, 86, 84, 82, 80, 79, 78, 77, 78, 80, 82, 83, 84, 85] },
@@ -65,7 +106,7 @@ const ADV = [
   '年末深冬，适合总结全年。留鸟与冬候鸟共存，节奏舒缓。',
 ]
 const seN = ['冬', '冬', '春', '春', '春', '夏', '夏', '夏', '秋', '秋', '秋', '冬']
-const sC = (i) => SEASON_C[seN[i]]
+const sC = (i) => MONTH_COLORS[i + 1]
 
 export default function TimeDashboard({ active = false, step = 1 }) {
   const refs = {
@@ -104,16 +145,16 @@ export default function TimeDashboard({ active = false, step = 1 }) {
     const arcs = pie(dRose)
     rings.forEach((v) => {
       svg.append('circle').attr('cx', cx).attr('cy', cy).attr('r', rs(v)).attr('fill', 'none').attr('stroke', C_GRID).attr('stroke-dasharray', '3,3')
-      svg.append('text').attr('x', cx + 5).attr('y', cy - rs(v) + 4).style('font-size', '9px').style('fill', '#bbb').text(v)
+      svg.append('text').attr('x', cx + 5).attr('y', cy - rs(v) + 4).style('font-size', '9px').style('fill', C_FAINT).text(v)
     })
     const g = svg.append('g').attr('transform', `translate(${cx},${cy})`)
     g.selectAll('path').data(arcs).enter().append('path')
-      .attr('fill', (d) => sC(d.data.i)).attr('stroke', '#fff').attr('stroke-width', 1.5).attr('opacity', 0.85)
+      .attr('fill', (d) => sC(d.data.i)).attr('stroke', C_PAPER).attr('stroke-width', 1.5).attr('opacity', 0.85)
       .transition().duration(750).delay((d, i) => i * 45).ease(d3.easeCubicOut)
       .attrTween('d', function (d) { const it = d3.interpolate(0, rs(d.data[key])); return (t) => d3.arc().innerRadius(0).outerRadius(it(t)).startAngle(d.startAngle).endAngle(d.endAngle)() })
     g.selectAll('path').on('mouseover', function (ev, d) { d3.select(this).attr('opacity', 1).attr('stroke', C_INK).attr('stroke-width', 2.5); show(ev, `<strong>${d.data.m} (${seN[d.data.i]})</strong><br>记录数:${d.data.r} 物种数:${d.data.s}<br>代表鸟:${d.data.b.join('、')}`) })
-      .on('mousemove', moveTip).on('mouseout', function () { d3.select(this).attr('opacity', 0.85).attr('stroke', '#fff').attr('stroke-width', 1.5); hide() })
-    g.selectAll('.rl').data(arcs).enter().append('text').attr('transform', (d) => { const a = (d.startAngle + d.endAngle) / 2; const r = rs(d.data[key]) + 16; return `translate(${Math.cos(a - Math.PI / 2) * r},${Math.sin(a - Math.PI / 2) * r})` }).attr('text-anchor', 'middle').attr('dy', '.35em').style('font-size', '10px').style('font-weight', '600').style('fill', '#666').text((d) => d.data.m.replace('月', ''))
+      .on('mousemove', moveTip).on('mouseout', function () { d3.select(this).attr('opacity', 0.85).attr('stroke', C_PAPER).attr('stroke-width', 1.5); hide() })
+    g.selectAll('.rl').data(arcs).enter().append('text').attr('transform', (d) => { const a = (d.startAngle + d.endAngle) / 2; const r = rs(d.data[key]) + 16; return `translate(${Math.cos(a - Math.PI / 2) * r},${Math.sin(a - Math.PI / 2) * r})` }).attr('text-anchor', 'middle').attr('dy', '.35em').style('font-size', '10px').style('font-weight', '600').style('fill', C_SOFT).text((d) => d.data.m.replace('月', ''))
   }
   const r1 = () => { renderRose(refs.c1r, 'r', [100, 200, 300, 400, 500]); renderRose(refs.c1s, 's', [50, 70, 90, 110, 130]) }
 
@@ -131,29 +172,29 @@ export default function TimeDashboard({ active = false, step = 1 }) {
     const x = d3.scalePoint().domain(M).range([0, iw])
     const y = d3.scaleLinear().domain([0, d3.max(dDual, (d) => Math.max(d.r, d.s))]).nice().range([ih, 0])
     g.selectAll('.gl').data(y.ticks(5)).enter().append('line').attr('stroke', C_GRID).attr('stroke-dasharray', '2,2').attr('x1', 0).attr('x2', iw).attr('y1', (d) => y(d)).attr('y2', (d) => y(d))
-    g.append('path').datum(dDual).attr('d', d3.area().x((d) => x(d.m)).y0((d) => y(d.s)).y1((d) => y(d.r)).curve(d3.curveMonotoneX)).attr('fill', C_BLUE).attr('opacity', 0.12)
-    g.append('path').datum(dDual).attr('d', d3.line().x((d) => x(d.m)).y((d) => y(d.r)).curve(d3.curveMonotoneX)).attr('fill', 'none').attr('stroke', C_BLUE).attr('stroke-width', 2.4)
-    g.selectAll('.dr').data(dDual).enter().append('circle').attr('cx', (d) => x(d.m)).attr('cy', (d) => y(d.r)).attr('r', 3.5).attr('fill', '#fff').attr('stroke', C_BLUE).attr('stroke-width', 2).on('mouseover', function (ev, d) { d3.select(this).attr('r', 5.5); show(ev, `<strong>${d.m}</strong><br>记录数:${d.r}`) }).on('mousemove', moveTip).on('mouseout', function () { d3.select(this).attr('r', 3.5); hide() })
-    g.append('path').datum(dDual).attr('d', d3.line().x((d) => x(d.m)).y((d) => y(d.s)).curve(d3.curveMonotoneX)).attr('fill', 'none').attr('stroke', C_ACCENT).attr('stroke-width', 2).attr('stroke-dasharray', '5,4')
-    g.selectAll('.ds').data(dDual).enter().append('circle').attr('cx', (d) => x(d.m)).attr('cy', (d) => y(d.s)).attr('r', 3.5).attr('fill', '#fff').attr('stroke', C_ACCENT).attr('stroke-width', 2).on('mouseover', function (ev, d) { d3.select(this).attr('r', 5.5); show(ev, `<strong>${d.m}</strong><br>物种数:${d.s}`) }).on('mousemove', moveTip).on('mouseout', function () { d3.select(this).attr('r', 3.5); hide() })
+    g.append('path').datum(dDual).attr('d', d3.area().x((d) => x(d.m)).y0((d) => y(d.s)).y1((d) => y(d.r)).curve(d3.curveMonotoneX)).attr('fill', C_RECORD).attr('opacity', 0.12)
+    g.append('path').datum(dDual).attr('d', d3.line().x((d) => x(d.m)).y((d) => y(d.r)).curve(d3.curveMonotoneX)).attr('fill', 'none').attr('stroke', C_RECORD).attr('stroke-width', 2.4)
+    g.selectAll('.dr').data(dDual).enter().append('circle').attr('cx', (d) => x(d.m)).attr('cy', (d) => y(d.r)).attr('r', 3.5).attr('fill', C_PAPER).attr('stroke', C_RECORD).attr('stroke-width', 2).on('mouseover', function (ev, d) { d3.select(this).attr('r', 5.5); show(ev, `<strong>${d.m}</strong><br>记录数:${d.r}`) }).on('mousemove', moveTip).on('mouseout', function () { d3.select(this).attr('r', 3.5); hide() })
+    g.append('path').datum(dDual).attr('d', d3.line().x((d) => x(d.m)).y((d) => y(d.s)).curve(d3.curveMonotoneX)).attr('fill', 'none').attr('stroke', C_SPECIES).attr('stroke-width', 2).attr('stroke-dasharray', '5,4')
+    g.selectAll('.ds').data(dDual).enter().append('circle').attr('cx', (d) => x(d.m)).attr('cy', (d) => y(d.s)).attr('r', 3.5).attr('fill', C_PAPER).attr('stroke', C_SPECIES).attr('stroke-width', 2).on('mouseover', function (ev, d) { d3.select(this).attr('r', 5.5); show(ev, `<strong>${d.m}</strong><br>物种数:${d.s}`) }).on('mousemove', moveTip).on('mouseout', function () { d3.select(this).attr('r', 3.5); hide() })
     g.append('g').attr('transform', `translate(0,${ih})`).call(d3.axisBottom(x).tickSize(0)).select('.domain').remove()
     g.append('g').call(d3.axisLeft(y).ticks(5).tickSize(0)).select('.domain').remove()
-    g.selectAll('.tick text').style('font-size', '10px').style('fill', '#999')
+    g.selectAll('.tick text').style('font-size', '10px').style('fill', C_FAINT)
     const leg = g.append('g').attr('transform', `translate(${iw + 16},14)`)
-    leg.append('line').attr('x2', 20).attr('stroke', C_BLUE).attr('stroke-width', 2.4); leg.append('text').attr('x', 26).attr('y', 4).style('font-size', '11px').style('fill', '#666').text('记录数')
-    leg.append('line').attr('y1', 18).attr('y2', 18).attr('x2', 20).attr('stroke', C_ACCENT).attr('stroke-width', 2).attr('stroke-dasharray', '5,4'); leg.append('text').attr('x', 26).attr('y', 22).style('font-size', '11px').style('fill', '#666').text('物种数')
+    leg.append('line').attr('x2', 20).attr('stroke', C_RECORD).attr('stroke-width', 2.4); leg.append('text').attr('x', 26).attr('y', 4).style('font-size', '11px').style('fill', C_SOFT).text('记录数')
+    leg.append('line').attr('y1', 18).attr('y2', 18).attr('x2', 20).attr('stroke', C_SPECIES).attr('stroke-width', 2).attr('stroke-dasharray', '5,4'); leg.append('text').attr('x', 26).attr('y', 22).style('font-size', '11px').style('fill', C_SOFT).text('物种数')
   }
   function renderDualCal(c, w) {
     const cell = 22, pad = 3, rows = 5, gap = 38
     const calH = rows * (cell + pad) + 22, H = calH * 2 + gap + 24
     const svg = c.append('svg').attr('width', w).attr('height', H)
-    const cR = d3.scaleSequential(d3.interpolateBlues).domain([d3.min(RR) * 0.2, d3.max(RR)])
-    const cS = d3.scaleSequential(d3.interpolateOranges).domain([d3.min(SS) * 0.5, d3.max(SS)])
+    const cR = d3.scaleSequential(d3.interpolateRgb(cssVar('--paper'), cssVar('--chart-record'))).domain([d3.min(RR) * 0.2, d3.max(RR)])
+    const cS = d3.scaleSequential(d3.interpolateRgb(cssVar('--paper'), cssVar('--chart-species'))).domain([d3.min(SS) * 0.5, d3.max(SS)])
     const drawCal = (gy, label, key, scale, unit) => {
       const g = svg.append('g').attr('transform', `translate(48,${gy})`)
-      g.append('text').attr('x', -40).attr('y', -10).style('font-size', '11px').style('fill', '#666').style('font-weight', '700').text(label)
+      g.append('text').attr('x', -40).attr('y', -10).style('font-size', '11px').style('fill', C_SOFT).style('font-weight', '700').text(label)
       M.forEach((m, mi) => {
-        g.append('text').attr('x', mi * (cell + pad) + cell / 2).attr('y', -6).attr('text-anchor', 'middle').style('font-size', '9px').style('fill', '#999').style('font-weight', '700').text(mi + 1)
+        g.append('text').attr('x', mi * (cell + pad) + cell / 2).attr('y', -6).attr('text-anchor', 'middle').style('font-size', '9px').style('fill', C_FAINT).style('font-weight', '700').text(mi + 1)
         for (let wi = 0; wi < 5; wi++) {
           const v = dRose[mi][key] * (0.2 + wi * 0.16 + (mi * 7 + wi * 13) % 10 / 100)
           g.append('rect').attr('x', mi * (cell + pad)).attr('y', wi * (cell + pad)).attr('width', cell).attr('height', cell).attr('rx', 3).attr('fill', scale(v))
@@ -180,34 +221,123 @@ export default function TimeDashboard({ active = false, step = 1 }) {
     const x = d3.scaleBand().domain(M).range([0, iw]).padding(0.3)
     const keys = ['留鸟', '夏候鸟', '冬候鸟', '旅鸟']
     const y = d3.scaleLinear().domain([0, d3.max(dStack, (d) => keys.reduce((s, k) => s + d[k], 0))]).nice().range([ih, 0])
-    const color = d3.scaleOrdinal().domain(keys).range(['#9CC2DA', '#A9D2BE', '#E6C68A', '#C9A9D0'])
+    const color = d3.scaleOrdinal()
+      .domain(keys)
+      .range(keys.map((k) => RESIDENCE_COLORS[k]))
     const series = d3.stack().keys(keys)(dStack)
     g.selectAll('.gl').data(y.ticks(5)).enter().append('line').attr('stroke', C_GRID).attr('stroke-dasharray', '3,3').attr('x1', 0).attr('x2', iw).attr('y1', (d) => y(d)).attr('y2', (d) => y(d))
     series.forEach((s, si) => {
       g.selectAll('.b' + si).data(s).enter().append('rect')
         .attr('x', (d) => x(d.data.m)).attr('y', ih).attr('width', x.bandwidth()).attr('height', 0).attr('fill', color(s.key)).attr('rx', 2).style('cursor', 'pointer')
-        .on('mouseover', function (ev, d) { const total = keys.reduce((sum, k) => sum + d.data[k], 0); const rows = keys.map((k) => `<span style="color:${k === s.key ? '#fff' : '#bbb'}">${k}</span> <b>${d.data[k]}</b>`).join('<br>'); show(ev, `<strong>${d.data.m}</strong><br>${rows}<br>总计 ${total}`) })
+        .on('mouseover', function (ev, d) { const total = keys.reduce((sum, k) => sum + d.data[k], 0); const rows = keys.map((k) => `<span>${k}</span> <b>${d.data[k]}</b>`).join('<br>'); show(ev, `<strong>${d.data.m}</strong><br>${rows}<br>总计 ${total}`) })
         .on('mousemove', moveTip).on('mouseout', hide)
         .transition().duration(650).delay(si * 150).ease(d3.easeCubicOut).attr('y', (d) => y(d[1])).attr('height', (d) => y(d[0]) - y(d[1]))
     })
     g.append('g').attr('transform', `translate(0,${ih})`).call(d3.axisBottom(x).tickSize(0)).select('.domain').remove()
     g.append('g').call(d3.axisLeft(y).ticks(5).tickSize(0)).select('.domain').remove()
-    g.selectAll('.tick text').style('font-size', '10px').style('fill', '#999')
+    g.selectAll('.tick text').style('font-size', '10px').style('fill', C_FAINT)
     const leg = d3.select(refs.c3leg.current)
     keys.forEach((k) => { const it = leg.append('span'); it.append('i').style('background', color(k)); it.append('em').text(k) })
   }
   function renderSankey(c, w) {
     const H = 280
     const svg = c.append('svg').attr('width', w).attr('height', H)
-    const sk = d3sankey().nodeWidth(16).nodePadding(12).extent([[30, 14], [w - 30, H - 14]])
-    const data = { nodes: [{ name: '春季' }, { name: '夏季' }, { name: '秋季' }, { name: '冬季' }, { name: '留鸟' }, { name: '夏候鸟' }, { name: '冬候鸟' }, { name: '旅鸟' }], links: [{ source: 0, target: 4, value: 280 }, { source: 0, target: 5, value: 315 }, { source: 0, target: 7, value: 165 }, { source: 1, target: 4, value: 220 }, { source: 1, target: 5, value: 95 }, { source: 1, target: 7, value: 45 }, { source: 2, target: 4, value: 240 }, { source: 2, target: 6, value: 116 }, { source: 2, target: 7, value: 64 }, { source: 3, target: 4, value: 225 }, { source: 3, target: 6, value: 165 }] }
+
+    const sk = d3sankey()
+      .nodeWidth(16)
+      .nodePadding(12)
+      .extent([[30, 14], [w - 30, H - 14]])
+
+    const data = {
+      nodes: [
+        { name: '春季' },
+        { name: '夏季' },
+        { name: '秋季' },
+        { name: '冬季' },
+        { name: '留鸟' },
+        { name: '夏候鸟' },
+        { name: '冬候鸟' },
+        { name: '旅鸟' },
+      ],
+      links: [
+        { source: 0, target: 4, value: 280 },
+        { source: 0, target: 5, value: 315 },
+        { source: 0, target: 7, value: 165 },
+        { source: 1, target: 4, value: 220 },
+        { source: 1, target: 5, value: 95 },
+        { source: 1, target: 7, value: 45 },
+        { source: 2, target: 4, value: 240 },
+        { source: 2, target: 6, value: 116 },
+        { source: 2, target: 7, value: 64 },
+        { source: 3, target: 4, value: 225 },
+        { source: 3, target: 6, value: 165 },
+      ],
+    }
+
     const { nodes, links } = sk(data)
-    const palette = ['#6DAF92', '#E0B05A', '#D9963E', '#3E86B8', '#2C7DA0', '#A9D2BE', '#9CC2DA', '#C9A9D0']
-    svg.append('g').selectAll('path').data(links).enter().append('path').attr('fill', 'none').attr('d', sankeyLinkHorizontal()).attr('stroke', (d) => palette[d.source.index]).attr('stroke-width', (d) => Math.max(1, d.width)).attr('stroke-opacity', 0.38)
-      .on('mouseover', function (ev, d) { d3.select(this).attr('stroke-opacity', 0.65); show(ev, `<strong>${d.source.name}→${d.target.name}</strong><br>${d.value} 频次`) }).on('mousemove', moveTip).on('mouseout', function () { d3.select(this).attr('stroke-opacity', 0.38); hide() })
-    svg.append('g').selectAll('rect').data(nodes).enter().append('rect').attr('x', (d) => d.x0).attr('y', (d) => d.y0).attr('width', (d) => d.x1 - d.x0).attr('height', (d) => Math.max(1, d.y1 - d.y0)).attr('fill', (d) => palette[d.index]).attr('rx', 2)
-      .on('mouseover', (ev, d) => show(ev, `<strong>${d.name}</strong><br>总计 ${d.value}`)).on('mousemove', moveTip).on('mouseout', hide)
-    svg.append('g').selectAll('text').data(nodes).enter().append('text').attr('x', (d) => (d.x0 < w / 2 ? d.x1 + 6 : d.x0 - 6)).attr('y', (d) => (d.y0 + d.y1) / 2).attr('dy', '0.35em').attr('text-anchor', (d) => (d.x0 < w / 2 ? 'start' : 'end')).style('font-size', '11px').style('fill', '#555').style('font-weight', '600').text((d) => d.name)
+
+    const getNodeColor = (node) => {
+      return SEASON_COLORS[node.name] || RESIDENCE_COLORS[node.name] || C_SOFT
+    }
+
+    const getLinkColor = (link) => {
+      return SEASON_COLORS[link.source.name] || C_SOFT
+    }
+
+    svg.append('g')
+      .attr('class', 'sankey-links')
+      .selectAll('path')
+      .data(links)
+      .enter()
+      .append('path')
+      .attr('fill', 'none')
+      .attr('d', sankeyLinkHorizontal())
+      .attr('stroke', (d) => getLinkColor(d))
+      .attr('stroke-width', (d) => Math.max(1, d.width))
+      .attr('stroke-opacity', 0.32)
+      .style('mix-blend-mode', 'multiply')
+      .on('mouseover', function (ev, d) {
+        d3.select(this).attr('stroke-opacity', 0.58)
+        show(ev, `<strong>${d.source.name} → ${d.target.name}</strong><br>${d.value} 频次`)
+      })
+      .on('mousemove', moveTip)
+      .on('mouseout', function () {
+        d3.select(this).attr('stroke-opacity', 0.32)
+        hide()
+      })
+
+    svg.append('g')
+      .attr('class', 'sankey-nodes')
+      .selectAll('rect')
+      .data(nodes)
+      .enter()
+      .append('rect')
+      .attr('x', (d) => d.x0)
+      .attr('y', (d) => d.y0)
+      .attr('width', (d) => d.x1 - d.x0)
+      .attr('height', (d) => Math.max(1, d.y1 - d.y0))
+      .attr('fill', (d) => getNodeColor(d))
+      .attr('rx', 3)
+      .on('mouseover', (ev, d) => {
+        show(ev, `<strong>${d.name}</strong><br>总计 ${d.value}`)
+      })
+      .on('mousemove', moveTip)
+      .on('mouseout', hide)
+
+    svg.append('g')
+      .attr('class', 'sankey-labels')
+      .selectAll('text')
+      .data(nodes)
+      .enter()
+      .append('text')
+      .attr('x', (d) => (d.x0 < w / 2 ? d.x1 + 8 : d.x0 - 8))
+      .attr('y', (d) => (d.y0 + d.y1) / 2)
+      .attr('dy', '0.35em')
+      .attr('text-anchor', (d) => (d.x0 < w / 2 ? 'start' : 'end'))
+      .style('font-size', '12px')
+      .style('fill', C_SOFT)
+      .style('font-weight', '600')
+      .text((d) => d.name)
   }
 
   /* =================== THEME 4 =================== */
@@ -216,28 +346,31 @@ export default function TimeDashboard({ active = false, step = 1 }) {
     renderHeat(c, filter)
   }
   function renderHeat(c, filter) {
-    const cell = 18, m = { left: 78, right: 16, top: 44, bottom: 30 }
+    const cell = 22, m = { left: 78, right: 16, top: 44, bottom: 30 }
     const filtered = filter === 'all' ? dHeatData : dHeatData.filter((d) => d.type === filter)
     const cols = 36, iw = cell * cols, ih = cell * filtered.length, H = m.top + ih + m.bottom
     const svg = c.append('svg').attr('width', Math.max(W(refs.c4), m.left + iw + m.right)).attr('height', H)
     const g = svg.append('g').attr('transform', `translate(${m.left},${m.top})`)
     const side = d3.select(refs.s4.current)
-    const seCol = seN.map((s) => SEASON_C[s])
+    const seCol = M.map((_, mi) => MONTH_COLORS[mi + 1])
     seCol.forEach((col, mi) => g.append('rect').attr('x', mi * cell * 3).attr('y', -18).attr('width', cell * 3).attr('height', 4).attr('fill', col))
-    M.forEach((mo, mi) => g.append('text').attr('x', mi * cell * 3 + cell * 1.5).attr('y', -5).attr('text-anchor', 'middle').style('font-size', '9px').style('fill', '#aaa').style('font-weight', '600').text(mi + 1))
+    M.forEach((mo, mi) => g.append('text').attr('x', mi * cell * 3 + cell * 1.5).attr('y', -5).attr('text-anchor', 'middle').style('font-size', '9px').style('fill', C_FAINT).style('font-weight', '600').text(mi + 1))
     for (let mi = 0; mi < 12; mi++) g.append('rect').attr('x', mi * cell * 3).attr('y', -22).attr('width', cell * 3).attr('height', 24).attr('fill', 'transparent').style('cursor', 'pointer').on('mouseover', () => monthDetail(mi, filtered, side))
     const allVals = filtered.map((d) => d.vals).flat()
     const maxV = allVals.length ? d3.max(allVals) : 0
-    const color = d3.scaleLinear().domain([0, maxV * 0.2, maxV * 0.55, maxV]).range(['#ffffff', '#CDE6E2', '#73B4C0', '#1F6E86']).clamp(true)
+    const color = d3.scaleLinear()
+      .domain([0, maxV * 0.2, maxV * 0.55, maxV])
+      .range(['#F8FAF4', '#D4EDE4', '#79B9B2', '#176B7A'])
+      .clamp(true)
     const dec = ['上', '中', '下']
     filtered.forEach((bird, bi) => {
       bird.vals.forEach((v, ci) => {
         const mi = Math.floor(ci / 3), di = ci % 3
-        g.append('rect').attr('x', ci * cell).attr('y', bi * cell).attr('width', cell).attr('height', cell).attr('fill', color(v)).style('cursor', 'pointer')
+        g.append('rect').attr('class', 'heatmap-cell').attr('x', ci * cell).attr('y', bi * cell).attr('width', cell).attr('height', cell).attr('fill', color(v)).style('cursor', 'pointer')
           .on('mouseover', (ev) => { show(ev, `<strong>${bird.name}</strong><br>${M[mi]}${dec[di]}旬<br>出现频次:${v}`); birdDetail(bird, side, mi) }).on('mousemove', moveTip).on('mouseout', hide)
       })
     })
-    filtered.forEach((bird, bi) => g.append('text').attr('x', -8).attr('y', bi * cell + cell / 2 + 3).attr('text-anchor', 'end').style('font-size', '10px').style('fill', '#555').style('cursor', 'pointer').text(bird.name).on('mouseover', () => birdDetail(bird, side)))
+    filtered.forEach((bird, bi) => g.append('text').attr('x', -8).attr('y', bi * cell + cell / 2 + 3).attr('text-anchor', 'end').style('font-size', '10px').style('fill', C_SOFT).style('cursor', 'pointer').text(bird.name).on('mouseover', () => birdDetail(bird, side)))
   }
   function birdDetail(bird, side) {
     side.selectAll('*').remove()
@@ -252,18 +385,19 @@ export default function TimeDashboard({ active = false, step = 1 }) {
     const svg = side.append('svg').attr('width', w).attr('height', h)
     const g = svg.append('g').attr('transform', `translate(${m.left},${m.top})`)
     const x = d3.scalePoint().domain(M).range([0, iw]), y = d3.scaleLinear().domain([0, d3.max(monthly)]).nice().range([ih, 0])
-    g.append('path').datum(monthly).attr('d', d3.area().x((d, i) => x(M[i])).y0(ih).y1((d) => y(d)).curve(d3.curveMonotoneX)).attr('fill', C_BLUE).attr('opacity', 0.16)
-    g.append('path').datum(monthly).attr('d', d3.line().x((d, i) => x(M[i])).y((d) => y(d)).curve(d3.curveMonotoneX)).attr('fill', 'none').attr('stroke', C_BLUE).attr('stroke-width', 2)
+    g.append('path').datum(monthly).attr('d', d3.area().x((d, i) => x(M[i])).y0(ih).y1((d) => y(d)).curve(d3.curveMonotoneX)).attr('fill', C_RECORD).attr('opacity', 0.16)
+    g.append('path').datum(monthly).attr('d', d3.line().x((d, i) => x(M[i])).y((d) => y(d)).curve(d3.curveMonotoneX)).attr('fill', 'none').attr('stroke', C_RECORD).attr('stroke-width', 2)
     g.append('circle').attr('cx', x(M[peak])).attr('cy', y(monthly[peak])).attr('r', 3.5).attr('fill', C_ACCENT)
     g.append('g').attr('transform', `translate(0,${ih})`).call(d3.axisBottom(x).tickValues(['1月', '4月', '7月', '10月']).tickSize(0)).select('.domain').remove()
-    g.selectAll('.tick text').style('font-size', '8px').style('fill', '#aaa')
+    g.selectAll('.tick text').style('font-size', '8px').style('fill', C_FAINT)
   }
   function monthDetail(mi, filtered, side) {
     side.selectAll('*').remove()
     const w = 188
     const title = side.append('div').attr('class', 'td-side-title')
     title.append('span').text(M[mi] + ' · ' + seN[mi] + '季')
-    title.append('span').attr('class', 'td-side-tag').style('background', SEASON_C[seN[mi]] + '22').style('color', SEASON_C[seN[mi]]).text(seN[mi] + '季')
+    const seasonKey = monthToSeason(mi + 1)
+    title.append('span').attr('class', 'td-side-tag').style('background', SEASONS[seasonKey].bg).style('color', SEASONS[seasonKey].color).text(seN[mi] + '季')
     const scores = filtered.map((d) => ({ name: d.name, score: d.vals[mi * 3] + d.vals[mi * 3 + 1] + d.vals[mi * 3 + 2] })).sort((a, b) => b.score - a.score).slice(0, 8).filter((d) => d.score > 0)
     if (!scores.length) { side.append('div').attr('class', 'td-side-stat').text('该月无记录'); return }
     side.append('div').attr('class', 'td-side-sub').text('当月高频鸟种')
@@ -273,9 +407,9 @@ export default function TimeDashboard({ active = false, step = 1 }) {
     const x = d3.scaleLinear().domain([0, d3.max(scores, (d) => d.score)]).range([0, w - m.left - m.right])
     scores.forEach((d, i) => {
       const y = i * (barH + gap)
-      g.append('text').attr('x', -6).attr('y', y + barH / 2 + 3).attr('text-anchor', 'end').style('font-size', '9px').style('fill', '#555').text(d.name)
-      g.append('rect').attr('x', 0).attr('y', y + 2).attr('width', x(d.score)).attr('height', barH - 4).attr('fill', C_BLUE).attr('opacity', 0.82).attr('rx', 1)
-      g.append('text').attr('x', x(d.score) + 4).attr('y', y + barH / 2 + 3).style('font-size', '8px').style('fill', '#999').text(d.score)
+      g.append('text').attr('x', -6).attr('y', y + barH / 2 + 3).attr('text-anchor', 'end').style('font-size', '9px').style('fill', C_SOFT).text(d.name)
+      g.append('rect').attr('x', 0).attr('y', y + 2).attr('width', x(d.score)).attr('height', barH - 4).attr('fill', C_RECORD).attr('opacity', 0.82).attr('rx', 1)
+      g.append('text').attr('x', x(d.score) + 4).attr('y', y + barH / 2 + 3).style('font-size', '8px').style('fill', C_FAINT).text(d.score)
     })
   }
 
@@ -288,21 +422,39 @@ export default function TimeDashboard({ active = false, step = 1 }) {
   function renderParallel(c, w) {
     const mainH = 200, filterH = 78, gap = 14, m = { top: 18, right: 18, bottom: 8, left: 46 }
     const svg = c.append('svg').attr('width', w).attr('height', mainH + filterH + gap)
+    const defs = svg.append('defs')
+    const cardPattern = defs
+      .append('pattern')
+      .attr('id', 'td-location-card-paper')
+      .attr('patternUnits', 'objectBoundingBox')
+      .attr('patternContentUnits', 'objectBoundingBox')
+      .attr('width', 1)
+      .attr('height', 1)
+    cardPattern.append('rect').attr('width', 1).attr('height', 1).attr('fill', '#FFFDF5')
+    cardPattern
+      .append('image')
+      .attr('href', paperTexture)
+      .attr('x', 0)
+      .attr('y', 0)
+      .attr('width', 1)
+      .attr('height', 1)
+      .attr('preserveAspectRatio', 'xMidYMid slice')
+      .attr('opacity', 0.24)
     const g = svg.append('g').attr('transform', `translate(${m.left},${m.top})`)
     const iw = w - m.left - m.right, ih = mainH - m.top - m.bottom
     const active = paraActive.current
     const locs = Object.keys(dPara).filter((k) => active[k]).map((k) => ({ key: k, ...dPara[k] }))
     const maxV = locs.length ? d3.max(locs, (d) => d3.max(d.v)) : 1
     const xStep = iw / 11, yS = d3.scaleLinear().domain([0, maxV]).range([ih, 0])
-    M.forEach((mo, i) => g.append('text').attr('x', i * xStep).attr('y', -6).attr('text-anchor', 'middle').style('font-size', '8px').style('fill', '#aaa').style('font-weight', '700').text(i + 1))
+    M.forEach((mo, i) => g.append('text').attr('x', i * xStep).attr('y', -6).attr('text-anchor', 'middle').style('font-size', '8px').style('fill', C_FAINT).style('font-weight', '700').text(i + 1))
     for (let i = 0; i < 12; i++) g.append('line').attr('x1', i * xStep).attr('x2', i * xStep).attr('y1', 0).attr('y2', ih).attr('stroke', C_GRID)
-    if (!locs.length) g.append('text').attr('x', iw / 2).attr('y', ih / 2).attr('text-anchor', 'middle').style('font-size', '12px').style('fill', '#bbb').text('请至少选择一个地点')
+    if (!locs.length) g.append('text').attr('x', iw / 2).attr('y', ih / 2).attr('text-anchor', 'middle').style('font-size', '12px').style('fill', C_FAINT).text('请至少选择一个地点')
     locs.forEach((loc, li) => {
       const pts = loc.v.map((v, i) => ({ x: i * xStep, y: yS(v), val: v, m: M[i] }))
       const line = d3.line().x((d) => d.x).y((d) => d.y).curve(d3.curveMonotoneX)
       const path = g.append('path').datum(pts.map((p) => ({ ...p, y: ih }))).attr('d', line).attr('fill', 'none').attr('stroke', loc.c).attr('stroke-width', 2.4).attr('opacity', 0)
       path.transition().duration(850).delay(li * 90).ease(d3.easeCubicOut).attr('d', line(pts)).attr('opacity', 0.85)
-      g.selectAll('.pd' + loc.key).data(pts).enter().append('circle').attr('cx', (d) => d.x).attr('cy', ih).attr('r', 0).attr('fill', '#fff').attr('stroke', loc.c).attr('stroke-width', 1.8).style('cursor', 'pointer')
+      g.selectAll('.pd' + loc.key).data(pts).enter().append('circle').attr('cx', (d) => d.x).attr('cy', ih).attr('r', 0).attr('fill', C_PAPER).attr('stroke', loc.c).attr('stroke-width', 1.8).style('cursor', 'pointer')
         .on('mouseover', function (ev, d) { d3.select(this).attr('r', 5); show(ev, `<strong>${loc.n}</strong><br>${d.m}: ${d.val} 频次`) }).on('mousemove', moveTip).on('mouseout', function () { d3.select(this).attr('r', 3); hide() })
         .transition().duration(550).delay((d, i) => li * 90 + i * 26 + 320).ease(d3.easeBackOut).attr('cy', (d) => d.y).attr('r', 3)
     })
@@ -311,13 +463,13 @@ export default function TimeDashboard({ active = false, step = 1 }) {
     const keys = Object.keys(dPara), cardW = (iw - (keys.length - 1) * 8) / keys.length
     keys.forEach((k, ki) => {
       const loc = dPara[k], cx = ki * (cardW + 8), on = active[k]
-      fg.append('rect').attr('x', cx).attr('y', 0).attr('width', cardW).attr('height', filterH - 8).attr('rx', 5).attr('fill', on ? '#fff' : '#FAFAF7').attr('stroke', on ? loc.c : '#E1E1DC').attr('stroke-width', on ? 1.6 : 1)
+      fg.append('rect').attr('x', cx).attr('y', 0).attr('width', cardW).attr('height', filterH - 8).attr('rx', 5).attr('fill', 'url(#td-location-card-paper)').attr('stroke', on ? loc.c : C_GRID).attr('stroke-width', on ? 1.6 : 1)
       fg.append('rect').attr('x', cx + 2).attr('y', 2).attr('width', cardW - 4).attr('height', 3).attr('rx', 1.5).attr('fill', loc.c).attr('opacity', on ? 1 : 0.25)
-      fg.append('text').attr('x', cx + cardW / 2).attr('y', 17).attr('text-anchor', 'middle').style('font-size', '10px').style('font-weight', '600').style('fill', on ? C_INK : '#bbb').text(loc.n)
+      fg.append('text').attr('x', cx + cardW / 2).attr('y', 17).attr('text-anchor', 'middle').style('font-size', '10px').style('font-weight', '600').style('fill', on ? C_INK : C_FAINT).text(loc.n)
       const sY = d3.scaleLinear().domain([0, d3.max(loc.v)]).range([26, 2]), sX = d3.scalePoint().domain(d3.range(12)).range([8, cardW - 8])
       const sg = fg.append('g').attr('transform', `translate(${cx},24)`)
       const sLine = d3.line().x((d, i) => sX(i)).y((d) => sY(d)).curve(d3.curveMonotoneX)
-      sg.append('path').datum(loc.v).attr('d', sLine).attr('fill', 'none').attr('stroke', on ? loc.c : '#ccc').attr('stroke-width', on ? 1.5 : 1).attr('stroke-dasharray', on ? 'none' : '2,2').attr('opacity', on ? 0.85 : 1)
+      sg.append('path').datum(loc.v).attr('d', sLine).attr('fill', 'none').attr('stroke', on ? loc.c : C_FAINT).attr('stroke-width', on ? 1.5 : 1).attr('stroke-dasharray', on ? 'none' : '2,2').attr('opacity', on ? 0.85 : 1)
       fg.append('rect').attr('x', cx).attr('y', 0).attr('width', cardW).attr('height', filterH - 8).attr('fill', 'transparent').style('cursor', 'pointer').on('click', () => { paraActive.current = { ...active, [k]: !active[k] }; r5('parallel') })
     })
   }
@@ -328,12 +480,12 @@ export default function TimeDashboard({ active = false, step = 1 }) {
     const chords = d3.chord().padAngle(0.06).sortSubgroups(d3.descending)(dChord)
     const arc = d3.arc().innerRadius(r).outerRadius(r + 14), ribbon = d3.ribbon().radius(r)
     const names = ['西溪湿地', '西湖', '钱塘江', '良渚遗址']
-    const color = d3.scaleOrdinal().domain([0, 1, 2, 3]).range(['#6DAF92', '#3E86B8', '#9B7BB0', '#D9763E'])
-    g.append('g').selectAll('path').data(chords).enter().append('path').attr('d', ribbon).attr('fill', (d) => color(d.source.index)).attr('opacity', 0.7).attr('stroke', '#fff').attr('stroke-width', 0.5)
+    const color = d3.scaleOrdinal().domain([0, 1, 2, 3]).range(Object.values(LOCATION_COLORS))
+    g.append('g').selectAll('path').data(chords).enter().append('path').attr('d', ribbon).attr('fill', (d) => color(d.source.index)).attr('opacity', 0.7).attr('stroke', C_PAPER).attr('stroke-width', 0.5)
       .on('mouseover', (ev, d) => show(ev, `<strong>${names[d.source.index]} ↔ ${names[d.target.index]}</strong><br>相似度:${d.source.value}`)).on('mousemove', moveTip).on('mouseout', hide)
     const grp = g.append('g').selectAll('g').data(chords.groups).enter().append('g')
-    grp.append('path').attr('d', arc).attr('fill', (d) => color(d.index)).attr('stroke', '#fff').attr('stroke-width', 1.2)
-    grp.append('text').attr('dy', '.35em').attr('transform', (d) => { const ang = (d.startAngle + d.endAngle) / 2; return `rotate(${(ang * 180 / Math.PI - 90)})translate(${r + 18})${ang > Math.PI ? 'rotate(180)' : ''}` }).attr('text-anchor', (d) => ((d.startAngle + d.endAngle) / 2 > Math.PI ? 'end' : 'start')).style('font-size', '11px').style('fill', '#555').style('font-weight', '600').text((d) => names[d.index])
+    grp.append('path').attr('d', arc).attr('fill', (d) => color(d.index)).attr('stroke', C_PAPER).attr('stroke-width', 1.2)
+    grp.append('text').attr('dy', '.35em').attr('transform', (d) => { const ang = (d.startAngle + d.endAngle) / 2; return `rotate(${(ang * 180 / Math.PI - 90)})translate(${r + 18})${ang > Math.PI ? 'rotate(180)' : ''}` }).attr('text-anchor', (d) => ((d.startAngle + d.endAngle) / 2 > Math.PI ? 'end' : 'start')).style('font-size', '11px').style('fill', C_SOFT).style('font-weight', '600').text((d) => names[d.index])
   }
 
   /* =================== THEME 6 =================== */
@@ -344,14 +496,14 @@ export default function TimeDashboard({ active = false, step = 1 }) {
     const iw = w - m.left - m.right, ih = H - m.top - m.bottom
     const svg = c.append('svg').attr('width', w).attr('height', H)
     const g = svg.append('g').attr('transform', `translate(${m.left},${m.top})`)
-    const keys = ['水鸟', '林鸟', '猛禽', '涉禽', '城市常见鸟']
-    const color = d3.scaleOrdinal().domain(keys).range(['#3E86B8', '#6DAF92', '#D9763E', '#9B7BB0', '#E0B05A'])
+    const keys = ['游禽', '涉禽', '陆禽', '猛禽', '攀禽', '鸣禽']
+    const color = d3.scaleOrdinal().domain(keys).range(keys.map((k) => GUILD_COLORS[k]))
     const series = d3.stack().keys(keys)(dGuild)
     const x = d3.scalePoint().domain(M).range([0, iw])
     const y = d3.scaleLinear().domain([0, d3.max(series, (s) => d3.max(s, (d) => d[1]))]).nice().range([ih, 0])
     g.selectAll('.gl').data(y.ticks(5)).enter().append('line').attr('stroke', C_GRID).attr('stroke-dasharray', '3,3').attr('x1', 0).attr('x2', iw).attr('y1', (d) => y(d)).attr('y2', (d) => y(d))
     const area = d3.area().x((d) => x(d.data.m)).y0((d) => y(d[0])).y1((d) => y(d[1])).curve(d3.curveMonotoneX)
-    const guide = g.append('line').attr('stroke', '#aaa').attr('stroke-dasharray', '3,3').attr('y1', 0).attr('y2', ih).style('opacity', 0)
+    const guide = g.append('line').attr('stroke', C_FAINT).attr('stroke-dasharray', '3,3').attr('y1', 0).attr('y2', ih).style('opacity', 0)
     g.selectAll('.sp').data(series).enter().append('path')
       .attr('d', (d) => area(d.map((p) => { const c2 = Object.assign(Object.create(Object.getPrototypeOf(p)), p); c2[0] = 0; c2[1] = 0; return c2 }))).attr('fill', (d) => color(d.key)).attr('opacity', 0).style('cursor', 'pointer')
       .each(function () { this.__final = d3.select(this) })
@@ -368,9 +520,9 @@ export default function TimeDashboard({ active = false, step = 1 }) {
     }
     g.append('g').attr('transform', `translate(0,${ih})`).call(d3.axisBottom(x).tickSize(0)).select('.domain').remove()
     g.append('g').call(d3.axisLeft(y).ticks(5).tickSize(0)).select('.domain').remove()
-    g.selectAll('.tick text').style('font-size', '10px').style('fill', '#999')
+    g.selectAll('.tick text').style('font-size', '10px').style('fill', C_FAINT)
     const leg = g.append('g').attr('transform', `translate(${iw + 14},10)`)
-    keys.forEach((k, i) => { leg.append('rect').attr('y', i * 20).attr('width', 11).attr('height', 11).attr('fill', color(k)).attr('rx', 2); leg.append('text').attr('x', 16).attr('y', i * 20 + 9).style('font-size', '10px').style('fill', '#666').text(k) })
+    keys.forEach((k, i) => { leg.append('rect').attr('y', i * 20).attr('width', 11).attr('height', 11).attr('fill', color(k)).attr('rx', 2); leg.append('text').attr('x', 16).attr('y', i * 20 + 9).style('font-size', '10px').style('fill', C_SOFT).text(k) })
   }
 
   /* =================== THEME 7 =================== */
@@ -383,7 +535,7 @@ export default function TimeDashboard({ active = false, step = 1 }) {
     const content = wrap.append('div').attr('class', 'm7-content')
     let activeMi = 3
     const renderContent = (mi) => {
-      const m = M[mi], sCol = SEASON_C[seN[mi]]
+      const m = M[mi], sCol = MONTH_COLORS[mi + 1]
       const recs = locKeys.map((k) => ({ ...dPara[k], v: dPara[k].v[mi] })).sort((a, b) => b.v - a.v)
       content.attr('class', 'm7-content'); void content.node().offsetWidth
       content.style('border-top', '3px solid ' + sCol)
@@ -397,7 +549,8 @@ export default function TimeDashboard({ active = false, step = 1 }) {
       const cSvg = cBox.append('svg').attr('width', 200).attr('height', 150)
       const cg = cSvg.append('g').attr('transform', 'translate(100,75)')
       const mx = scores[0].score
-      const words = scores.map((w, i) => ({ text: w.name, score: w.score, size: 11 + Math.round((w.score / mx) * 13), rotate: (i % 5 === 1 || i % 5 === 3) ? 90 : 0, color: ['#2C7DA0', '#6DAF92', '#D9963E', '#9B7BB0'][Math.floor(i / 2) % 4] })).sort((a, b) => b.size - a.size)
+      const wordColors = [C_RECORD, C_SPECIES, C_ACCENT, C_INK]
+      const words = scores.map((w, i) => ({ text: w.name, score: w.score, size: 11 + Math.round((w.score / mx) * 13), rotate: (i % 5 === 1 || i % 5 === 3) ? 90 : 0, color: wordColors[Math.floor(i / 2) % wordColors.length] })).sort((a, b) => b.size - a.size)
       words.forEach((d) => { const rw = d.text.length * d.size * 0.95, rh = d.size * 1.3; d.boxW = (d.rotate ? rh : rw) + 2; d.boxH = (d.rotate ? rw : rh) + 2 })
       const placed = []
       words.forEach((word) => {
@@ -532,10 +685,10 @@ export default function TimeDashboard({ active = false, step = 1 }) {
           <p>每条折线代表一个观鸟地点全年 12 个月的记录强度。线条越高，说明该月在此地越容易遇见鸟类。</p>
           <p>点击下方地点卡片可开关对比；切换「和弦图」可查看地点之间的物候相似度。</p>
           <ul className="td-aside__legend">
-            <li><i style={{ background: '#6DAF92' }} />西溪湿地</li>
-            <li><i style={{ background: '#3E86B8' }} />西湖</li>
-            <li><i style={{ background: '#9B7BB0' }} />钱塘江</li>
-            <li><i style={{ background: '#D9763E' }} />良渚遗址</li>
+            <li><i style={{ background: LOCATION_COLORS.xixi }} />西溪湿地</li>
+            <li><i style={{ background: LOCATION_COLORS.xihu }} />西湖</li>
+            <li><i style={{ background: LOCATION_COLORS.qiantang }} />钱塘江</li>
+            <li><i style={{ background: LOCATION_COLORS.liangzhu }} />良渚遗址</li>
           </ul>
         </aside>
       </div>
@@ -548,7 +701,7 @@ export default function TimeDashboard({ active = false, step = 1 }) {
         </figure>
 
         <figure className="td-cell td-col td-col--month">
-          <Cap n="07" t="最佳观鸟月份推荐" sub="点击月份活页查看推荐地点与目标鸟种" />
+          <Cap n="07" t="最佳观鸟月份推荐" sub="点击月份活页查看推荐地点与目标鸟种" deco="Recommended Months" />
           <div ref={refs.c7} className="td-chart" />
         </figure>
       </div>
@@ -558,11 +711,18 @@ export default function TimeDashboard({ active = false, step = 1 }) {
   )
 }
 
-function Cap({ n, t, sub }) {
+function Cap({ n, t, sub, deco }) {
   return (
     <figcaption className="td-cap">
       <span className="td-cap__n">{n}</span>
-      <span className="td-cap__t">{t}</span>
+      {deco ? (
+        <div className="section-title-deco section-title-deco--td">
+          <h3 className="td-cap__t">{t}</h3>
+          <span aria-hidden="true">{deco}</span>
+        </div>
+      ) : (
+        <span className="td-cap__t">{t}</span>
+      )}
       <span className="td-cap__sub">{sub}</span>
     </figcaption>
   )

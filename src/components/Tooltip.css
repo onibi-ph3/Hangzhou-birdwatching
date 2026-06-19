@@ -1,29 +1,81 @@
 .bw-tooltip {
   position: fixed;
-  z-index: 1000;
-  transform: translate(14px, 14px);
+  z-index: 9999;
   pointer-events: none;
-  max-width: 240px;
-  padding: 10px 12px;
-  background: rgba(36, 48, 43, 0.94);
-  color: #f4f2ec;
-  border-radius: 10px;
+  box-sizing: border-box;
+  width: 260px;
+  min-width: 260px;
+  max-width: 260px;
+  padding: 16px 18px;
+  background-color: color-mix(in srgb, var(--ink) 94%, transparent);
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.05) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 72% 64%, rgba(255, 255, 255, 0.035) 0 1px, transparent 1.5px),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.035), rgba(0, 0, 0, 0.025));
+  background-size:
+    18px 18px,
+    24px 24px,
+    100% 100%;
+  background-blend-mode: soft-light;
+  color: var(--paper);
+  border: 1px solid rgba(253, 253, 249, 0.08);
+  border-radius: 12px;
   font-size: 12px;
-  line-height: 1.5;
-  box-shadow: 0 8px 24px rgba(36, 48, 43, 0.28);
-  backdrop-filter: blur(4px);
+  line-height: 1.55;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--ink) 28%, transparent);
   animation: bw-tip-in 140ms ease-out;
 }
 
 @keyframes bw-tip-in {
   from {
     opacity: 0;
-    transform: translate(14px, 18px);
+    transform: translateY(4px);
   }
   to {
     opacity: 1;
-    transform: translate(14px, 14px);
+    transform: translateY(0);
   }
+}
+
+.bw-tooltip__meta {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+  text-align: right;
+}
+
+.bw-tooltip__type {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 400;
+  color: rgba(253, 253, 249, 0.9);
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.bw-tooltip__rarity {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 1.2;
+  color: #FDFDF9;
+  background: rgba(253, 253, 249, 0.16);
+  border: 1px solid rgba(253, 253, 249, 0.18);
+}
+
+.bw-tooltip__header {
+  padding-right: 120px;
+  margin-bottom: 18px;
 }
 
 .bw-tooltip__title {
@@ -35,18 +87,70 @@
 .bw-tooltip__sci {
   font-size: 11px;
   font-style: italic;
-  color: #b9bfb9;
+  color: var(--ink-faint);
   margin-bottom: 6px;
 }
 
 .bw-tooltip__row {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  color: #cdd3cd;
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  column-gap: 14px;
+  align-items: start;
+  color: var(--line);
+}
+
+.bw-tooltip__row span {
+  color: color-mix(in srgb, var(--paper) 72%, transparent);
+  word-break: normal;
+  overflow-wrap: break-word;
 }
 
 .bw-tooltip__row strong {
-  color: #f4f2ec;
+  color: var(--paper);
   font-weight: 600;
+  min-width: 0;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.bird-tooltip-monthbar-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 150px;
+  max-width: 100%;
+  margin-top: 3px;
+}
+
+.bird-tooltip-monthbar {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  width: 150px;
+  max-width: 100%;
+  height: 8px;
+  gap: 2px;
+  align-items: center;
+}
+
+.bird-tooltip-month {
+  display: block;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(253, 253, 249, 0.18);
+}
+
+.bird-tooltip-month.is-active {
+  background: rgba(253, 253, 249, 0.92);
+}
+
+.bird-tooltip-monthbar-labels {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  width: 150px;
+  max-width: 100%;
+  font-size: 8px;
+  line-height: 1;
+  color: rgba(253, 253, 249, 0.42);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
 }

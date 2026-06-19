@@ -13,7 +13,7 @@
 
 .ig-head__title {
   font-family: var(--serif);
-  font-size: 17px;
+  font-size: var(--font-section-title);
   font-weight: 500;
   color: var(--ink);
 }
@@ -33,7 +33,7 @@
   display: flex;
   justify-content: space-between;
   font-size: 10px;
-  color: var(--ink-faint);
+  color: var(--primary-deep);
   margin-bottom: 8px;
   padding: 0 2px;
 }
@@ -45,22 +45,21 @@
 
 .space-row {
   display: grid;
-  grid-template-columns: 1fr 78px 1fr;
+  grid-template-columns: 64px minmax(104px, 1fr) 96px minmax(104px, 1fr) 44px;
   align-items: center;
-  gap: 6px;
-  padding: 5px 2px;
+  column-gap: 8px;
+  min-height: 31px;
+  padding: 5px 0;
   cursor: pointer;
   border-bottom: 1px solid var(--line);
   transition: background 0.2s ease, opacity 0.2s ease;
 }
 .space-row:last-child { border-bottom: none; }
-.space-row:hover { background: rgba(62, 134, 184, 0.05); }
-.space-row.is-active { background: rgba(62, 134, 184, 0.09); }
+.space-row:hover { background: var(--row-hover); }
+.space-row.is-active { background: var(--row-active); }
 .space-row.is-dim { opacity: 0.35; }
 
-.space-row__side { display: flex; align-items: center; gap: 6px; }
-.space-row__side.left { justify-content: flex-end; }
-.space-row__side.right { justify-content: flex-start; }
+.space-row__side { display: contents; }
 
 .bar-track { height: 14px; flex: 1; display: flex; }
 .bar-track.left { justify-content: flex-end; }
@@ -69,19 +68,20 @@
   height: 100%;
   transition: width 0.75s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.bar.record { background: var(--chart-blue); border-radius: 2px 0 0 2px; }
-.bar.species { display: flex; overflow: hidden; background: #C9E0DA; border-radius: 0 2px 2px 0; }
+.bar.record { background: var(--chart-record); border-radius: 2px 0 0 2px; }
+.bar.species { display: flex; overflow: hidden; background: var(--progress-track); border-radius: 0 2px 2px 0; }
 .bar.species span { height: 100%; }
 
 .space-row__label {
   text-align: center;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--ink);
 }
 
 .space-row__val {
-  font-size: 11px;
+  font-size: var(--font-small);
   color: var(--ink-soft);
   min-width: 30px;
 }
 .space-row__side.left .space-row__val { text-align: right; }
+.space-row__side.right .space-row__val { text-align: right; }

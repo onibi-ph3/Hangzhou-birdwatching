@@ -1,4 +1,12 @@
-.app { height: 100vh; overflow: hidden; }
+.app {
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--bg);
+  background-image: var(--paper-grid);
+  background-size: var(--paper-grid-size);
+  background-repeat: repeat;
+  background-blend-mode: normal, normal, multiply;
+}
 
 /* ---------- 整页吸附滚动容器 ---------- */
 .snap {
@@ -8,10 +16,17 @@
   left: 0;
   right: 0;
   bottom: 0;
-  overflow-y: scroll;
+  width: 100%;
+  height: var(--vh);
+  overflow-y: auto;
   overflow-x: hidden;
   scroll-snap-type: y mandatory;
   scroll-behavior: smooth;
+  background-color: var(--bg);
+  background-image: var(--paper-grid);
+  background-size: var(--paper-grid-size);
+  background-repeat: repeat;
+  background-blend-mode: normal, normal, multiply;
 }
 
 /* ---------- 滚动淡入 ---------- */
@@ -25,24 +40,31 @@
 
 /* ---------- Page 1 + 2：左侧滚动 + 右侧粘性地图 ---------- */
 .geo {
-  display: flex;
-  align-items: flex-start;
+  width: 100%;
+  min-height: var(--vh);
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0 var(--page-pad);
+  display: grid;
+  grid-template-columns: minmax(420px, var(--main-col-left)) minmax(0, 1fr);
+  column-gap: var(--main-col-gap);
+  align-items: start;
   transition: opacity 0.5s ease;
 }
 .geo.is-faded { opacity: 0; }
 
 .geo__scroll {
-  width: 42%;
-  flex-shrink: 0;
+  min-width: 0;
 }
 
 .geo-sec {
-  height: var(--vh);
+  height: auto;
+  min-height: var(--vh);
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 30px;
-  padding: 40px;
+  gap: 48px;
+  padding: 40px 0;
   scroll-snap-align: start;
   scroll-snap-stop: always;
 }
@@ -52,20 +74,47 @@
 .geo-sec__inner--rec { flex: 0 0 auto; }
 
 .geo__map {
-  width: 58%;
-  flex-shrink: 0;
   position: sticky;
   top: 0;
-  height: var(--vh);
-  padding: 24px 28px 16px;
+  height: auto;
+  min-height: var(--vh);
+  min-width: 0;
+  padding: 32px 0 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
 }
 
 .geo__title {
-  position: absolute;
-  top: 30px;
-  right: 36px;
   z-index: 5;
   animation: fade-in 0.6s ease;
+}
+
+.section-intro {
+  width: min(420px, 100%);
+  align-self: flex-end;
+  text-align: right;
+  flex: 0 0 auto;
+}
+
+.map-section {
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 32px;
+  overflow: visible;
+}
+
+.map-wrapper {
+  width: 100%;
+  max-width: 100%;
+  flex: 0 0 auto;
+  min-height: 0;
+  overflow: visible;
 }
 
 @keyframes fade-in { from { opacity: 0; transform: translateY(-6px); } }
@@ -79,7 +128,11 @@
   justify-content: center;
   padding: 36px 5vw;
   border-top: 1px solid var(--line);
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image: var(--paper-grid);
+  background-size: var(--paper-grid-size);
+  background-repeat: repeat;
+  background-blend-mode: normal, normal, multiply;
   scroll-snap-align: start;
   scroll-snap-stop: always;
 }
@@ -88,20 +141,40 @@
 .app__footer-note { margin-top: 8px; font-size: 12px; }
 
 /* ---------- 响应式 ---------- */
+@media (max-width: 1180px) {
+  .geo {
+    padding: 0 32px;
+    grid-template-columns: minmax(400px, 460px) minmax(0, 1fr);
+    column-gap: 48px;
+  }
+}
+
 @media (max-width: 900px) {
   .snap { scroll-snap-type: y proximity; }
-  .geo { flex-direction: column-reverse; }
+  .geo {
+    max-width: none;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column-reverse;
+  }
   .geo__map {
     position: sticky;
     top: 0;
     width: 100%;
-    height: 52vh;
+    height: auto;
+    min-height: 52vh;
     z-index: 1;
-    background: var(--bg);
+    background-color: var(--bg);
+    background-image: var(--paper-grid);
+    background-size: var(--paper-grid-size);
+    background-repeat: repeat;
+    background-blend-mode: normal, normal, multiply;
     border-bottom: 1px solid var(--line);
   }
-  .geo__title { position: static; margin-bottom: 8px; }
+  .section-intro { width: 100%; align-self: flex-start; text-align: left; }
+  .map-section { margin-top: 16px; }
+  .map-wrapper { height: auto; flex: 0 0 auto; }
+  .geo__title { margin-bottom: 8px; }
   .geo__title .page-title { max-width: none; }
-  .geo__scroll { width: 100%; }
   .geo-sec { height: auto; min-height: var(--vh); padding: 28px 20px; }
 }

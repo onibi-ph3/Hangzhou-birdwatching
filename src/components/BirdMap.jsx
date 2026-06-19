@@ -1,204 +1,369 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { geoMercator, geoPath } from 'd3'
 import './BirdMap.css'
-import Tooltip from './Tooltip'
-import {
-  mapBubbles,
-  rawObservationPoints,
-  speciesById,
-  SPACE_TYPES,
-} from '../data/mockData'
-import { sqrtScale, colorScale, extent, formatNumber } from '../utils/scales'
+import { speciesById } from '../data/mockData'
+import { PLACE_TYPE_COLORS, recommendedPlaceById, recommendedPlaces } from '../data/recommendedPlaces'
 import { getLocationState } from '../utils/filters'
+import { formatNumber, sqrtScale } from '../utils/scales'
 
 const VB_W = 1000
 const VB_H = 780
+const MAP_PADDING = 28
+const ZOOM_SCALE = 2
+const ZOOM_ANCHOR_X = 0.4
+const ZOOM_ANCHOR_Y = 0.48
+const VISIBLE_SPACE_TYPES = ['forest', 'wetland']
+const MONTHS = Array.from({ length: 12 }, (_, index) => index + 1)
+
+const SPACE_TYPE_STYLE = {
+  forest: {
+    fill: '#7EA94E',
+    fillOpacity: 0.25,
+    stroke: 'rgba(95,136,56,0.22)',
+  },
+  water: {
+    fill: '#B9DDE5',
+    fillOpacity: 0.48,
+    stroke: 'rgba(122,174,188,0.3)',
+  },
+  wetland: {
+    fill: '#CFE6B8',
+    fillOpacity: 0.42,
+    stroke: 'rgba(141,174,117,0.3)',
+  },
+}
+
+const TYPE_TIPS = {
+  wetland: '适合湿地鸟类观察',
+  water: '适合水鸟和涉禽观察',
+  forest: '适合林地鸣禽观察',
+  park: '适合城市公园常见鸟观察',
+  campus: '适合校园绿地轻量观察',
+  grassland: '适合开阔草地鸟类观察',
+  built_up: '适合城市常见鸟观察',
+  other_urban: '适合城市边缘空间观察',
+}
+
+const maxPlaceRecord = Math.max(...recommendedPlaces.map((place) => place.recordCount))
+const maxPlaceSpecies = Math.max(...recommendedPlaces.map((place) => place.speciesCount))
+const placeRadius = sqrtScale([0, maxPlaceRecord], [8, 24])
+const speciesRadius = sqrtScale([0, maxPlaceSpecies], [8, 24])
+
+const clamp = (value, min, max) => Math.max(min, Math.min(max, value))
+
+const parseBestMonths = (value) => {
+  if (Array.isArray(value)) return value.map(Number).filter((month) => month >= 1 && month <= 12)
+  if (typeof value !== 'string') return []
+
+  return value
+    .replace(/月/g, '')
+    .split(/[·\-、,，\s]+/)
+    .map((item) => Number(item.trim()))
+    .filter((month) => month >= 1 && month <= 12)
+}
+
+const getRepresentativeBirdNames = (place) =>
+  (place.raw?.representative_species || [])
+    .map((id) => speciesById[id]?.chinese_name)
+    .filter(Boolean)
+    .slice(0, 3)
+
+const rewindBoundaryForD3 = (geojson) => ({
+  ...geojson,
+  features: geojson.features.map((feature) => ({
+    ...feature,
+    geometry: {
+      ...feature.geometry,
+      coordinates: feature.geometry.coordinates.map((polygon) =>
+        polygon.map((ring) => [...ring].reverse())
+      ),
+    },
+  })),
+})
 
 export default function BirdMap({ state, actions, entered }) {
-  const [tip, setTip] = useState({ visible: false, x: 0, y: 0, loc: null })
+  const isBirdPage = state?.activePage === 2
+  const [boundary, setBoundary] = useState(null)
+  const [spaceTypes, setSpaceTypes] = useState(null)
+  const [loadError, setLoadError] = useState('')
+  const [isZoomed, setIsZoomed] = useState(false)
 
-  const sizeScale = useMemo(() => {
-    const dom = extent(mapBubbles, (d) => d.record_count)
-    return sqrtScale(dom, [13, 46])
+  useEffect(() => {
+    if (isBirdPage && state?.selectedPlaceId) setIsZoomed(true)
+    else if (!isBirdPage && state?.selectedLocation) setIsZoomed(true)
+    else setIsZoomed(false)
+  }, [isBirdPage, state?.selectedLocation, state?.selectedPlaceId])
+
+  useEffect(() => {
+    let cancelled = false
+
+    Promise.all([
+      fetch('/data/hangzhou_boundary.geojson').then((res) => {
+        if (!res.ok) throw new Error(`Boundary fetch failed: ${res.status}`)
+        return res.json()
+      }),
+      fetch('/data/hangzhou_space_types.geojson').then((res) => {
+        if (!res.ok) throw new Error(`Space types fetch failed: ${res.status}`)
+        return res.json()
+      }),
+    ])
+      .then(([boundaryData, spaceTypeData]) => {
+        if (!cancelled) {
+          setBoundary(boundaryData)
+          setSpaceTypes(spaceTypeData)
+        }
+      })
+      .catch((error) => {
+        if (!cancelled) setLoadError(error.message)
+        console.warn('Failed to load Hangzhou map GeoJSON', error)
+      })
+
+    return () => {
+      cancelled = true
+    }
   }, [])
-  const fillScale = useMemo(() => {
-    const dom = extent(mapBubbles, (d) => d.species_count)
-    return colorScale(dom, ['#B8E0DC', '#2C7DA0'])
-  }, [])
 
-  const selected = state.selectedLocation
-    ? mapBubbles.find((b) => b.location_id === state.selectedLocation)
-    : null
+  const mapData = useMemo(() => {
+    if (!boundary?.features?.length) return { boundary: [], spaceTypes: [], places: [] }
 
-  const onEnter = (loc, e) => {
-    actions.hover('Location', loc.location_id)
-    setTip({ visible: true, x: e.clientX, y: e.clientY, loc })
-  }
-  const onMove = (e) => setTip((t) => (t.visible ? { ...t, x: e.clientX, y: e.clientY } : t))
-  const onLeave = () => {
-    actions.hover('Location', null)
-    setTip((t) => ({ ...t, visible: false }))
+    const displayBoundary = rewindBoundaryForD3(boundary)
+    const projection = geoMercator().fitExtent(
+      [
+        [MAP_PADDING, MAP_PADDING],
+        [VB_W - MAP_PADDING, VB_H - MAP_PADDING],
+      ],
+      displayBoundary
+    )
+    const path = geoPath(projection)
+
+    const boundaryPaths = displayBoundary.features
+      .map((feature, index) => ({
+        id: `boundary-${index}`,
+        d: path(feature),
+      }))
+      .filter((feature) => feature.d)
+
+    const spaceTypePaths = (spaceTypes?.features || [])
+      .filter((feature) => VISIBLE_SPACE_TYPES.includes(feature.properties?.space_type))
+      .map((feature, index) => {
+        const spaceType = feature.properties.space_type
+        const d = path(feature)
+        return d
+          ? {
+              id: `${spaceType}-${index}`,
+              d,
+              spaceType,
+              style: SPACE_TYPE_STYLE[spaceType],
+            }
+          : null
+      })
+      .filter(Boolean)
+
+    const places = recommendedPlaces
+      .map((place) => {
+        const point = projection([place.lng, place.lat])
+        if (!point) return null
+        const focusPlaceId = isBirdPage ? state?.selectedPlaceId || state?.hoveredLocation : null
+        const isPage2Focus = focusPlaceId === place.id
+        const isPage2Selected = state?.selectedPlaceId === place.id
+        return {
+          ...place,
+          x: point[0],
+          y: point[1],
+          r: isBirdPage ? speciesRadius(place.speciesCount) : placeRadius(place.recordCount),
+          color: PLACE_TYPE_COLORS[place.type] || '#7EA94E',
+          visualState: isBirdPage
+            ? {
+                dimmed: Boolean(state?.selectedPlaceId && !isPage2Selected),
+                highlighted: isPage2Focus,
+                isSelected: isPage2Selected,
+                isFocus: isPage2Focus,
+              }
+            : getLocationState(place.raw, state, speciesById),
+        }
+      })
+      .filter(Boolean)
+
+    return { boundary: boundaryPaths, spaceTypes: spaceTypePaths, places }
+  }, [boundary, isBirdPage, spaceTypes, state])
+
+  const selectedId = isBirdPage ? state?.selectedPlaceId : state?.selectedLocation
+  const selectedPlace = selectedId ? recommendedPlaceById[selectedId] : null
+  const hoveredPlace = state?.hoveredLocation ? recommendedPlaceById[state.hoveredLocation] : null
+  const activePlace = selectedPlace || hoveredPlace
+  const selectedPoint = selectedPlace ? mapData.places.find((place) => place.id === selectedPlace.id) : null
+  const activePoint = activePlace ? mapData.places.find((place) => place.id === activePlace.id) : null
+  const shouldZoom = Boolean(isZoomed && selectedPoint)
+  const zoomWidth = VB_W / ZOOM_SCALE
+  const zoomHeight = VB_H / ZOOM_SCALE
+  const zoomX = shouldZoom ? clamp(selectedPoint.x - zoomWidth * ZOOM_ANCHOR_X, 0, VB_W - zoomWidth) : 0
+  const zoomY = shouldZoom ? clamp(selectedPoint.y - zoomHeight * ZOOM_ANCHOR_Y, 0, VB_H - zoomHeight) : 0
+  const currentViewBox = shouldZoom
+    ? `${zoomX} ${zoomY} ${zoomWidth} ${zoomHeight}`
+    : `0 0 ${VB_W} ${VB_H}`
+  const activeMonths = activePoint ? parseBestMonths(activePoint.bestMonths) : []
+  const activeBirdNames = activePoint ? getRepresentativeBirdNames(activePoint) : []
+  const legendMetric = isBirdPage ? '物种数' : '观测记录数'
+  const legendNote = isBirdPage ? '气泡越大，地点记录到的鸟种越多' : '气泡越大，公开观测记录越多'
+
+  const resetMapView = () => {
+    setIsZoomed(false)
+    if (isBirdPage) {
+      actions?.select('PlaceId', null)
+      actions?.select('BirdGroup', null)
+    }
   }
 
   return (
-    <div className={`bird-map ${entered ? 'is-entered' : ''}`} onMouseMove={onMove}>
-      <svg
-        className="bird-map__svg"
-        viewBox={`0 0 ${VB_W} ${VB_H}`}
-        preserveAspectRatio="xMidYMid meet"
-        role="img"
-        aria-label="杭州鸟类观测地图"
-      >
-        <rect x="0" y="0" width={VB_W} height={VB_H} fill="transparent" onClick={() => actions.select('Location', null)} />
-
-        <MapBackdrop />
-
-        {/* 原始观测点背景 */}
-        <g className="raw-points" pointerEvents="none">
-          {rawObservationPoints.map((p, i) => (
-            <circle
-              key={i}
-              cx={(p.x / 100) * VB_W}
-              cy={(p.y / 100) * VB_H}
-              r={1.6}
-              fill="#3A423D"
-              opacity={0.28}
-              className="raw-dot"
-              style={{ animationDelay: `${0.2 + (i % 30) * 0.012}s` }}
-            />
-          ))}
-        </g>
-
-        {/* 聚合气泡 */}
-        {mapBubbles.map((loc, i) => {
-          const { dimmed, highlighted, isFocus } = getLocationState(loc, state, speciesById)
-          const r = sizeScale(loc.record_count)
-          const cx = (loc.x / 100) * VB_W
-          const cy = (loc.y / 100) * VB_H
-          const showLabel = loc.is_recommended || isFocus
-          return (
-            <g
-              key={loc.location_id}
-              className={`bubble ${dimmed ? 'is-dimmed' : ''} ${highlighted ? 'is-hi' : ''}`}
-              transform={`translate(${cx},${cy})`}
-              style={{ animationDelay: `${0.5 + i * 0.07}s` }}
-              onMouseEnter={(e) => onEnter(loc, e)}
-              onMouseLeave={onLeave}
-              onClick={(e) => {
-                e.stopPropagation()
-                actions.select('Location', state.selectedLocation === loc.location_id ? null : loc.location_id)
-              }}
-            >
-              {loc.is_recommended && (
-                <circle className="bubble__rec" r={r + 5} fill="none" stroke="#D9963E" strokeWidth="1.6" />
-              )}
-              <circle
-                className="bubble__core"
-                r={isFocus ? r * 1.16 : r}
-                fill={fillScale(loc.species_count)}
-                fillOpacity={0.82}
-                stroke="#fff"
-                strokeWidth="1.4"
-              />
-              {showLabel && (
-                <text className="bubble__label" y={-r - 8} textAnchor="middle">
-                  {loc.location_name}
-                </text>
-              )}
-            </g>
-          )
-        })}
-      </svg>
-
-      <MapLegend />
-
-      {/* 选中地点的轻量注释浮层 */}
-      {selected && (
-        <LocationAnnotation loc={selected} onClose={() => actions.select('Location', null)} />
-      )}
-
-      <Tooltip visible={tip.visible} x={tip.x} y={tip.y}>
-        {tip.loc && (
-          <>
-            <div className="bw-tooltip__title">{tip.loc.location_name}</div>
-            <div className="bw-tooltip__row"><span>记录数</span><strong>{formatNumber(tip.loc.record_count)}</strong></div>
-            <div className="bw-tooltip__row"><span>物种数</span><strong>{tip.loc.species_count}</strong></div>
-            <div className="bw-tooltip__row"><span>主要空间</span><strong>{SPACE_TYPES[tip.loc.dominant_space_type].label}</strong></div>
-            <div className="bw-tooltip__row"><span>推荐月份</span><strong>{tip.loc.best_months.join('·')} 月</strong></div>
-            <div className="bw-tooltip__row">
-              <span>代表鸟</span>
-              <strong>{tip.loc.representative_species.slice(0, 3).map((id) => speciesById[id]?.chinese_name).join('、')}</strong>
-            </div>
-          </>
+    <div className={`bird-map ${entered ? 'is-entered' : ''} ${shouldZoom ? 'is-zoomed' : ''}`}>
+      <div className="bird-map__canvas">
+        {shouldZoom && (
+          <button className="map-reset" type="button" onClick={resetMapView}>
+            {isBirdPage ? '返回全杭州' : '返回全图'}
+          </button>
         )}
-      </Tooltip>
-    </div>
-  )
-}
 
-function LocationAnnotation({ loc, onClose }) {
-  const reps = loc.representative_species.slice(0, 3).map((id) => speciesById[id]?.chinese_name).filter(Boolean)
-  // 右上/左上自动避让：靠右的点把卡片放左侧
-  const onRight = loc.x > 58
-  return (
-    <div
-      className="map-annot"
-      style={{
-        left: `${loc.x}%`,
-        top: `${loc.y}%`,
-        transform: `translate(${onRight ? 'calc(-100% - 16px)' : '16px'}, -50%)`,
-      }}
-    >
-      <button className="map-annot__close" onClick={onClose} aria-label="关闭">×</button>
-      <div className="map-annot__name">{loc.location_name}</div>
-      <div className="map-annot__tag">{SPACE_TYPES[loc.dominant_space_type].label}{loc.is_recommended ? ' · 推荐' : ''}</div>
-      <div className="map-annot__stats">
-        <span><b className="num">{formatNumber(loc.record_count)}</b>记录</span>
-        <span><b className="num">{loc.species_count}</b>物种</span>
-      </div>
-      <div className="map-annot__row">推荐月份 · {loc.best_months.join(' · ')} 月</div>
-      <div className="map-annot__row">代表鸟 · {reps.join('、')}</div>
-    </div>
-  )
-}
+        <svg
+          className="bird-map__svg"
+          viewBox={currentViewBox}
+          preserveAspectRatio="xMidYMid meet"
+          role="img"
+          aria-label="杭州鸟类观测地图"
+        >
+          <g className="map-layer">
+            {mapData.spaceTypes.map((feature) => (
+              <path
+                key={feature.id}
+                className={`map-space-type map-space-type--${feature.spaceType}`}
+                d={feature.d}
+                fill={feature.style.fill}
+                fillOpacity={feature.style.fillOpacity}
+                stroke={feature.style.stroke}
+              />
+            ))}
 
-function MapBackdrop() {
-  return (
-    <g className="map-backdrop" pointerEvents="none">
-      <path
-        d="M250,70 C360,40 520,52 640,90 C760,128 860,160 905,260 C940,338 905,430 870,520 C835,612 760,690 640,712 C520,734 380,720 290,672 C205,628 130,560 110,470 C92,386 120,300 150,220 C176,150 190,92 250,70 Z"
-        fill="#FFFFFF"
-        stroke="#D6D8D4"
-        strokeWidth="1.4"
-      />
-      <path d="M300,520 C360,470 460,470 520,520 C560,560 540,640 470,660 C400,678 320,640 300,580 Z" fill="#DDEAD8" opacity="0.9" />
-      <path d="M520,120 C600,100 680,130 700,200 C712,250 670,300 600,300 C540,300 500,250 500,190 C500,160 500,135 520,120 Z" fill="#DDEAD8" opacity="0.8" />
-      <path d="M260,250 C320,230 380,260 380,320 C380,370 330,392 280,380 C236,370 220,310 240,278 Z" fill="#DDEAD8" opacity="0.75" />
-      <ellipse cx="450" cy="410" rx="80" ry="64" fill="#BFDCEB" opacity="0.92" />
-      <path d="M150,260 C210,250 250,290 240,340 C232,380 180,392 150,360 C126,335 122,288 150,260 Z" fill="#BFDCEB" opacity="0.7" />
-      <path d="M560,570 C650,530 760,550 885,510 C845,570 765,648 665,680 C605,698 545,668 545,618 C545,596 548,580 560,570 Z" fill="#BFDCEB" opacity="0.82" />
-      <path d="M420,175 C470,205 520,225 560,265" fill="none" stroke="#BFDCEB" strokeWidth="9" strokeLinecap="round" opacity="0.7" />
-    </g>
-  )
-}
+            {mapData.boundary.map((feature) => (
+              <path key={feature.id} className="map-boundary" d={feature.d} />
+            ))}
 
-function MapLegend() {
-  return (
-    <div className="map-legend">
-      <div className="map-legend__row">
-        <span className="map-legend__dots"><i className="d s" /><i className="d m" /><i className="d l" /></span>
-        <span>记录数（气泡大小）</span>
+            <g className="place-layer">
+              {mapData.places.map((place, index) => {
+                const { dimmed, highlighted, isSelected, isFocus } = place.visualState
+                const iconScale = place.r * 0.55
+                return (
+                  <g
+                    key={place.id}
+                    className={`map-place ${dimmed ? 'is-dimmed' : ''} ${
+                      highlighted || isFocus ? 'is-hi' : ''
+                    } ${isSelected ? 'is-selected' : ''}`}
+                    style={{ '--place-color': place.color, animationDelay: `${index * 45}ms` }}
+                    transform={`translate(${place.x},${place.y})`}
+                    onMouseEnter={() => actions?.hover('Location', place.id)}
+                    onMouseLeave={() => actions?.hover('Location', null)}
+                    onClick={() => actions?.select(isBirdPage ? 'PlaceId' : 'Location', isSelected ? null : place.id)}
+                    role="button"
+                    tabIndex="0"
+                    aria-label={`${place.name}, ${place.recordCount} records, ${place.speciesCount} species`}
+                    onKeyDown={(event) => {
+                      if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault()
+                        actions?.select(isBirdPage ? 'PlaceId' : 'Location', isSelected ? null : place.id)
+                      }
+                    }}
+                  >
+                    <circle className="map-place__halo" r={place.r + 8} />
+                    <g className="map-place__pin" transform={`scale(${isSelected ? iconScale * 1.16 : iconScale})`}>
+                      <path
+                        className="map-place__pin-body"
+                        d="M0 0 C-0.85 -0.88 -1.22 -1.52 -1.22 -2.18 C-1.22 -3.02 -0.68 -3.64 0 -3.64 C0.68 -3.64 1.22 -3.02 1.22 -2.18 C1.22 -1.52 0.85 -0.88 0 0 Z"
+                      />
+                      <circle className="map-place__pin-hole" cx="0" cy="-2.25" r="0.36" />
+                    </g>
+                    {(highlighted || isFocus) && (
+                      <text className="map-place__label" y={-(place.r + 22)} textAnchor="middle">
+                        {place.name}
+                      </text>
+                    )}
+                  </g>
+                )
+              })}
+            </g>
+          </g>
+
+          {!boundary && !loadError && (
+            <text x={VB_W / 2} y={VB_H / 2} textAnchor="middle" className="map-status-message">
+              地图加载中
+            </text>
+          )}
+          {loadError && (
+            <text x={VB_W / 2} y={VB_H / 2} textAnchor="middle" className="map-status-message">
+              地图加载失败
+            </text>
+          )}
+        </svg>
+
+        {activePoint && (
+          <aside className="map-annot">
+            <button
+              className="map-annot__close"
+              type="button"
+              onClick={() => actions?.select(isBirdPage ? 'PlaceId' : 'Location', null)}
+            >
+              x
+            </button>
+            <div className="map-annot__name">{activePoint.name}</div>
+            <div className="map-annot__tag">{activePoint.typeLabel}</div>
+            <div className="map-annot__stats">
+              <span>
+                <b>{formatNumber(activePoint.recordCount)}</b>记录
+              </span>
+              <span>
+                <b>{activePoint.speciesCount}</b>物种
+              </span>
+            </div>
+            <div className="map-annot__row map-annot__month-row">
+              <span>推荐月份</span>
+              <div className="place-month" aria-label={`推荐月份：${activeMonths.join('、')}月`}>
+                <div className="place-month-bar">
+                  {MONTHS.map((month) => (
+                    <span
+                      key={month}
+                      className={`place-month-dot ${activeMonths.includes(month) ? 'is-active' : ''}`}
+                    />
+                  ))}
+                </div>
+                <div className="place-month-labels">
+                  <span>1</span>
+                  <span>6</span>
+                  <span>12</span>
+                </div>
+              </div>
+            </div>
+            {activeBirdNames.length > 0 && (
+              <div className="map-annot__row">代表鸟 · {activeBirdNames.join('、')}</div>
+            )}
+            <div className="map-annot__tip">{TYPE_TIPS[activePoint.type] || '适合观察杭州城市鸟类'}</div>
+          </aside>
+        )}
       </div>
-      <div className="map-legend__row">
-        <span className="map-legend__ramp" />
-        <span>物种数（颜色）</span>
-      </div>
-      <div className="map-legend__row">
-        <span className="map-legend__rec" />
-        <span>推荐观鸟地点</span>
-      </div>
-      <div className="map-legend__row">
-        <span className="map-legend__raw" />
-        <span>原始观测记录</span>
+
+      <div className="map-legend" aria-hidden="true">
+        <span className="map-legend__title">{legendMetric}</span>
+        <span className="map-legend__bubble-set">
+          <span className="map-legend__bubble-item">
+            <i className="map-legend__bubble s" />
+            小
+          </span>
+          <span className="map-legend__bubble-item">
+            <i className="map-legend__bubble m" />
+            中
+          </span>
+          <span className="map-legend__bubble-item">
+            <i className="map-legend__bubble l" />
+            大
+          </span>
+        </span>
+        <span className="map-legend__note">{legendNote}，颜色辅助表示空间类型</span>
       </div>
     </div>
   )

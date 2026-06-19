@@ -1,5 +1,5 @@
 .page-title {
-  max-width: 360px;
+  max-width: 420px;
 }
 
 .page-title--right {
@@ -8,7 +8,7 @@
 
 .page-title__index {
   font-family: var(--serif);
-  font-size: 13px;
+  font-size: var(--font-small);
   letter-spacing: 0.2em;
   color: var(--accent);
   margin-bottom: 6px;
@@ -16,7 +16,7 @@
 
 .page-title__zh {
   font-family: var(--serif);
-  font-size: clamp(26px, 2.4vw, 36px);
+  font-size: var(--font-title-cn);
   font-weight: 500;
   letter-spacing: 0.02em;
   color: var(--ink);
@@ -24,7 +24,7 @@
 }
 
 .page-title__en {
-  font-size: 12px;
+  font-size: 11px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--ink-faint);
@@ -32,7 +32,7 @@
 }
 
 .page-title__intro {
-  font-size: 13px;
+  font-size: var(--font-body);
   line-height: 1.75;
   color: var(--ink-soft);
   margin-top: 12px;
@@ -40,4 +40,8 @@
 
 .page-title--right .page-title__intro {
   margin-left: auto;
+}
+
+.page-title__intro-line {
+  display: block;
 }

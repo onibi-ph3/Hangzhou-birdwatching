@@ -6,42 +6,43 @@
 
 .rec-row {
   display: grid;
-  grid-template-columns: 26px 10px 1fr auto 90px auto auto;
+  grid-template-columns: 36px 18px minmax(132px, 1fr) 66px 84px 58px 42px;
   align-items: center;
-  gap: 10px;
-  padding: 7px 2px;
+  column-gap: 8px;
+  min-height: 35px;
+  padding: 7px 0;
   border-bottom: 1px solid var(--line);
   cursor: pointer;
   transition: background 0.2s ease;
 }
 .rec-row:last-child { border-bottom: none; }
-.rec-row:hover { background: rgba(217, 150, 62, 0.06); }
-.rec-row.is-focus { background: rgba(217, 150, 62, 0.1); }
+.rec-row:hover { background: var(--row-hover); }
+.rec-row.is-focus { background: var(--row-active); }
 
-.rec-row__rank { font-size: 12px; color: var(--ink-faint); }
+.rec-row__rank { font-size: var(--font-small); color: var(--ink-faint); }
 
 .rec-row__dot {
   width: 8px; height: 8px; border-radius: 50%;
-  border: 1.6px solid var(--accent);
+  border: 1.6px solid var(--place-color, var(--accent));
   box-sizing: border-box;
 }
-.rec-row.is-focus .rec-row__dot { background: var(--accent); }
+.rec-row.is-focus .rec-row__dot { background: var(--place-color, var(--accent)); }
 
-.rec-row__name { font-size: 13.5px; color: var(--ink); white-space: nowrap; }
-.rec-row__type { font-size: 11px; color: var(--ink-soft); white-space: nowrap; }
+.rec-row__name { font-size: 13.5px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rec-row__type { font-size: var(--font-small); color: var(--ink-soft); white-space: nowrap; }
 
-.rec-row__bar { height: 6px; background: var(--line); border-radius: 999px; overflow: hidden; }
+.rec-row__bar { height: 6px; background: var(--progress-track); border-radius: 999px; overflow: hidden; }
 .rec-row__bar-fill {
   display: block; height: 100%;
-  background: var(--bubble-deep);
+  background: var(--chart-record);
   border-radius: 999px;
   transition: width 0.6s ease;
 }
 
-.rec-row__rec { font-size: 12px; color: var(--ink); min-width: 38px; text-align: right; }
-.rec-row__sp { font-size: 11px; color: var(--ink-soft); min-width: 34px; text-align: right; }
+.rec-row__rec { font-size: var(--font-small); color: var(--ink); text-align: right; }
+.rec-row__sp { font-size: var(--font-small); color: var(--ink-soft); text-align: right; }
 
 @media (max-width: 1180px) {
-  .rec-row { grid-template-columns: 24px 10px 1fr auto auto; }
+  .rec-row { grid-template-columns: 30px 16px minmax(120px, 1fr) 52px 40px; }
   .rec-row__type, .rec-row__bar { display: none; }
 }
