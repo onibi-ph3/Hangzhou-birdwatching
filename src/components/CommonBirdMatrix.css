@@ -1,19 +1,16 @@
 .bird-matrix {
   width: 100%;
-  height: 402px;
-  max-height: 402px;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
 }
 
 .bird-matrix__hint { font-size: 11px; color: var(--ink-faint); }
 
 .bird-matrix-scroll-wrap {
   position: relative;
-  flex: 1;
-  min-height: 0;
+  height: 340px;
   margin-top: 14px;
+  overflow: hidden;
 }
 
 .bird-matrix-scroll-wrap::before,
@@ -47,6 +44,7 @@
   overflow-y: auto;
   overflow-x: hidden;
   padding-right: 18px;
+  padding-bottom: 6px;
   scrollbar-width: thin;
   scrollbar-color: #9AA69A transparent;
 }
@@ -183,3 +181,87 @@
 @media (max-width: 1180px) {
   .matrix-grid { grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); }
 }
+
+/* ── Expandable species list (inside scroll container) ── */
+
+.species-list-toggle {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 18px;  /* leave room for scrollbar */
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 0;
+  font-size: 12px;
+  color: var(--ink-soft);
+  cursor: pointer;
+  user-select: none;
+  background: linear-gradient(to bottom, rgba(253,253,249,0.7) 0%, rgba(253,253,249,0.92) 40%);
+  border: none;
+  border-top: 1px solid rgba(95,136,56,0.14);
+  font-family: inherit;
+  pointer-events: auto;
+}
+.species-list-toggle:hover { color: var(--accent); }
+.species-list-toggle::before {
+  content: "";
+  display: inline-block;
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid currentColor;
+  transition: transform 0.2s ease;
+}
+.species-list-toggle.is-open::before {
+  transform: rotate(180deg);
+}
+
+.species-list-spacer {
+  height: 28px;  /* space for fixed toggle at bottom */
+}
+
+.species-list {
+  padding: 0 0 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.species-list__group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.species-list__group-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin-bottom: 2px;
+}
+.species-list__group-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.species-list__group-count {
+  font-weight: 400;
+  color: var(--ink-faint);
+  margin-left: 2px;
+}
+.species-list__names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+.species-list__name {
+  font-size: 12px;
+  color: var(--ink);
+  line-height: 1.6;
+}
+.species-list__name:hover { color: var(--accent); }

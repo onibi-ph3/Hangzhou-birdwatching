@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import './CommonBirdMatrix.css'
 import Tooltip from './Tooltip'
-import { locationById } from '../data/realData'
+import { locationById, BIRD_TYPES } from '../data/realData'
 import { commonBirdCards } from '../data/commonBirds'
+import locationSpecies from '../data/locationSpecies.json'
+import birdTypeByName from '../data/birdTypeByName.json'
 import { formatNumber } from '../utils/scales'
 
 const parseCommonMonths = (value) => {
@@ -48,6 +50,7 @@ export default function CommonBirdMatrix({ state, actions, active = true }) {
   const [hoveredBirdId, setHoveredBirdId] = useState(null)
   const [pinnedBirdId, setPinnedBirdId] = useState(null)
   const [tipPos, setTipPos] = useState({ x: 0, y: 0 })
+  const [showAllSpecies, setShowAllSpecies] = useState(false)
   const cardRefs = useRef({})
   const matrixColumns = 5
   const samplePlaceId = state.selectedPlaceId || null
@@ -55,7 +58,7 @@ export default function CommonBirdMatrix({ state, actions, active = true }) {
   const visibleBirds = useMemo(
     () =>
       commonBirdCards
-        .filter((bird) => !samplePlaceId || bird.places.includes(samplePlaceId))
+        .filter((bird) => !samplePlaceId || (locationSpecies[samplePlaceId] || []).includes(bird.chinese_name))
         .filter((bird) => !selectedBirdGroup || bird.bird_type === selectedBirdGroup)
         .sort((a, b) => b.record_count - a.record_count)
         .slice(0, 20),
@@ -65,6 +68,33 @@ export default function CommonBirdMatrix({ state, actions, active = true }) {
   const activeBirdId = pinnedBirdId || hoveredBirdId
   const activeBird = visibleBirds.find((bird) => bird.species_id === activeBirdId)
   const sampleName = samplePlaceId ? locationById[samplePlaceId]?.location_name : '全杭州'
+
+  // Collapse species list when location changes
+  useEffect(() => { setShowAllSpecies(false) }, [samplePlaceId])
+
+  // Group all species at this location by bird type
+  const groupedSpecies = useMemo(() => {
+    if (!samplePlaceId) return []
+    const speciesList = locationSpecies[samplePlaceId]
+    if (!speciesList) return []
+    const groups = {}
+    for (const name of speciesList) {
+      const type = birdTypeByName[name] || 'other'
+      if (!groups[type]) groups[type] = []
+      groups[type].push(name)
+    }
+    // Sort by BIRD_TYPES order, then alphabetically for 'other'
+    const order = Object.keys(BIRD_TYPES)
+    return Object.entries(groups)
+      .sort(([a], [b]) => {
+        const ia = order.indexOf(a), ib = order.indexOf(b)
+        if (ia === -1 && ib === -1) return a.localeCompare(b)
+        if (ia === -1) return 1
+        if (ib === -1) return -1
+        return ia - ib
+      })
+      .map(([type, names]) => ({ type, count: names.length, names }))
+  }, [samplePlaceId])
 
   const setTipFromElement = (element) => {
     if (!element) return
@@ -153,43 +183,76 @@ export default function CommonBirdMatrix({ state, actions, active = true }) {
 
       <div className="bird-matrix-scroll-wrap">
         <div className="bird-matrix-scroll" onScroll={handleMatrixScroll}>
-          <div className="matrix-grid">
-            {visibleBirds.map((bird, index) => {
-              const selected = pinnedBirdId === bird.species_id
-              const hovered = hoveredBirdId === bird.species_id || state.hoveredSpecies === bird.species_id
-              const focus = selected || hovered
-              return (
-                <button
-                  key={bird.species_id}
-                  ref={(node) => {
-                    if (node) cardRefs.current[bird.species_id] = node
-                    else delete cardRefs.current[bird.species_id]
-                  }}
-                  className={`matrix-cell bird-card ${focus ? 'is-focus' : ''} ${
-                    selected ? 'is-selected selected' : ''
-                  }`}
-                  onMouseEnter={(event) => enter(bird, event)}
-                  onMouseLeave={leave}
-                  onClick={(event) => click(bird, event)}
-                >
-                  <span className="matrix-cell__index bird-card-index">{String(index + 1).padStart(2, '0')}</span>
-                  {bird.image ? (
-                    <img className="matrix-cell__photo" src={bird.image} alt={bird.chinese_name} />
-                  ) : (
-                    <span className="matrix-cell__icon">{bird.icon}</span>
-                  )}
-                  <span className="matrix-cell__name">{bird.chinese_name}</span>
-                </button>
-              )
-            })}
-            {visibleBirds.length === 0 && (
-              <div className="matrix-empty-note">当前样本下暂无该类群代表鸟</div>
-            )}
-            {Array.from({ length: emptySlots }).map((_, index) => (
-              <div key={`matrix-empty-${index}`} className="matrix-cell matrix-cell--empty" aria-hidden="true" />
-            ))}
-          </div>
+          {showAllSpecies ? (
+            <div className="species-list">
+              {groupedSpecies.map(({ type, count, names }) => (
+                <div key={type} className="species-list__group">
+                  <div className="species-list__group-header">
+                    <span
+                      className="species-list__group-dot"
+                      style={{ background: BIRD_TYPES[type]?.color || 'var(--ink-faint)' }}
+                    />
+                    {BIRD_TYPES[type]?.label || type}
+                    <span className="species-list__group-count">{count} 种</span>
+                  </div>
+                  <div className="species-list__names">
+                    {names.map((name) => (
+                      <span key={name} className="species-list__name">{name}</span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="matrix-grid">
+              {visibleBirds.map((bird, index) => {
+                const selected = pinnedBirdId === bird.species_id
+                const hovered = hoveredBirdId === bird.species_id || state.hoveredSpecies === bird.species_id
+                const focus = selected || hovered
+                return (
+                  <button
+                    key={bird.species_id}
+                    ref={(node) => {
+                      if (node) cardRefs.current[bird.species_id] = node
+                      else delete cardRefs.current[bird.species_id]
+                    }}
+                    className={`matrix-cell bird-card ${focus ? 'is-focus' : ''} ${
+                      selected ? 'is-selected selected' : ''
+                    }`}
+                    onMouseEnter={(event) => enter(bird, event)}
+                    onMouseLeave={leave}
+                    onClick={(event) => click(bird, event)}
+                  >
+                    <span className="matrix-cell__index bird-card-index">{String(index + 1).padStart(2, '0')}</span>
+                    {bird.image ? (
+                      <img className="matrix-cell__photo" src={bird.image} alt={bird.chinese_name} />
+                    ) : (
+                      <span className="matrix-cell__icon">{bird.icon}</span>
+                    )}
+                    <span className="matrix-cell__name">{bird.chinese_name}</span>
+                  </button>
+                )
+              })}
+              {visibleBirds.length === 0 && (
+                <div className="matrix-empty-note">当前样本下暂无该类群代表鸟</div>
+              )}
+              {Array.from({ length: emptySlots }).map((_, index) => (
+                <div key={`matrix-empty-${index}`} className="matrix-cell matrix-cell--empty" aria-hidden="true" />
+              ))}
+            </div>
+          )}
+          {/* spacer so content doesn't hide behind fixed toggle */}
+          {samplePlaceId && groupedSpecies.length > 0 && <div className="species-list-spacer" />}
         </div>
+
+        {samplePlaceId && groupedSpecies.length > 0 && (
+          <button
+            className={`species-list-toggle ${showAllSpecies ? 'is-open' : ''}`}
+            onClick={() => setShowAllSpecies((v) => !v)}
+          >
+            {showAllSpecies ? '收起全部' : `该地共记录 ${groupedSpecies.reduce((s, g) => s + g.count, 0)} 种鸟 · 展开全部`}
+          </button>
+        )}
       </div>
 
       <Tooltip visible={Boolean(activeBird)} x={tipPos.x} y={tipPos.y}>
