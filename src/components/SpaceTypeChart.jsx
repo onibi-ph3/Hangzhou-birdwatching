@@ -6,11 +6,12 @@ import {
   mapBubbles,
   RARITY_COLORS,
   RARITY_LABELS,
-} from '../data/mockData'
+} from '../data/realData'
 import { formatNumber } from '../utils/scales'
 
-const maxRecord = Math.max(...spaceTypeSummary.map((d) => d.record_count))
-const maxSpecies = Math.max(...spaceTypeSummary.map((d) => d.species_count))
+const _sortedSummary = [...spaceTypeSummary].sort((a, b) => b.record_count - a.record_count)
+const maxRecord = Math.max(..._sortedSummary.map((d) => d.record_count))
+const maxSpecies = Math.max(..._sortedSummary.map((d) => d.species_count))
 
 export default function SpaceTypeChart({ state, actions }) {
   const [entered, setEntered] = useState(false)
@@ -50,7 +51,7 @@ export default function SpaceTypeChart({ state, actions }) {
       <div className="ig-axis-note"><span>← 记录数</span><span>物种数 →</span></div>
 
       <div className="space-rows">
-        {spaceTypeSummary.map((d) => {
+        {_sortedSummary.map((d) => {
           const isActive = active === d.space_type
           const isHover = hovered === d.space_type
           const dim = (active && !isActive) || (hovered && !isHover && !isActive)

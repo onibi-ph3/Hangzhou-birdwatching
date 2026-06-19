@@ -8,7 +8,7 @@ const top = getRecommended(
     ...place.raw,
     place,
   })),
-  6
+  5
 ).map((item) => item.place)
 
 const maxRec = Math.max(...top.map((place) => place.recordCount))

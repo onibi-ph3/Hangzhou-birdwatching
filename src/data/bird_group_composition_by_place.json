@@ -1,0 +1,402 @@
+{
+  "all": {
+    "songbird": 49.5,
+    "wading": 17.9,
+    "waterfowl": 13.0,
+    "raptor": 8.9,
+    "climbing": 7.7,
+    "landbird": 3.1
+  },
+  "beihu": {
+    "songbird": 55.6,
+    "wading": 18.8,
+    "waterfowl": 12.0,
+    "raptor": 4.2,
+    "climbing": 3.9,
+    "landbird": 5.5
+  },
+  "jiangyangfan": {
+    "songbird": 72.6,
+    "wading": 8.5,
+    "waterfowl": 6.3,
+    "raptor": 0.6,
+    "climbing": 7.4,
+    "landbird": 4.7
+  },
+  "nanhu": {
+    "songbird": 46.0,
+    "wading": 28.7,
+    "waterfowl": 13.7,
+    "raptor": 3.6,
+    "climbing": 2.7,
+    "landbird": 5.3
+  },
+  "zijingang": {
+    "songbird": 65.7,
+    "wading": 17.1,
+    "waterfowl": 7.6,
+    "raptor": 1.0,
+    "climbing": 3.0,
+    "landbird": 5.6
+  },
+  "botanical": {
+    "songbird": 71.3,
+    "wading": 6.8,
+    "waterfowl": 8.8,
+    "raptor": 1.6,
+    "climbing": 7.3,
+    "landbird": 4.1
+  },
+  "xixi": {
+    "songbird": 47.7,
+    "wading": 24.0,
+    "waterfowl": 16.7,
+    "raptor": 1.0,
+    "climbing": 5.8,
+    "landbird": 4.8
+  },
+  "qingshanhu": {
+    "songbird": 45.2,
+    "wading": 22.6,
+    "waterfowl": 21.8,
+    "raptor": 2.0,
+    "climbing": 3.8,
+    "landbird": 4.5
+  },
+  "wufengdao": {
+    "songbird": 53.7,
+    "wading": 20.0,
+    "waterfowl": 12.3,
+    "raptor": 6.6,
+    "climbing": 2.3,
+    "landbird": 5.1
+  },
+  "tianmushan": {
+    "songbird": 78.1,
+    "wading": 1.8,
+    "waterfowl": 0.6,
+    "raptor": 6.7,
+    "climbing": 7.1,
+    "landbird": 5.6
+  },
+  "taizijian": {
+    "songbird": 85.3,
+    "wading": 0.8,
+    "waterfowl": 0.1,
+    "raptor": 4.7,
+    "climbing": 6.3,
+    "landbird": 2.9
+  },
+  "wuchang": {
+    "songbird": 64.8,
+    "wading": 15.3,
+    "waterfowl": 5.1,
+    "raptor": 1.6,
+    "climbing": 8.4,
+    "landbird": 4.6
+  },
+  "daqinggu": {
+    "songbird": 91.2,
+    "wading": 0.3,
+    "waterfowl": 0.1,
+    "raptor": 1.5,
+    "climbing": 2.5,
+    "landbird": 4.4
+  },
+  "siwuling": {
+    "songbird": 83.9,
+    "wading": 1.6,
+    "waterfowl": 0.1,
+    "raptor": 3.1,
+    "climbing": 3.2,
+    "landbird": 8.1
+  },
+  "puyan": {
+    "songbird": 33.6,
+    "wading": 10.7,
+    "waterfowl": 48.5,
+    "raptor": 1.7,
+    "climbing": 0.7,
+    "landbird": 4.8
+  },
+  "baimahu": {
+    "songbird": 63.8,
+    "wading": 17.9,
+    "waterfowl": 5.2,
+    "raptor": 0.5,
+    "climbing": 4.4,
+    "landbird": 8.3
+  },
+  "westlake": {
+    "songbird": 45.6,
+    "wading": 14.4,
+    "waterfowl": 31.7,
+    "raptor": 0.6,
+    "climbing": 2.1,
+    "landbird": 5.5
+  },
+  "qiandaohu": {
+    "songbird": 73.6,
+    "wading": 3.3,
+    "waterfowl": 5.3,
+    "raptor": 9.7,
+    "climbing": 4.8,
+    "landbird": 3.2
+  },
+  "xianlin": {
+    "songbird": 77.2,
+    "wading": 5.9,
+    "waterfowl": 7.4,
+    "raptor": 3.5,
+    "climbing": 2.5,
+    "landbird": 3.4
+  },
+  "liangzhu": {
+    "songbird": 58.7,
+    "wading": 22.2,
+    "waterfowl": 6.8,
+    "raptor": 1.3,
+    "climbing": 1.8,
+    "landbird": 9.2
+  },
+  "yuanbaosha": {
+    "songbird": 57.2,
+    "wading": 25.5,
+    "waterfowl": 8.8,
+    "raptor": 0.5,
+    "climbing": 3.1,
+    "landbird": 4.9
+  },
+  "tongjianhu": {
+    "songbird": 71.3,
+    "wading": 11.3,
+    "waterfowl": 8.4,
+    "raptor": 0.8,
+    "climbing": 3.4,
+    "landbird": 4.7
+  },
+  "laoheshan": {
+    "songbird": 92.6,
+    "wading": 0.0,
+    "waterfowl": 0.0,
+    "raptor": 0.0,
+    "climbing": 3.2,
+    "landbird": 4.1
+  },
+  "daquwan": {
+    "songbird": 17.2,
+    "wading": 40.6,
+    "waterfowl": 36.6,
+    "raptor": 2.0,
+    "climbing": 2.9,
+    "landbird": 0.7
+  },
+  "zjutpingfeng": {
+    "songbird": 72.7,
+    "wading": 15.5,
+    "waterfowl": 0.5,
+    "raptor": 0.0,
+    "climbing": 3.9,
+    "landbird": 7.5
+  },
+  "banshan": {
+    "songbird": 74.2,
+    "wading": 1.1,
+    "waterfowl": 1.4,
+    "raptor": 14.9,
+    "climbing": 4.6,
+    "landbird": 3.8
+  },
+  "sigongduan": {
+    "songbird": 47.8,
+    "wading": 33.1,
+    "waterfowl": 2.7,
+    "raptor": 4.2,
+    "climbing": 4.2,
+    "landbird": 8.1
+  },
+  "jiangcun": {
+    "songbird": 73.7,
+    "wading": 12.2,
+    "waterfowl": 3.3,
+    "raptor": 3.0,
+    "climbing": 2.6,
+    "landbird": 5.3
+  },
+  "qingliangfeng": {
+    "songbird": 77.0,
+    "wading": 2.1,
+    "waterfowl": 1.0,
+    "raptor": 8.2,
+    "climbing": 6.2,
+    "landbird": 5.5
+  },
+  "zhoupu": {
+    "songbird": 65.0,
+    "wading": 21.7,
+    "waterfowl": 1.7,
+    "raptor": 5.6,
+    "climbing": 2.1,
+    "landbird": 3.8
+  },
+  "wuchaoshan": {
+    "songbird": 80.4,
+    "wading": 0.9,
+    "waterfowl": 0.0,
+    "raptor": 6.8,
+    "climbing": 1.8,
+    "landbird": 10.0
+  },
+  "xianghu": {
+    "songbird": 51.7,
+    "wading": 24.2,
+    "waterfowl": 13.3,
+    "raptor": 1.4,
+    "climbing": 0.9,
+    "landbird": 8.5
+  },
+  "huapu": {
+    "songbird": 68.3,
+    "wading": 8.7,
+    "waterfowl": 13.5,
+    "raptor": 2.4,
+    "climbing": 4.3,
+    "landbird": 2.9
+  },
+  "culture_plaza": {
+    "songbird": 87.9,
+    "wading": 5.0,
+    "waterfowl": 0.0,
+    "raptor": 0.0,
+    "climbing": 0.5,
+    "landbird": 6.5
+  },
+  "linpingshan": {
+    "songbird": 80.6,
+    "wading": 0.0,
+    "waterfowl": 0.6,
+    "raptor": 11.4,
+    "climbing": 4.0,
+    "landbird": 3.4
+  },
+  "tongzhoudao": {
+    "songbird": 75.1,
+    "wading": 4.1,
+    "waterfowl": 7.1,
+    "raptor": 5.3,
+    "climbing": 3.6,
+    "landbird": 4.7
+  },
+  "qiujiaqiao": {
+    "songbird": 36.9,
+    "wading": 56.5,
+    "waterfowl": 0.0,
+    "raptor": 1.2,
+    "climbing": 0.0,
+    "landbird": 5.4
+  },
+  "maojiabu": {
+    "songbird": 47.5,
+    "wading": 24.4,
+    "waterfowl": 26.2,
+    "raptor": 0.0,
+    "climbing": 1.2,
+    "landbird": 0.6
+  },
+  "xiangfu": {
+    "songbird": 82.6,
+    "wading": 5.8,
+    "waterfowl": 0.0,
+    "raptor": 0.6,
+    "climbing": 3.2,
+    "landbird": 7.7
+  },
+  "liulang": {
+    "songbird": 53.6,
+    "wading": 7.1,
+    "waterfowl": 23.6,
+    "raptor": 0.7,
+    "climbing": 6.4,
+    "landbird": 8.6
+  },
+  "jiubao": {
+    "songbird": 49.6,
+    "wading": 38.0,
+    "waterfowl": 5.1,
+    "raptor": 0.7,
+    "climbing": 3.6,
+    "landbird": 2.9
+  },
+  "huaixilu": {
+    "songbird": 73.5,
+    "wading": 11.0,
+    "waterfowl": 5.9,
+    "raptor": 0.0,
+    "climbing": 1.5,
+    "landbird": 8.1
+  },
+  "yuquan": {
+    "songbird": 72.0,
+    "wading": 1.5,
+    "waterfowl": 1.5,
+    "raptor": 10.6,
+    "climbing": 9.8,
+    "landbird": 4.5
+  },
+  "shigongduan": {
+    "songbird": 53.8,
+    "wading": 23.8,
+    "waterfowl": 15.4,
+    "raptor": 2.3,
+    "climbing": 0.0,
+    "landbird": 4.6
+  },
+  "yungu": {
+    "songbird": 63.6,
+    "wading": 23.3,
+    "waterfowl": 2.3,
+    "raptor": 2.3,
+    "climbing": 0.8,
+    "landbird": 7.8
+  },
+  "jingshan": {
+    "songbird": 82.4,
+    "wading": 0.0,
+    "waterfowl": 0.0,
+    "raptor": 5.9,
+    "climbing": 2.5,
+    "landbird": 9.2
+  },
+  "baoshi": {
+    "songbird": 90.7,
+    "wading": 3.4,
+    "waterfowl": 4.2,
+    "raptor": 0.8,
+    "climbing": 0.8,
+    "landbird": 0.0
+  },
+  "yunmeng": {
+    "songbird": 62.2,
+    "wading": 18.0,
+    "waterfowl": 9.9,
+    "raptor": 0.9,
+    "climbing": 1.8,
+    "landbird": 7.2
+  },
+  "yanjiang": {
+    "songbird": 77.8,
+    "wading": 10.2,
+    "waterfowl": 2.8,
+    "raptor": 0.9,
+    "climbing": 2.8,
+    "landbird": 5.6
+  },
+  "xianzhaosi": {
+    "songbird": 76.7,
+    "wading": 5.8,
+    "waterfowl": 1.0,
+    "raptor": 7.8,
+    "climbing": 3.9,
+    "landbird": 4.9
+  }
+}

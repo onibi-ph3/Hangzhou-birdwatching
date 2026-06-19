@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { geoMercator, geoPath } from 'd3'
 import './BirdMap.css'
-import { speciesById } from '../data/mockData'
+import { speciesById } from '../data/realData'
+import { BIRD_TYPES } from '../data/designTokens'
 import { PLACE_TYPE_COLORS, recommendedPlaceById, recommendedPlaces } from '../data/recommendedPlaces'
 import { getLocationState } from '../utils/filters'
 import { formatNumber, sqrtScale } from '../utils/scales'
@@ -33,15 +34,18 @@ const SPACE_TYPE_STYLE = {
   },
 }
 
-const TYPE_TIPS = {
-  wetland: '适合湿地鸟类观察',
-  water: '适合水鸟和涉禽观察',
-  forest: '适合林地鸣禽观察',
-  park: '适合城市公园常见鸟观察',
-  campus: '适合校园绿地轻量观察',
-  grassland: '适合开阔草地鸟类观察',
-  built_up: '适合城市常见鸟观察',
-  other_urban: '适合城市边缘空间观察',
+const getPlaceTip = (place) => {
+  const pct = place.raw?.functional_group_pct
+  if (!pct) return '适合观察杭州城市鸟类'
+  const groups = Object.entries(pct)
+    .map(([k, v]) => ({ label: BIRD_TYPES[k]?.label || k, pct: v }))
+    .sort((a, b) => b.pct - a.pct)
+  const top = groups.filter((g) => g.pct >= 8)
+  if (top.length === 0) return '适合观察杭州城市鸟类'
+  if (top.length === 1) return `以${top[0].label}为主（${top[0].pct.toFixed(1)}%）`
+  const main = top[0]
+  const rest = top.slice(1).map((g) => `${g.label}（${g.pct.toFixed(1)}%）`).join('、')
+  return `以${main.label}为主（${main.pct.toFixed(1)}%），${rest}亦较常见`
 }
 
 const maxPlaceRecord = Math.max(...recommendedPlaces.map((place) => place.recordCount))
@@ -279,12 +283,26 @@ export default function BirdMap({ state, actions, entered }) {
                       />
                       <circle className="map-place__pin-hole" cx="0" cy="-2.25" r="0.36" />
                     </g>
-                    {(highlighted || isFocus) && (
-                      <text className="map-place__label" y={-(place.r + 22)} textAnchor="middle">
-                        {place.name}
-                      </text>
-                    )}
                   </g>
+                )
+              })}
+            </g>
+
+            {/* 悬浮标签层——置于最顶层，避免被其他元素遮挡 */}
+            <g className="map-labels-layer">
+              {mapData.places.map((place) => {
+                const { dimmed, highlighted, isSelected, isFocus } = place.visualState
+                if (!highlighted && !isFocus) return null
+                return (
+                  <text
+                    key={`label-${place.id}`}
+                    className="map-place__label"
+                    x={place.x}
+                    y={place.y - (place.r + 22)}
+                    textAnchor="middle"
+                  >
+                    {place.name}
+                  </text>
                 )
               })}
             </g>
@@ -342,7 +360,7 @@ export default function BirdMap({ state, actions, entered }) {
             {activeBirdNames.length > 0 && (
               <div className="map-annot__row">代表鸟 · {activeBirdNames.join('、')}</div>
             )}
-            <div className="map-annot__tip">{TYPE_TIPS[activePoint.type] || '适合观察杭州城市鸟类'}</div>
+            <div className="map-annot__tip">{getPlaceTip(activePoint)}</div>
           </aside>
         )}
       </div>

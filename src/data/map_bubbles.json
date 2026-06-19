@@ -1,0 +1,1570 @@
+[
+  {
+    "location_id": "beihu",
+    "location_name": "北湖草荡",
+    "longitude": 119.93166,
+    "latitude": 30.3423,
+    "record_count": 8886,
+    "species_count": 236,
+    "best_months": [
+      6,
+      10,
+      11,
+      12
+    ],
+    "dominant_space_type": "water",
+    "dominant_bird_type": "songbird",
+    "is_recommended": true,
+    "functional_group_pct": {
+      "songbird": 55.6,
+      "wading": 18.8,
+      "waterfowl": 12.0,
+      "raptor": 4.2,
+      "climbing": 3.9,
+      "landbird": 5.5
+    },
+    "representative_species": [
+      "斑嘴鸭",
+      "白鹭",
+      "棕背伯劳",
+      "黑水鸡",
+      "喜鹊"
+    ]
+  },
+  {
+    "location_id": "jiangyangfan",
+    "location_name": "江洋畈生态公园",
+    "longitude": 120.14195,
+    "latitude": 30.20691,
+    "record_count": 6613,
+    "species_count": 171,
+    "best_months": [
+      5,
+      9,
+      11,
+      12
+    ],
+    "dominant_space_type": "other_urban",
+    "dominant_bird_type": "songbird",
+    "is_recommended": true,
+    "functional_group_pct": {
+      "songbird": 72.6,
+      "wading": 8.5,
+      "waterfowl": 6.3,
+      "raptor": 0.6,
+      "climbing": 7.4,
+      "landbird": 4.7
+    },
+    "representative_species": [
+      "苍背山雀",
+      "白头鹎",
+      "红头长尾山雀",
+      "栗背短脚鹎",
+      "小䴙䴘"
+    ]
+  },
+  {
+    "location_id": "nanhu",
+    "location_name": "余杭南湖",
+    "longitude": 119.91719,
+    "latitude": 30.25751,
+    "record_count": 6285,
+    "species_count": 240,
+    "best_months": [
+      4,
+      9,
+      10,
+      12
+    ],
+    "dominant_space_type": "water",
+    "dominant_bird_type": "songbird",
+    "is_recommended": true,
+    "functional_group_pct": {
+      "songbird": 46.0,
+      "wading": 28.7,
+      "waterfowl": 13.7,
+      "raptor": 3.6,
+      "climbing": 2.7,
+      "landbird": 5.3
+    },
+    "representative_species": [
+      "斑嘴鸭",
+      "苍鹭",
+      "白鹭",
+      "凤头䴙䴘",
+      "纯色山鹪莺"
+    ]
+  },
+  {
+    "location_id": "zijingang",
+    "location_name": "浙江大学紫金港校区",
+    "longitude": 120.08269,
+    "latitude": 30.30056,
+    "record_count": 5413,
+    "species_count": 186,
+    "best_months": [
+      4,
+      9,
+      10,
+      11
+    ],
+    "dominant_space_type": "water",
+    "dominant_bird_type": "songbird",
+    "is_recommended": true,
+    "functional_group_pct": {
+      "songbird": 65.7,
+      "wading": 17.1,
+      "waterfowl": 7.6,
+      "raptor": 1.0,
+      "climbing": 3.0,
+      "landbird": 5.6
+    },
+    "representative_species": [
+      "白头鹎",
+      "喜鹊",
+      "珠颈斑鸠",
+      "黑水鸡",
+      "乌鸫"
+    ]
+  },
+  {
+    "location_id": "botanical",
+    "location_name": "杭州植物园",
+    "longitude": 120.11968,
+    "latitude": 30.25229,
+    "record_count": 4683,
+    "species_count": 162,
+    "best_months": [
+      1,
+      3,
+      5,
+      10
+    ],
+    "dominant_space_type": "other_urban",
+    "dominant_bird_type": "songbird",
+    "is_recommended": true,
+    "functional_group_pct": {
+      "songbird": 71.3,
+      "wading": 6.8,
+      "waterfowl": 8.8,
+      "raptor": 1.6,
+      "climbing": 7.3,
+      "landbird": 4.1
+    },
+    "representative_species": [
+      "乌鸫",
+      "苍背山雀",
+      "黑短脚鹎",
+      "白头鹎",
+      "斑嘴鸭"
+    ]
+  },
+  {
+    "location_id": "xixi",
+    "location_name": "西溪国家湿地公园",
+    "longitude": 120.06947,
+    "latitude": 30.2674,
+    "record_count": 3429,
+    "species_count": 160,
+    "best_months": [
+      3,
+      4,
+      8,
+      12
+    ],
+    "dominant_space_type": "water",
+    "dominant_bird_type": "songbird",
+    "is_recommended": true,
+    "functional_group_pct": {
+      "songbird": 47.7,
+      "wading": 24.0,
+      "waterfowl": 16.7,
+      "raptor": 1.0,
+      "climbing": 5.8,
+      "landbird": 4.8
+    },
+    "representative_species": [
+      "小䴙䴘",
+      "黑水鸡",
+      "白头鹎",
+      "白鹭",
+      "斑嘴鸭"
+    ]
+  },
+  {
+    "location_id": "qingshanhu",
+    "location_name": "青山湖",
+    "longitude": 119.75746,
+    "latitude": 30.23977,
+    "record_count": 3083,
+    "species_count": 174,
+    "best_months": [
+      3,
+      9,
+      11,
+      12
+    ],
+    "dominant_space_type": "other_urban",
+    "dominant_bird_type": "songbird",
+    "is_recommended": true,
+    "functional_group_pct": {
+      "songbird": 45.2,
+      "wading": 22.6,
+      "waterfowl": 21.8,
+      "raptor": 2.0,
+      "climbing": 3.8,
+      "landbird": 4.5
+    },
+    "representative_species": [
+      "斑嘴鸭",
+      "白鹭",
+      "黑水鸡",
+      "绿翅鸭",
+      "白骨顶"
+    ]
+  },
+  {
+    "location_id": "wufengdao",
+    "location_name": "五丰岛",
+    "longitude": 120.12135,
+    "latitude": 30.09366,
+    "record_count": 2542,
+    "species_count": 192,
+    "best_months": [
+      4,
+      10,
+      11,
+      12
+    ],
+    "dominant_space_type": "water",
+    "dominant_bird_type": "songbird",
+    "is_recommended": true,
+    "functional_group_pct": {
+      "songbird": 53.7,
+      "wading": 20.0,
+      "waterfowl": 12.3,
+      "raptor": 6.6,
+      "climbing": 2.3,
+      "landbird": 5.1
+    },
+    "representative_species": [
+      "苍鹭",
+      "白鹭",
+      "棕背伯劳",
+      "白鹡鸰",
+      "八哥"
+    ]
+  },
+  {
+    "location_id": "tianmushan",
+    "location_name": "西天目山国家级自然保护区",
+    "longitude": 119.44898,
+    "latitude": 30.33411,
+    "record_count": 1747,
+    "species_count": 135,
+    "best_months": [
+      4,
+      6,
+      7,
+      10
+    ],
+    "dominant_space_type": "forest",
+    "dominant_bird_type": "songbird",
+    "is_recommended": true,
+    "functional_group_pct": {
+      "songbird": 78.1,
+      "wading": 1.8,
+      "waterfowl": 0.6,
+      "raptor": 6.7,
+      "climbing": 7.1,
+      "landbird": 5.6
+    },
+    "representative_species": [
+      "白头鹎",
+      "领雀嘴鹎",
+      "红尾水鸲",
+      "暗绿绣眼鸟",
+      "苍背山雀"
+    ]
+  },
+  {
+    "location_id": "taizijian",
+    "location_name": "太子尖",
+    "longitude": 118.89936,
+    "latitude": 30.1751,
+    "record_count": 1733,
+    "species_count": 120,
+    "best_months": [
+      4,
+      6,
+      7,
+      8
+    ],
+    "dominant_space_type": "forest",
+    "dominant_bird_type": "songbird",
+    "is_recommended": true,
+    "functional_group_pct": {
+      "songbird": 85.3,
+      "wading": 0.8,
+      "waterfowl": 0.1,
+      "raptor": 4.7,
+      "climbing": 6.3,
+      "landbird": 2.9
+    },
+    "representative_species": [
+      "三道眉草鹀",
+      "红嘴相思鸟",
+      "华南冠纹柳莺",
+      "灰鹡鸰",
+      "强脚树莺"
+    ]
+  },
+  {
+    "location_id": "wuchang",
+    "location_name": "五常湿地",
+    "longitude": 120.0249,
+    "latitude": 30.26032,
+    "record_count": 1709,
+    "species_count": 135,
+    "best_months": [
+      5,
+      8,
+      11,
+      12
+    ],
+    "dominant_space_type": "water",
+    "dominant_bird_type": "songbird",
+    "is_recommended": true,
+    "functional_group_pct": {
+      "songbird": 64.8,
+      "wading": 15.3,
+      "waterfowl": 5.1,
+      "raptor": 1.6,
+      "climbing": 8.4,
+      "landbird": 4.6
+    },
+    "representative_species": [
+      "麻雀",
+      "白鹭",
+      "喜鹊",
+      "黑脸噪鹛",
+      "珠颈斑鸠"
+    ]
+  },
+  {
+    "location_id": "daqinggu",
+    "location_name": "大清谷",
+    "longitude": 120.07676,
+    "latitude": 30.20986,
+    "record_count": 1597,
+    "species_count": 104,
+    "best_months": [
+      2,
+      5,
+      11,
+      12
+    ],
+    "dominant_space_type": "forest",
+    "dominant_bird_type": "songbird",
+    "is_recommended": true,
+    "functional_group_pct": {
+      "songbird": 91.2,
+      "wading": 0.3,
+      "waterfowl": 0.1,
+      "raptor": 1.5,
+      "climbing": 2.5,
+      "landbird": 4.4
+    },
+    "representative_species": [
+      "栗背短脚鹎",
+      "大嘴乌鸦",
+      "淡眉雀鹛",
+      "苍背山雀",
+      "棕脸鹟莺"
+    ]
+  },
+  {
+    "location_id": "siwuling",
+    "location_name": "寺坞岭群山",
+    "longitude": 120.11787,
+    "latitude": 29.99338,
+    "record_count": 1502,
+    "species_count": 121,
+    "best_months": [
+      3,
+      4,
+      5,
+      7
+    ],
+    "dominant_space_type": "forest",
+    "dominant_bird_type": "songbird",
+    "is_recommended": true,
+    "functional_group_pct": {
+      "songbird": 83.9,
+      "wading": 1.6,
+      "waterfowl": 0.1,
+      "raptor": 3.1,
+      "climbing": 3.2,
+      "landbird": 8.1
+    },
+    "representative_species": [
+      "白头鹎",
+      "苍背山雀",
+      "栗背短脚鹎",
+      "黑短脚鹎",
+      "珠颈斑鸠"
+    ]
+  },
+  {
+    "location_id": "puyan",
+    "location_name": "浦沿江滩",
+    "longitude": 120.14151,
+    "latitude": 30.1493,
+    "record_count": 1480,
+    "species_count": 116,
+    "best_months": [
+      1,
+      10,
+      11,
+      12
+    ],
+    "dominant_space_type": "water",
+    "dominant_bird_type": "waterfowl",
+    "is_recommended": true,
+    "functional_group_pct": {
+      "songbird": 33.6,
+      "wading": 10.7,
+      "waterfowl": 48.5,
+      "raptor": 1.7,
+      "climbing": 0.7,
+      "landbird": 4.8
+    },
+    "representative_species": [
+      "斑嘴鸭",
+      "罗纹鸭",
+      "绿头鸭",
+      "赤颈鸭",
+      "苍鹭"
+    ]
+  },
+  {
+    "location_id": "baimahu",
+    "location_name": "白马湖",
+    "longitude": 120.21059,
+    "latitude": 30.16192,
+    "record_count": 1097,
+    "species_count": 123,
+    "best_months": [
+      4,
+      5,
+      9,
+      12
+    ],
+    "dominant_space_type": "water",
+    "dominant_bird_type": "songbird",
+    "is_recommended": true,
+    "functional_group_pct": {
+      "songbird": 63.8,
+      "wading": 17.9,
+      "waterfowl": 5.2,
+      "raptor": 0.5,
+      "climbing": 4.4,
+      "landbird": 8.3
+    },
+    "representative_species": [
+      "喜鹊",
+      "小䴙䴘",
+      "白鹭",
+      "白头鹎",
+      "棕背伯劳"
+    ]
+  },
+  {
+    "location_id": "westlake",
+    "location_name": "杭州西湖",
+    "longitude": 120.14624,
+    "latitude": 30.24325,
+    "record_count": 839,
+    "species_count": 89,
+    "best_months": [
+      3,
+      5,
+      8,
+      11
+    ],
+    "dominant_space_type": "water",
+    "dominant_bird_type": "songbird",
+    "is_recommended": true,
+    "functional_group_pct": {
+      "songbird": 45.6,
+      "wading": 14.4,
+      "waterfowl": 31.7,
+      "raptor": 0.6,
+      "climbing": 2.1,
+      "landbird": 5.5
+    },
+    "representative_species": [
+      "鸳鸯",
+      "斑嘴鸭",
+      "小䴙䴘",
+      "麻雀",
+      "乌鸫"
+    ]
+  },
+  {
+    "location_id": "qiandaohu",
+    "location_name": "千岛湖",
+    "longitude": 118.97636,
+    "latitude": 29.58059,
+    "record_count": 750,
+    "species_count": 110,
+    "best_months": [
+      1,
+      4,
+      5,
+      6
+    ],
+    "dominant_space_type": "water",
+    "dominant_bird_type": "songbird",
+    "is_recommended": false,
+    "functional_group_pct": {
+      "songbird": 73.6,
+      "wading": 3.3,
+      "waterfowl": 5.3,
+      "raptor": 9.7,
+      "climbing": 4.8,
+      "landbird": 3.2
+    },
+    "representative_species": [
+      "苍背山雀",
+      "黑鸢",
+      "白头鹎",
+      "暗绿绣眼鸟",
+      "黑短脚鹎"
+    ]
+  },
+  {
+    "location_id": "xianlin",
+    "location_name": "闲林水库",
+    "longitude": 119.95291,
+    "latitude": 30.18815,
+    "record_count": 712,
+    "species_count": 106,
+    "best_months": [
+      2,
+      3,
+      11,
+      12
+    ],
+    "dominant_space_type": "other_urban",
+    "dominant_bird_type": "songbird",
+    "is_recommended": false,
+    "functional_group_pct": {
+      "songbird": 77.2,
+      "wading": 5.9,
+      "waterfowl": 7.4,
+      "raptor": 3.5,
+      "climbing": 2.5,
+      "landbird": 3.4
+    },
+    "representative_species": [
+      "灰树鹊",
+      "白头鹎",
+      "栗背短脚鹎",
+      "小䴙䴘",
+      "华南斑胸钩嘴鹛"
+    ]
+  },
+  {
+    "location_id": "liangzhu",
+    "location_name": "良渚古城遗址公园",
+    "longitude": 119.9901,
+    "latitude": 30.3902,
+    "record_count": 618,
+    "species_count": 102,
+    "best_months": [
+      2,
+      3,
+      4,
+      7
+    ],
+    "dominant_space_type": "other_urban",
+    "dominant_bird_type": "songbird",
+    "is_recommended": false,
+    "functional_group_pct": {
+      "songbird": 58.7,
+      "wading": 22.2,
+      "waterfowl": 6.8,
+      "raptor": 1.3,
+      "climbing": 1.8,
+      "landbird": 9.2
+    },
+    "representative_species": [
+      "灰头麦鸡",
+      "棕背伯劳",
+      "喜鹊",
+      "乌鸫",
+      "白鹭"
+    ]
+  },
+  {
+    "location_id": "yuanbaosha",
+    "location_name": "新涨沙--元宝沙",
+    "longitude": 120.16978,
+    "latitude": 30.09409,
+    "record_count": 612,
+    "species_count": 116,
+    "best_months": [
+      3,
+      4,
+      5,
+      8
+    ],
+    "dominant_space_type": "water",
+    "dominant_bird_type": "songbird",
+    "is_recommended": false,
+    "functional_group_pct": {
+      "songbird": 57.2,
+      "wading": 25.5,
+      "waterfowl": 8.8,
+      "raptor": 0.5,
+      "climbing": 3.1,
+      "landbird": 4.9
+    },
+    "representative_species": [
+      "棕背伯劳",
+      "白鹭",
+      "灰头鹀",
+      "八哥",
+      "棕头鸦雀"
+    ]
+  },
+  {
+    "location_id": "tongjianhu",
+    "location_name": "铜鉴湖",
+    "longitude": 120.06187,
+    "latitude": 30.11757,
+    "record_count": 593,
+    "species_count": 99,
+    "best_months": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "dominant_space_type": "water",
+    "dominant_bird_type": "songbird",
+    "is_recommended": false,
+    "functional_group_pct": {
+      "songbird": 71.3,
+      "wading": 11.3,
+      "waterfowl": 8.4,
+      "raptor": 0.8,
+      "climbing": 3.4,
+      "landbird": 4.7
+    },
+    "representative_species": [
+      "白头鹎",
+      "小䴙䴘",
+      "黑水鸡",
+      "白鹡鸰",
+      "棕头鸦雀"
+    ]
+  },
+  {
+    "location_id": "laoheshan",
+    "location_name": "老和山",
+    "longitude": 120.11709,
+    "latitude": 30.26622,
+    "record_count": 556,
+    "species_count": 60,
+    "best_months": [
+      5,
+      10,
+      11,
+      12
+    ],
+    "dominant_space_type": "campus",
+    "dominant_bird_type": "songbird",
+    "is_recommended": false,
+    "functional_group_pct": {
+      "songbird": 92.6,
+      "wading": 0.0,
+      "waterfowl": 0.0,
+      "raptor": 0.0,
+      "climbing": 3.2,
+      "landbird": 4.1
+    },
+    "representative_species": [
+      "苍背山雀",
+      "鹊鸲",
+      "栗背短脚鹎",
+      "白头鹎",
+      "暗绿绣眼鸟"
+    ]
+  },
+  {
+    "location_id": "daquwan",
+    "location_name": "钱塘大湾区湿地公园",
+    "longitude": 120.68307,
+    "latitude": 30.29004,
+    "record_count": 453,
+    "species_count": 119,
+    "best_months": [
+      8,
+      10,
+      11,
+      12
+    ],
+    "dominant_space_type": "water",
+    "dominant_bird_type": "wading",
+    "is_recommended": false,
+    "functional_group_pct": {
+      "songbird": 17.2,
+      "wading": 40.6,
+      "waterfowl": 36.6,
+      "raptor": 2.0,
+      "climbing": 2.9,
+      "landbird": 0.7
+    },
+    "representative_species": [
+      "苍鹭",
+      "斑嘴鸭",
+      "绿头鸭",
+      "反嘴鹬",
+      "白琵鹭"
+    ]
+  },
+  {
+    "location_id": "zjutpingfeng",
+    "location_name": "浙江工业大学屏峰校区",
+    "longitude": 120.03214,
+    "latitude": 30.22763,
+    "record_count": 414,
+    "species_count": 58,
+    "best_months": [
+      3,
+      5,
+      8,
+      9
+    ],
+    "dominant_space_type": "campus",
+    "dominant_bird_type": "songbird",
+    "is_recommended": false,
+    "functional_group_pct": {
+      "songbird": 72.7,
+      "wading": 15.5,
+      "waterfowl": 0.5,
+      "raptor": 0.0,
+      "climbing": 3.9,
+      "landbird": 7.5
+    },
+    "representative_species": [
+      "白鹭",
+      "乌鸫",
+      "白鹡鸰",
+      "白头鹎",
+      "珠颈斑鸠"
+    ]
+  },
+  {
+    "location_id": "banshan",
+    "location_name": "半山国家森林公园",
+    "longitude": 120.18937,
+    "latitude": 30.36193,
+    "record_count": 368,
+    "species_count": 82,
+    "best_months": [
+      3,
+      9,
+      10,
+      11
+    ],
+    "dominant_space_type": "forest",
+    "dominant_bird_type": "songbird",
+    "is_recommended": false,
+    "functional_group_pct": {
+      "songbird": 74.2,
+      "wading": 1.1,
+      "waterfowl": 1.4,
+      "raptor": 14.9,
+      "climbing": 4.6,
+      "landbird": 3.8
+    },
+    "representative_species": [
+      "红嘴相思鸟",
+      "白头鹎",
+      "苍背山雀",
+      "燕隼",
+      "红头长尾山雀"
+    ]
+  },
+  {
+    "location_id": "sigongduan",
+    "location_name": "钱塘江四工段",
+    "longitude": 120.44299,
+    "latitude": 30.35789,
+    "record_count": 335,
+    "species_count": 84,
+    "best_months": [
+      3,
+      4,
+      8,
+      9
+    ],
+    "dominant_space_type": "water",
+    "dominant_bird_type": "songbird",
+    "is_recommended": false,
+    "functional_group_pct": {
+      "songbird": 47.8,
+      "wading": 33.1,
+      "waterfowl": 2.7,
+      "raptor": 4.2,
+      "climbing": 4.2,
+      "landbird": 8.1
+    },
+    "representative_species": [
+      "白鹡鸰",
+      "白鹭",
+      "火斑鸠",
+      "喜鹊",
+      "青脚鹬"
+    ]
+  },
+  {
+    "location_id": "jiangcun",
+    "location_name": "蒋村水景公园",
+    "longitude": 120.07109,
+    "latitude": 30.286,
+    "record_count": 304,
+    "species_count": 57,
+    "best_months": [
+      3,
+      4,
+      6,
+      11
+    ],
+    "dominant_space_type": "water",
+    "dominant_bird_type": "songbird",
+    "is_recommended": false,
+    "functional_group_pct": {
+      "songbird": 73.7,
+      "wading": 12.2,
+      "waterfowl": 3.3,
+      "raptor": 3.0,
+      "climbing": 2.6,
+      "landbird": 5.3
+    },
+    "representative_species": [
+      "白头鹎",
+      "乌鸫",
+      "珠颈斑鸠",
+      "红头长尾山雀",
+      "白鹭"
+    ]
+  },
+  {
+    "location_id": "qingliangfeng",
+    "location_name": "清凉峰国家级自然保护区",
+    "longitude": 118.93966,
+    "latitude": 30.11034,
+    "record_count": 291,
+    "species_count": 71,
+    "best_months": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "dominant_space_type": "forest",
+    "dominant_bird_type": "songbird",
+    "is_recommended": false,
+    "functional_group_pct": {
+      "songbird": 77.0,
+      "wading": 2.1,
+      "waterfowl": 1.0,
+      "raptor": 8.2,
+      "climbing": 6.2,
+      "landbird": 5.5
+    },
+    "representative_species": [
+      "白额燕尾",
+      "栗腹矶鸫",
+      "黑短脚鹎",
+      "栗颈凤鹛",
+      "栗背短脚鹎"
+    ]
+  },
+  {
+    "location_id": "zhoupu",
+    "location_name": "杨村--周浦农田",
+    "longitude": 120.05698,
+    "latitude": 30.10891,
+    "record_count": 286,
+    "species_count": 93,
+    "best_months": [
+      4,
+      5,
+      10,
+      12
+    ],
+    "dominant_space_type": "other_urban",
+    "dominant_bird_type": "songbird",
+    "is_recommended": false,
+    "functional_group_pct": {
+      "songbird": 65.0,
+      "wading": 21.7,
+      "waterfowl": 1.7,
+      "raptor": 5.6,
+      "climbing": 2.1,
+      "landbird": 3.8
+    },
+    "representative_species": [
+      "东亚石䳭",
+      "麻雀",
+      "白头鹎",
+      "纯色山鹪莺",
+      "扇尾沙锥"
+    ]
+  },
+  {
+    "location_id": "wuchaoshan",
+    "location_name": "午潮山国家森林公园",
+    "longitude": 120.01102,
+    "latitude": 30.19089,
+    "record_count": 219,
+    "species_count": 67,
+    "best_months": [
+      3,
+      8,
+      9,
+      12
+    ],
+    "dominant_space_type": "forest",
+    "dominant_bird_type": "songbird",
+    "is_recommended": false,
+    "functional_group_pct": {
+      "songbird": 80.4,
+      "wading": 0.9,
+      "waterfowl": 0.0,
+      "raptor": 6.8,
+      "climbing": 1.8,
+      "landbird": 10.0
+    },
+    "representative_species": [
+      "栗背短脚鹎",
+      "白头鹎",
+      "苍背山雀",
+      "淡眉雀鹛",
+      "领雀嘴鹎"
+    ]
+  },
+  {
+    "location_id": "xianghu",
+    "location_name": "湘湖",
+    "longitude": 120.20903,
+    "latitude": 30.12599,
+    "record_count": 211,
+    "species_count": 60,
+    "best_months": [
+      1,
+      5,
+      10,
+      11
+    ],
+    "dominant_space_type": "water",
+    "dominant_bird_type": "songbird",
+    "is_recommended": false,
+    "functional_group_pct": {
+      "songbird": 51.7,
+      "wading": 24.2,
+      "waterfowl": 13.3,
+      "raptor": 1.4,
+      "climbing": 0.9,
+      "landbird": 8.5
+    },
+    "representative_species": [
+      "苍鹭",
+      "八哥",
+      "小䴙䴘",
+      "白鹭",
+      "夜鹭"
+    ]
+  },
+  {
+    "location_id": "huapu",
+    "location_name": "杭州花圃",
+    "longitude": 120.12617,
+    "latitude": 30.24606,
+    "record_count": 208,
+    "species_count": 53,
+    "best_months": [
+      1,
+      3,
+      4,
+      11
+    ],
+    "dominant_space_type": "water",
+    "dominant_bird_type": "songbird",
+    "is_recommended": false,
+    "functional_group_pct": {
+      "songbird": 68.3,
+      "wading": 8.7,
+      "waterfowl": 13.5,
+      "raptor": 2.4,
+      "climbing": 4.3,
+      "landbird": 2.9
+    },
+    "representative_species": [
+      "小太平鸟",
+      "乌鸫",
+      "太平鸟",
+      "小䴙䴘",
+      "斑嘴鸭"
+    ]
+  },
+  {
+    "location_id": "culture_plaza",
+    "location_name": "西湖文化广场",
+    "longitude": 120.16301,
+    "latitude": 30.27645,
+    "record_count": 199,
+    "species_count": 37,
+    "best_months": [
+      3,
+      9,
+      10,
+      11
+    ],
+    "dominant_space_type": "other_urban",
+    "dominant_bird_type": "songbird",
+    "is_recommended": false,
+    "functional_group_pct": {
+      "songbird": 87.9,
+      "wading": 5.0,
+      "waterfowl": 0.0,
+      "raptor": 0.0,
+      "climbing": 0.5,
+      "landbird": 6.5
+    },
+    "representative_species": [
+      "鹊鸲",
+      "白头鹎",
+      "麻雀",
+      "珠颈斑鸠",
+      "喜鹊"
+    ]
+  },
+  {
+    "location_id": "linpingshan",
+    "location_name": "临平山",
+    "longitude": 120.28125,
+    "latitude": 30.41508,
+    "record_count": 175,
+    "species_count": 60,
+    "best_months": [
+      3,
+      4,
+      5,
+      10
+    ],
+    "dominant_space_type": "water",
+    "dominant_bird_type": "songbird",
+    "is_recommended": false,
+    "functional_group_pct": {
+      "songbird": 80.6,
+      "wading": 0.0,
+      "waterfowl": 0.6,
+      "raptor": 11.4,
+      "climbing": 4.0,
+      "landbird": 3.4
+    },
+    "representative_species": [
+      "强脚树莺",
+      "黑短脚鹎",
+      "白头鹎",
+      "家燕",
+      "栗背短脚鹎"
+    ]
+  },
+  {
+    "location_id": "tongzhoudao",
+    "location_name": "桐洲岛",
+    "longitude": 119.80087,
+    "latitude": 29.88332,
+    "record_count": 169,
+    "species_count": 71,
+    "best_months": [
+      1,
+      3,
+      4,
+      12
+    ],
+    "dominant_space_type": "water",
+    "dominant_bird_type": "songbird",
+    "is_recommended": false,
+    "functional_group_pct": {
+      "songbird": 75.1,
+      "wading": 4.1,
+      "waterfowl": 7.1,
+      "raptor": 5.3,
+      "climbing": 3.6,
+      "landbird": 4.7
+    },
+    "representative_species": [
+      "树鹨",
+      "乌鸫",
+      "松鸦",
+      "八哥",
+      "丝光椋鸟"
+    ]
+  },
+  {
+    "location_id": "qiujiaqiao",
+    "location_name": "邱家桥",
+    "longitude": 120.00453,
+    "latitude": 30.32294,
+    "record_count": 168,
+    "species_count": 38,
+    "best_months": [
+      1,
+      2,
+      3,
+      9
+    ],
+    "dominant_space_type": "other_urban",
+    "dominant_bird_type": "wading",
+    "is_recommended": false,
+    "functional_group_pct": {
+      "songbird": 36.9,
+      "wading": 56.5,
+      "waterfowl": 0.0,
+      "raptor": 1.2,
+      "climbing": 0.0,
+      "landbird": 5.4
+    },
+    "representative_species": [
+      "流苏鹬",
+      "林鹬",
+      "白鹭",
+      "喜鹊",
+      "白鹡鸰"
+    ]
+  },
+  {
+    "location_id": "maojiabu",
+    "location_name": "茅家埠",
+    "longitude": 120.12865,
+    "latitude": 30.23968,
+    "record_count": 160,
+    "species_count": 49,
+    "best_months": [
+      4,
+      5,
+      10,
+      12
+    ],
+    "dominant_space_type": "other_urban",
+    "dominant_bird_type": "songbird",
+    "is_recommended": false,
+    "functional_group_pct": {
+      "songbird": 47.5,
+      "wading": 24.4,
+      "waterfowl": 26.2,
+      "raptor": 0.0,
+      "climbing": 1.2,
+      "landbird": 0.6
+    },
+    "representative_species": [
+      "小䴙䴘",
+      "黑水鸡",
+      "夜鹭",
+      "苍背山雀",
+      "鹊鸲"
+    ]
+  },
+  {
+    "location_id": "xiangfu",
+    "location_name": "祥符--城市绿地",
+    "longitude": 120.1083,
+    "latitude": 30.33486,
+    "record_count": 155,
+    "species_count": 40,
+    "best_months": [
+      3,
+      4,
+      8,
+      9
+    ],
+    "dominant_space_type": "water",
+    "dominant_bird_type": "songbird",
+    "is_recommended": false,
+    "functional_group_pct": {
+      "songbird": 82.6,
+      "wading": 5.8,
+      "waterfowl": 0.0,
+      "raptor": 0.6,
+      "climbing": 3.2,
+      "landbird": 7.7
+    },
+    "representative_species": [
+      "乌鸫",
+      "珠颈斑鸠",
+      "白头鹎",
+      "鹊鸲",
+      "麻雀"
+    ]
+  },
+  {
+    "location_id": "liulang",
+    "location_name": "柳浪闻莺",
+    "longitude": 120.15576,
+    "latitude": 30.23843,
+    "record_count": 140,
+    "species_count": 41,
+    "best_months": [
+      1,
+      2,
+      10,
+      12
+    ],
+    "dominant_space_type": "other_urban",
+    "dominant_bird_type": "songbird",
+    "is_recommended": false,
+    "functional_group_pct": {
+      "songbird": 53.6,
+      "wading": 7.1,
+      "waterfowl": 23.6,
+      "raptor": 0.7,
+      "climbing": 6.4,
+      "landbird": 8.6
+    },
+    "representative_species": [
+      "乌鸫",
+      "珠颈斑鸠",
+      "鸳鸯",
+      "鹊鸲",
+      "白头鹎"
+    ]
+  },
+  {
+    "location_id": "jiubao",
+    "location_name": "钱塘江九堡段",
+    "longitude": 120.27998,
+    "latitude": 30.29357,
+    "record_count": 137,
+    "species_count": 49,
+    "best_months": [
+      3,
+      4,
+      5,
+      11
+    ],
+    "dominant_space_type": "water",
+    "dominant_bird_type": "songbird",
+    "is_recommended": false,
+    "functional_group_pct": {
+      "songbird": 49.6,
+      "wading": 38.0,
+      "waterfowl": 5.1,
+      "raptor": 0.7,
+      "climbing": 3.6,
+      "landbird": 2.9
+    },
+    "representative_species": [
+      "苍鹭",
+      "矶鹬",
+      "白鹭",
+      "纯色山鹪莺",
+      "喜鹊"
+    ]
+  },
+  {
+    "location_id": "huaixilu",
+    "location_name": "怀希路尽头 围墙内芦苇荡生境 CN-浙江省 (30.3666,120.2475)",
+    "longitude": 120.24753,
+    "latitude": 30.36665,
+    "record_count": 136,
+    "species_count": 40,
+    "best_months": [
+      1,
+      3,
+      4,
+      5
+    ],
+    "dominant_space_type": "unknown",
+    "dominant_bird_type": "songbird",
+    "is_recommended": false,
+    "functional_group_pct": {
+      "songbird": 73.5,
+      "wading": 11.0,
+      "waterfowl": 5.9,
+      "raptor": 0.0,
+      "climbing": 1.5,
+      "landbird": 8.1
+    },
+    "representative_species": [
+      "小䴙䴘",
+      "珠颈斑鸠",
+      "白头鹎",
+      "家燕",
+      "棕头鸦雀"
+    ]
+  },
+  {
+    "location_id": "yuquan",
+    "location_name": "浙江大学玉泉校区",
+    "longitude": 120.12197,
+    "latitude": 30.26246,
+    "record_count": 132,
+    "species_count": 50,
+    "best_months": [
+      3,
+      5,
+      6,
+      8
+    ],
+    "dominant_space_type": "other_urban",
+    "dominant_bird_type": "songbird",
+    "is_recommended": false,
+    "functional_group_pct": {
+      "songbird": 72.0,
+      "wading": 1.5,
+      "waterfowl": 1.5,
+      "raptor": 10.6,
+      "climbing": 9.8,
+      "landbird": 4.5
+    },
+    "representative_species": [
+      "鹊鸲",
+      "白头鹎",
+      "棕背伯劳",
+      "林雕",
+      "乌鸫"
+    ]
+  },
+  {
+    "location_id": "shigongduan",
+    "location_name": "钱塘江外十工段",
+    "longitude": 120.60853,
+    "latitude": 30.37475,
+    "record_count": 130,
+    "species_count": 76,
+    "best_months": [
+      4,
+      10,
+      11,
+      12
+    ],
+    "dominant_space_type": "other_urban",
+    "dominant_bird_type": "songbird",
+    "is_recommended": false,
+    "functional_group_pct": {
+      "songbird": 53.8,
+      "wading": 23.8,
+      "waterfowl": 15.4,
+      "raptor": 2.3,
+      "climbing": 0.0,
+      "landbird": 4.6
+    },
+    "representative_species": [
+      "黄腹山鹪莺",
+      "苍鹭",
+      "黑腹滨鹬",
+      "绿头鸭",
+      "斑嘴鸭"
+    ]
+  },
+  {
+    "location_id": "yungu",
+    "location_name": "阿里云云谷园区北，杭州市 CN-浙江省 (30.3197,120.0379)",
+    "longitude": 120.03787,
+    "latitude": 30.31972,
+    "record_count": 129,
+    "species_count": 45,
+    "best_months": [
+      2,
+      3,
+      10,
+      11
+    ],
+    "dominant_space_type": "water",
+    "dominant_bird_type": "songbird",
+    "is_recommended": false,
+    "functional_group_pct": {
+      "songbird": 63.6,
+      "wading": 23.3,
+      "waterfowl": 2.3,
+      "raptor": 2.3,
+      "climbing": 0.8,
+      "landbird": 7.8
+    },
+    "representative_species": [
+      "珠颈斑鸠",
+      "喜鹊",
+      "白鹭",
+      "麻雀",
+      "白鹡鸰"
+    ]
+  },
+  {
+    "location_id": "jingshan",
+    "location_name": "径山",
+    "longitude": 119.76403,
+    "latitude": 30.37881,
+    "record_count": 119,
+    "species_count": 43,
+    "best_months": [
+      1,
+      3,
+      4,
+      11
+    ],
+    "dominant_space_type": "forest",
+    "dominant_bird_type": "songbird",
+    "is_recommended": false,
+    "functional_group_pct": {
+      "songbird": 82.4,
+      "wading": 0.0,
+      "waterfowl": 0.0,
+      "raptor": 5.9,
+      "climbing": 2.5,
+      "landbird": 9.2
+    },
+    "representative_species": [
+      "苍背山雀",
+      "短尾鸦雀",
+      "珠颈斑鸠",
+      "灰树鹊",
+      "紫啸鸫"
+    ]
+  },
+  {
+    "location_id": "baoshi",
+    "location_name": "宝石山",
+    "longitude": 120.13976,
+    "latitude": 30.25799,
+    "record_count": 118,
+    "species_count": 32,
+    "best_months": [
+      1,
+      5,
+      8,
+      10
+    ],
+    "dominant_space_type": "water",
+    "dominant_bird_type": "songbird",
+    "is_recommended": false,
+    "functional_group_pct": {
+      "songbird": 90.7,
+      "wading": 3.4,
+      "waterfowl": 4.2,
+      "raptor": 0.8,
+      "climbing": 0.8,
+      "landbird": 0.0
+    },
+    "representative_species": [
+      "黑短脚鹎",
+      "白头鹎",
+      "红嘴相思鸟",
+      "鹊鸲",
+      "苍背山雀"
+    ]
+  },
+  {
+    "location_id": "yunmeng",
+    "location_name": "荆大路云梦路东南, 杭州市 CN-浙江省 (30.3230,120.0334)",
+    "longitude": 120.03341,
+    "latitude": 30.32299,
+    "record_count": 111,
+    "species_count": 38,
+    "best_months": [
+      1,
+      2,
+      3,
+      11
+    ],
+    "dominant_space_type": "water",
+    "dominant_bird_type": "songbird",
+    "is_recommended": false,
+    "functional_group_pct": {
+      "songbird": 62.2,
+      "wading": 18.0,
+      "waterfowl": 9.9,
+      "raptor": 0.9,
+      "climbing": 1.8,
+      "landbird": 7.2
+    },
+    "representative_species": [
+      "白鹭",
+      "北红尾鸲",
+      "珠颈斑鸠",
+      "喜鹊",
+      "银喉长尾山雀"
+    ]
+  },
+  {
+    "location_id": "yanjiang",
+    "location_name": "杭州沿江湿地公园",
+    "longitude": 120.35802,
+    "latitude": 30.26056,
+    "record_count": 108,
+    "species_count": 58,
+    "best_months": [
+      4,
+      5,
+      9,
+      10
+    ],
+    "dominant_space_type": "water",
+    "dominant_bird_type": "songbird",
+    "is_recommended": false,
+    "functional_group_pct": {
+      "songbird": 77.8,
+      "wading": 10.2,
+      "waterfowl": 2.8,
+      "raptor": 0.9,
+      "climbing": 2.8,
+      "landbird": 5.6
+    },
+    "representative_species": [
+      "乌鸫",
+      "喜鹊",
+      "珠颈斑鸠",
+      "白头鹎",
+      "鹊鸲"
+    ]
+  },
+  {
+    "location_id": "xianzhaosi",
+    "location_name": "先照禅寺",
+    "longitude": 120.22594,
+    "latitude": 30.12404,
+    "record_count": 103,
+    "species_count": 45,
+    "best_months": [
+      3,
+      6,
+      9,
+      10
+    ],
+    "dominant_space_type": "water",
+    "dominant_bird_type": "songbird",
+    "is_recommended": false,
+    "functional_group_pct": {
+      "songbird": 76.7,
+      "wading": 5.8,
+      "waterfowl": 1.0,
+      "raptor": 7.8,
+      "climbing": 3.9,
+      "landbird": 4.9
+    },
+    "representative_species": [
+      "暗绿绣眼鸟",
+      "苍背山雀",
+      "白头鹎",
+      "小灰山椒鸟",
+      "棕头鸦雀"
+    ]
+  }
+]

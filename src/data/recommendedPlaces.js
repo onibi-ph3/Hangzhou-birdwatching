@@ -1,4 +1,4 @@
-import { mapBubbles, SPACE_TYPES } from './mockData'
+import { mapBubbles, SPACE_TYPES } from './realData'
 
 export const PLACE_TYPE_COLORS = {
   wetland: '#8FBF75',

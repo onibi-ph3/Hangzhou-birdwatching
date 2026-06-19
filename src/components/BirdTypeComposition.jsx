@@ -5,13 +5,14 @@ import {
   birdGroupCompositionByPlace,
   birdTypeSummary,
   locationById,
-} from '../data/mockData'
+} from '../data/realData'
 import { commonBirdCards } from '../data/commonBirds'
+import locationSpecies from '../data/locationSpecies.json'
 
 const R = 62
 const STROKE = 22
 const C = 2 * Math.PI * R
-const GROUP_ORDER = ['songbird', 'wading', 'waterfowl', 'urban', 'landbird', 'climbing', 'raptor']
+const GROUP_ORDER = ['songbird', 'wading', 'waterfowl', 'landbird', 'climbing', 'raptor']
 
 const CLASSIFICATION_ROWS = [
   { birdType: 'waterfowl', label: '游禽', orders: ['雁形目', '䴙䴘目', '鹤形目'] },
@@ -34,10 +35,6 @@ const GROUP_META = {
   waterfowl: {
     label: '游禽',
     description: '游禽主要活动在湖泊、河道与湿地水面，冬季和迁徙季更容易形成集中记录。',
-  },
-  urban: {
-    label: '城市常见鸟',
-    description: '城市常见鸟适应建成区、公园和校园环境，是新手观鸟最容易识别的一组。',
   },
   landbird: {
     label: '陆禽',
@@ -77,7 +74,11 @@ export default function BirdTypeComposition({ state, actions }) {
   const defaultMajor = rows.reduce((best, item) => (item.percentage > best.percentage ? item : best), rows[0])
   const descData = activeData || defaultMajor
   const chipBirds = commonBirdCards
-    .filter((bird) => (!active || bird.bird_type === active) && (!samplePlaceId || bird.places.includes(samplePlaceId)))
+    .filter((bird) => {
+      const typeFilter = active ? bird.bird_type === active : bird.bird_type === descData.bird_type
+      const locFilter = !samplePlaceId || (locationSpecies[samplePlaceId] || []).includes(bird.chinese_name)
+      return typeFilter && locFilter
+    })
     .sort((a, b) => b.record_count - a.record_count)
     .slice(0, 4)
 

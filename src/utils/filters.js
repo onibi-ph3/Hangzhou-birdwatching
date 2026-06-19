@@ -60,7 +60,7 @@ export function getLocationState(loc, state, speciesById) {
   return { matches, dimmed, highlighted, isSelected, isFocus }
 }
 
-/** 推荐地点 Top N（优先 is_recommended，再按 record_count） */
+/** 推荐地点 Top N（优先 is_recommended，再按记录数 + 物种数综合排序） */
 export function getRecommended(bubbles, n = 6) {
   return [...bubbles]
     .sort((a, b) => {

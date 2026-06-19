@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import './CommonBirdMatrix.css'
 import Tooltip from './Tooltip'
-import { locationById } from '../data/mockData'
+import { locationById } from '../data/realData'
 import { commonBirdCards } from '../data/commonBirds'
 import { formatNumber } from '../utils/scales'
 

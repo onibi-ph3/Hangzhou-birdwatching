@@ -1,0 +1,92 @@
+[
+  {
+    "functional_group": "鸣禽",
+    "bird_type": "songbird",
+    "label": "鸣禽",
+    "species_count": 194,
+    "record_count": 41965,
+    "percentage_species": 49.5,
+    "description": "雀形目为主，城市绿地、林地最常见的一类，鸣声丰富。",
+    "representative_species": [
+      "白头鹎",
+      "苍背山雀",
+      "乌鸫",
+      "白鹡鸰"
+    ]
+  },
+  {
+    "functional_group": "涉禽",
+    "bird_type": "wading",
+    "label": "涉禽",
+    "species_count": 70,
+    "record_count": 9956,
+    "percentage_species": 17.9,
+    "description": "鹭类、秧鸡类等，多见于湿地与水体边缘的浅水带。",
+    "representative_species": [
+      "白鹭",
+      "黑水鸡",
+      "夜鹭",
+      "苍鹭"
+    ]
+  },
+  {
+    "functional_group": "游禽",
+    "bird_type": "waterfowl",
+    "label": "游禽",
+    "species_count": 51,
+    "record_count": 6797,
+    "percentage_species": 13.0,
+    "description": "雁鸭类、鸊鷉类等，冬季水面上最值得关注的类群。",
+    "representative_species": [
+      "小䴙䴘",
+      "斑嘴鸭",
+      "绿头鸭",
+      "绿翅鸭"
+    ]
+  },
+  {
+    "functional_group": "猛禽",
+    "bird_type": "raptor",
+    "label": "猛禽",
+    "species_count": 35,
+    "record_count": 1846,
+    "percentage_species": 8.9,
+    "description": "鹰隼类等，记录较少但迁徙季在山林上空可见。",
+    "representative_species": [
+      "红隼",
+      "普通鵟",
+      "黑鸢",
+      "林雕"
+    ]
+  },
+  {
+    "functional_group": "攀禽",
+    "bird_type": "climbing",
+    "label": "攀禽",
+    "species_count": 30,
+    "record_count": 2905,
+    "percentage_species": 7.7,
+    "description": "啄木鸟、翠鸟等，多依附树木或水岸活动。",
+    "representative_species": [
+      "普通翠鸟",
+      "斑姬啄木鸟",
+      "大斑啄木鸟",
+      "星头啄木鸟"
+    ]
+  },
+  {
+    "functional_group": "陆禽",
+    "bird_type": "landbird",
+    "label": "陆禽",
+    "species_count": 12,
+    "record_count": 3474,
+    "percentage_species": 3.1,
+    "description": "鸽形目等地面活动较多的类群。",
+    "representative_species": [
+      "珠颈斑鸠",
+      "山斑鸠",
+      "环颈雉",
+      "灰胸竹鸡"
+    ]
+  }
+]

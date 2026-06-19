@@ -2,12 +2,18 @@ import { useEffect, useRef, useState } from 'react'
 import * as d3 from 'd3'
 import { sankey as d3sankey, sankeyLinkHorizontal } from 'd3-sankey'
 import './TimeDashboard.css'
-import { BIRD_TYPES, MONTH_COLORS, SEASONS, monthToSeason } from '../data/mockData'
+import { MONTH_COLORS, SEASONS, monthToSeason } from '../data/realData'
+import {
+  M, RR, SS, BIRDS_BY_M, dRose, dDual, WEEKLY, dStack, dPara, dChord, CHORD_NAMES,
+  dGuild, GUILD_COLORS, dHeatData, ADV, seN,
+  LOCATION_COLORS, SEASON_COLORS, RESIDENCE_COLORS,
+  sankeyData,
+} from '../data/timeDashboardData'
 import paperTexture from '../imports/UI/background.png'
 
 /**
  * TimeDashboard —— Page 3「什么时候更容易看到鸟」
- * 整合同学的《观鸟时间demo》中 7 个可交互图表：
+ * 7 个可交互图表：
  *  1 全年观鸟日历（双玫瑰）   2 记录数 vs 物种（双折线 / 双日历）
  *  3 季节构成（堆叠柱 / 桑基） 4 鸟种×月份热力矩阵（居留型筛选 + 联动侧栏）
  *  5 地点节律（平行坐标 + 筛选 / 和弦） 6 功能群季节性（堆叠面积流）
@@ -26,86 +32,6 @@ const C_GRID = 'var(--line)'
 const C_PAPER = 'var(--paper)'
 const C_BG_ALT = 'var(--bg-alt)'
 const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim()
-const LOCATION_COLORS = {
-  xixi: C_RECORD,
-  xihu: C_SPECIES,
-  qiantang: C_ACCENT,
-  liangzhu: C_INK,
-}
-const GUILD_COLORS = {
-  游禽: BIRD_TYPES.waterfowl.color,
-  涉禽: BIRD_TYPES.wading.color,
-  陆禽: BIRD_TYPES.landbird.color,
-  猛禽: BIRD_TYPES.raptor.color,
-  攀禽: BIRD_TYPES.climbing.color,
-  鸣禽: BIRD_TYPES.songbird.color,
-}
-const SEASON_COLORS = {
-  春季: '#7EA94E',
-  夏季: '#4FA6A0',
-  秋季: '#D9A84A',
-  冬季: '#6F8FBF',
-}
-const RESIDENCE_COLORS = {
-  留鸟: '#6BAEA2',
-  夏候鸟: '#9BB567',
-  冬候鸟: '#E58A9D',
-  旅鸟: '#2F5438',
-}
-
-/* ===== 数据（来自同学 demo，原样保留）===== */
-const M = ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月']
-const RR = [320, 280, 450, 520, 480, 360, 310, 290, 410, 380, 350, 340]
-const SS = [85, 82, 110, 125, 120, 95, 88, 86, 105, 98, 92, 88]
-const BIRDS_BY_M = [['麻雀', '白头鹎', '乌鸫'], ['麻雀', '白头鹎', '珠颈斑鸠'], ['家燕', '白鹭', '白头鹎'], ['家燕', '白鹭', '黄鹂'], ['杜鹃', '寿带', '黄鹂'], ['白鹭', '夜鹭', '牛背鹭'], ['白鹭', '夜鹭', '池鹭'], ['白鹭', '池鹭', '夜鹭'], ['白鹭', '矶鹬', '林鹬'], ['白鹭', '矶鹬', '白腰草鹬'], ['白鹭', '绿头鸭', '斑嘴鸭'], ['绿头鸭', '斑嘴鸭', '鸳鸯']]
-const dRose = M.map((m, i) => ({ m, i, r: RR[i], s: SS[i], b: BIRDS_BY_M[i] }))
-const dDual = M.map((m, i) => ({ m, r: RR[i], s: SS[i] }))
-const dStack = M.map((m, i) => ({ m, 留鸟: [210, 195, 250, 280, 260, 240, 230, 215, 250, 245, 235, 225][i], 夏候鸟: [20, 18, 95, 140, 130, 60, 35, 28, 45, 38, 25, 20][i], 冬候鸟: [80, 55, 25, 15, 20, 15, 20, 22, 70, 78, 80, 85][i], 旅鸟: [10, 12, 80, 85, 70, 45, 25, 25, 45, 19, 10, 10][i] }))
-const dPara = {
-  xixi: { n: '西溪湿地', c: LOCATION_COLORS.xixi, v: [45, 38, 72, 85, 78, 62, 55, 48, 68, 58, 52, 48] },
-  xihu: { n: '西湖', c: LOCATION_COLORS.xihu, v: [85, 78, 95, 110, 105, 88, 75, 72, 92, 85, 80, 78] },
-  qiantang: { n: '钱塘江', c: LOCATION_COLORS.qiantang, v: [55, 48, 82, 95, 88, 68, 58, 52, 78, 72, 65, 58] },
-  liangzhu: { n: '良渚遗址', c: LOCATION_COLORS.liangzhu, v: [35, 32, 58, 68, 62, 48, 42, 38, 52, 48, 42, 38] },
-}
-const dGuild = M.map((m, i) => ({
-  m,
-  游禽: [55, 52, 78, 85, 82, 68, 62, 58, 75, 70, 65, 58][i],
-  涉禽: [28, 25, 45, 52, 48, 35, 30, 28, 42, 38, 32, 28][i],
-  陆禽: [22, 20, 30, 34, 32, 26, 24, 22, 28, 26, 24, 22][i],
-  猛禽: [12, 10, 22, 28, 25, 18, 15, 12, 20, 18, 15, 12][i],
-  攀禽: [18, 16, 36, 44, 40, 30, 24, 20, 28, 24, 20, 18][i],
-  鸣禽: [85, 82, 95, 98, 92, 88, 85, 82, 90, 88, 86, 82][i],
-}))
-const dChord = [[0, 85, 62, 45], [88, 0, 38, 72], [58, 42, 0, 55], [48, 78, 65, 0]]
-const dHeatData = [
-  { name: '麻雀', type: '留鸟', vals: [82, 85, 88, 85, 88, 92, 92, 95, 96, 94, 91, 89, 87, 86, 84, 85, 84, 82, 80, 82, 84, 85, 87, 86, 84, 82, 80, 79, 78, 77, 78, 80, 82, 83, 84, 85] },
-  { name: '白头鹎', type: '留鸟', vals: [75, 76, 82, 84, 88, 90, 88, 86, 82, 80, 78, 79, 80, 82, 85, 84, 82, 80, 78, 77, 79, 80, 82, 83, 82, 80, 78, 77, 76, 78, 79, 80, 79, 78, 77, 78] },
-  { name: '白鹭', type: '夏候鸟', vals: [25, 30, 35, 42, 55, 65, 75, 85, 88, 86, 82, 78, 72, 68, 62, 55, 48, 42, 38, 35, 32, 30, 32, 35, 38, 42, 48, 52, 55, 52, 48, 42, 38, 35, 32, 30] },
-  { name: '家燕', type: '夏候鸟', vals: [3, 5, 8, 25, 45, 55, 82, 95, 90, 88, 80, 45, 25, 18, 15, 12, 15, 18, 25, 35, 45, 55, 60, 55, 45, 35, 25, 18, 12, 8, 6, 5, 4, 3, 2, 2] },
-  { name: '绿头鸭', type: '冬候鸟', vals: [88, 90, 95, 92, 88, 82, 68, 55, 42, 32, 25, 20, 16, 15, 18, 22, 28, 35, 48, 58, 68, 75, 82, 88, 90, 92, 90, 88, 85, 82, 80, 82, 85, 86, 87, 88] },
-  { name: '乌鸫', type: '留鸟', vals: [68, 69, 70, 70, 72, 75, 76, 78, 80, 81, 82, 80, 78, 75, 72, 70, 69, 68, 67, 68, 70, 72, 74, 75, 74, 72, 70, 69, 68, 67, 67, 68, 70, 71, 72, 73] },
-  { name: '珠颈斑鸠', type: '留鸟', vals: [58, 59, 60, 60, 62, 65, 66, 68, 70, 71, 72, 70, 68, 65, 62, 60, 59, 58, 58, 59, 60, 61, 62, 63, 62, 61, 60, 59, 58, 58, 58, 59, 60, 60, 61, 62] },
-  { name: '喜鹊', type: '留鸟', vals: [52, 54, 56, 56, 58, 62, 63, 65, 64, 62, 60, 58, 56, 55, 54, 53, 54, 55, 56, 57, 58, 58, 57, 56, 55, 54, 54, 53, 54, 55, 55, 56, 56, 56, 56, 55] },
-  { name: '夜鹭', type: '夏候鸟', vals: [20, 22, 25, 30, 38, 45, 52, 58, 62, 65, 68, 65, 58, 52, 45, 38, 32, 28, 25, 22, 20, 22, 25, 28, 32, 38, 42, 45, 48, 45, 40, 35, 30, 28, 26, 25] },
-  { name: '黄鹂', type: '夏候鸟', vals: [1, 2, 3, 8, 15, 25, 38, 52, 68, 80, 85, 75, 62, 48, 35, 25, 18, 12, 8, 6, 5, 6, 8, 12, 18, 28, 38, 42, 38, 28, 18, 10, 5, 3, 2, 1] },
-  { name: '杜鹃', type: '夏候鸟', vals: [1, 1, 2, 4, 8, 15, 25, 38, 52, 65, 75, 78, 68, 55, 42, 28, 18, 12, 8, 5, 3, 2, 3, 5, 8, 12, 18, 22, 18, 12, 8, 5, 3, 2, 1, 1] },
-  { name: '矶鹬', type: '旅鸟', vals: [5, 6, 8, 12, 18, 28, 38, 48, 55, 58, 62, 58, 48, 38, 28, 22, 18, 15, 18, 22, 28, 35, 42, 48, 52, 55, 52, 48, 42, 35, 28, 22, 18, 15, 12, 10] },
-]
-const ADV = [
-  '冬季水鸟稳定，适合在西湖观察鸭科鸟类。注意保暖，清晨光线最佳。',
-  '早春将至，留鸟活跃，适合新手入门。推荐西溪湿地林鸟观察。',
-  '春迁开始！猛禽过境，水鸟北迁，是一年中最激动人心的时段。',
-  '春迁高峰，物种数登顶。任何地点都有惊喜，建议多点巡礼。',
-  '夏候鸟陆续到达，寿带、黄鹂等林鸟进入繁殖期，晨间鸣唱最盛。',
-  '初夏稳定期，鹭类繁殖群聚明显，夜鹭、白鹭在湿地极易观察。',
-  '盛夏炎热，建议清晨或傍晚出动，水鸟与涉禽相对活跃。',
-  '夏末初秋，旅鸟开始出现，注意浅水滩涂的矶鹬和林鹬。',
-  '秋迁启动！猛禽南迁，鸭科陆续抵达，记录数开始回升。',
-  '秋迁高峰，与春季媲美。猛禽、涉禽、林鸟全面活跃。',
-  '冬候鸟大量抵达，鸭科稳定可观，西湖与钱塘江为主要据点。',
-  '年末深冬，适合总结全年。留鸟与冬候鸟共存，节奏舒缓。',
-]
-const seN = ['冬', '冬', '春', '春', '春', '夏', '夏', '夏', '秋', '秋', '秋', '冬']
 const sC = (i) => MONTH_COLORS[i + 1]
 
 export default function TimeDashboard({ active = false, step = 1 }) {
@@ -165,22 +91,24 @@ export default function TimeDashboard({ active = false, step = 1 }) {
     if (type === 'dual') renderDual(c, w); else renderDualCal(c, w)
   }
   function renderDual(c, w) {
-    const H = 240, m = { top: 18, right: 96, bottom: 28, left: 42 }
+    const H = 240, m = { top: 18, right: 140, bottom: 28, left: 42 }
     const iw = w - m.left - m.right, ih = H - m.top - m.bottom
     const svg = c.append('svg').attr('width', w).attr('height', H)
     const g = svg.append('g').attr('transform', `translate(${m.left},${m.top})`)
     const x = d3.scalePoint().domain(M).range([0, iw])
-    const y = d3.scaleLinear().domain([0, d3.max(dDual, (d) => Math.max(d.r, d.s))]).nice().range([ih, 0])
+    const y = d3.scaleLinear().domain([0, d3.max(dDual, (d) => d.r)]).nice().range([ih, 0])
+    const y2 = d3.scaleLinear().domain([0, d3.max(dDual, (d) => d.s)]).nice().range([ih, 0])
     g.selectAll('.gl').data(y.ticks(5)).enter().append('line').attr('stroke', C_GRID).attr('stroke-dasharray', '2,2').attr('x1', 0).attr('x2', iw).attr('y1', (d) => y(d)).attr('y2', (d) => y(d))
-    g.append('path').datum(dDual).attr('d', d3.area().x((d) => x(d.m)).y0((d) => y(d.s)).y1((d) => y(d.r)).curve(d3.curveMonotoneX)).attr('fill', C_RECORD).attr('opacity', 0.12)
+    g.append('path').datum(dDual).attr('d', d3.area().x((d) => x(d.m)).y0((d) => y2(d.s)).y1((d) => y(d.r)).curve(d3.curveMonotoneX)).attr('fill', C_RECORD).attr('opacity', 0.12)
     g.append('path').datum(dDual).attr('d', d3.line().x((d) => x(d.m)).y((d) => y(d.r)).curve(d3.curveMonotoneX)).attr('fill', 'none').attr('stroke', C_RECORD).attr('stroke-width', 2.4)
     g.selectAll('.dr').data(dDual).enter().append('circle').attr('cx', (d) => x(d.m)).attr('cy', (d) => y(d.r)).attr('r', 3.5).attr('fill', C_PAPER).attr('stroke', C_RECORD).attr('stroke-width', 2).on('mouseover', function (ev, d) { d3.select(this).attr('r', 5.5); show(ev, `<strong>${d.m}</strong><br>记录数:${d.r}`) }).on('mousemove', moveTip).on('mouseout', function () { d3.select(this).attr('r', 3.5); hide() })
-    g.append('path').datum(dDual).attr('d', d3.line().x((d) => x(d.m)).y((d) => y(d.s)).curve(d3.curveMonotoneX)).attr('fill', 'none').attr('stroke', C_SPECIES).attr('stroke-width', 2).attr('stroke-dasharray', '5,4')
-    g.selectAll('.ds').data(dDual).enter().append('circle').attr('cx', (d) => x(d.m)).attr('cy', (d) => y(d.s)).attr('r', 3.5).attr('fill', C_PAPER).attr('stroke', C_SPECIES).attr('stroke-width', 2).on('mouseover', function (ev, d) { d3.select(this).attr('r', 5.5); show(ev, `<strong>${d.m}</strong><br>物种数:${d.s}`) }).on('mousemove', moveTip).on('mouseout', function () { d3.select(this).attr('r', 3.5); hide() })
+    g.append('path').datum(dDual).attr('d', d3.line().x((d) => x(d.m)).y((d) => y2(d.s)).curve(d3.curveMonotoneX)).attr('fill', 'none').attr('stroke', C_SPECIES).attr('stroke-width', 2).attr('stroke-dasharray', '5,4')
+    g.selectAll('.ds').data(dDual).enter().append('circle').attr('cx', (d) => x(d.m)).attr('cy', (d) => y2(d.s)).attr('r', 3.5).attr('fill', C_PAPER).attr('stroke', C_SPECIES).attr('stroke-width', 2).on('mouseover', function (ev, d) { d3.select(this).attr('r', 5.5); show(ev, `<strong>${d.m}</strong><br>物种数:${d.s}`) }).on('mousemove', moveTip).on('mouseout', function () { d3.select(this).attr('r', 3.5); hide() })
     g.append('g').attr('transform', `translate(0,${ih})`).call(d3.axisBottom(x).tickSize(0)).select('.domain').remove()
     g.append('g').call(d3.axisLeft(y).ticks(5).tickSize(0)).select('.domain').remove()
+    g.append('g').attr('transform', `translate(${iw},0)`).call(d3.axisRight(y2).ticks(5).tickSize(0)).select('.domain').remove()
     g.selectAll('.tick text').style('font-size', '10px').style('fill', C_FAINT)
-    const leg = g.append('g').attr('transform', `translate(${iw + 16},14)`)
+    const leg = g.append('g').attr('transform', `translate(${iw + 60},14)`)
     leg.append('line').attr('x2', 20).attr('stroke', C_RECORD).attr('stroke-width', 2.4); leg.append('text').attr('x', 26).attr('y', 4).style('font-size', '11px').style('fill', C_SOFT).text('记录数')
     leg.append('line').attr('y1', 18).attr('y2', 18).attr('x2', 20).attr('stroke', C_SPECIES).attr('stroke-width', 2).attr('stroke-dasharray', '5,4'); leg.append('text').attr('x', 26).attr('y', 22).style('font-size', '11px').style('fill', C_SOFT).text('物种数')
   }
@@ -188,17 +116,19 @@ export default function TimeDashboard({ active = false, step = 1 }) {
     const cell = 22, pad = 3, rows = 5, gap = 38
     const calH = rows * (cell + pad) + 22, H = calH * 2 + gap + 24
     const svg = c.append('svg').attr('width', w).attr('height', H)
-    const cR = d3.scaleSequential(d3.interpolateRgb(cssVar('--paper'), cssVar('--chart-record'))).domain([d3.min(RR) * 0.2, d3.max(RR)])
-    const cS = d3.scaleSequential(d3.interpolateRgb(cssVar('--paper'), cssVar('--chart-species'))).domain([d3.min(SS) * 0.5, d3.max(SS)])
+    const allRec = WEEKLY.flatMap(m => m.map(w => w.r))
+    const allSpe = WEEKLY.flatMap(m => m.map(w => w.s))
+    const cR = d3.scaleSequential(d3.interpolateRgb(cssVar('--paper'), cssVar('--chart-record'))).domain([0, d3.max(allRec)])
+    const cS = d3.scaleSequential(d3.interpolateRgb(cssVar('--paper'), cssVar('--chart-species'))).domain([0, d3.max(allSpe)])
     const drawCal = (gy, label, key, scale, unit) => {
       const g = svg.append('g').attr('transform', `translate(48,${gy})`)
       g.append('text').attr('x', -40).attr('y', -10).style('font-size', '11px').style('fill', C_SOFT).style('font-weight', '700').text(label)
       M.forEach((m, mi) => {
         g.append('text').attr('x', mi * (cell + pad) + cell / 2).attr('y', -6).attr('text-anchor', 'middle').style('font-size', '9px').style('fill', C_FAINT).style('font-weight', '700').text(mi + 1)
         for (let wi = 0; wi < 5; wi++) {
-          const v = dRose[mi][key] * (0.2 + wi * 0.16 + (mi * 7 + wi * 13) % 10 / 100)
-          g.append('rect').attr('x', mi * (cell + pad)).attr('y', wi * (cell + pad)).attr('width', cell).attr('height', cell).attr('rx', 3).attr('fill', scale(v))
-            .on('mouseover', (ev) => show(ev, `<strong>${m} 第${wi + 1}周</strong><br>约 ${Math.round(v)} ${unit}`)).on('mousemove', moveTip).on('mouseout', hide)
+          const v = WEEKLY[mi][wi][key]
+          g.append('rect').attr('x', mi * (cell + pad)).attr('y', wi * (cell + pad)).attr('width', cell).attr('height', cell).attr('rx', 3).attr('fill', scale(v || 0))
+            .on('mouseover', (ev) => show(ev, `<strong>${m} 第${wi + 1}周</strong><br>${v} ${unit}`)).on('mousemove', moveTip).on('mouseout', hide)
         }
       })
     }
@@ -248,40 +178,15 @@ export default function TimeDashboard({ active = false, step = 1 }) {
       .nodePadding(12)
       .extent([[30, 14], [w - 30, H - 14]])
 
-    const data = {
-      nodes: [
-        { name: '春季' },
-        { name: '夏季' },
-        { name: '秋季' },
-        { name: '冬季' },
-        { name: '留鸟' },
-        { name: '夏候鸟' },
-        { name: '冬候鸟' },
-        { name: '旅鸟' },
-      ],
-      links: [
-        { source: 0, target: 4, value: 280 },
-        { source: 0, target: 5, value: 315 },
-        { source: 0, target: 7, value: 165 },
-        { source: 1, target: 4, value: 220 },
-        { source: 1, target: 5, value: 95 },
-        { source: 1, target: 7, value: 45 },
-        { source: 2, target: 4, value: 240 },
-        { source: 2, target: 6, value: 116 },
-        { source: 2, target: 7, value: 64 },
-        { source: 3, target: 4, value: 225 },
-        { source: 3, target: 6, value: 165 },
-      ],
-    }
-
-    const { nodes, links } = sk(data)
+    // 数据来源：monthly_summary.json residence_types 按季节均值计算
+    const { nodes, links } = sk(sankeyData)
 
     const getNodeColor = (node) => {
       return SEASON_COLORS[node.name] || RESIDENCE_COLORS[node.name] || C_SOFT
     }
 
     const getLinkColor = (link) => {
-      return SEASON_COLORS[link.source.name] || C_SOFT
+      return RESIDENCE_COLORS[link.target.name] || C_SOFT
     }
 
     svg.append('g')
@@ -346,7 +251,7 @@ export default function TimeDashboard({ active = false, step = 1 }) {
     renderHeat(c, filter)
   }
   function renderHeat(c, filter) {
-    const cell = 22, m = { left: 78, right: 16, top: 44, bottom: 30 }
+    const cell = 16, m = { left: 78, right: 16, top: 44, bottom: 30 }
     const filtered = filter === 'all' ? dHeatData : dHeatData.filter((d) => d.type === filter)
     const cols = 36, iw = cell * cols, ih = cell * filtered.length, H = m.top + ih + m.bottom
     const svg = c.append('svg').attr('width', Math.max(W(refs.c4), m.left + iw + m.right)).attr('height', H)
@@ -479,13 +384,12 @@ export default function TimeDashboard({ active = false, step = 1 }) {
     const g = svg.append('g').attr('transform', `translate(${w / 2},${H / 2})`)
     const chords = d3.chord().padAngle(0.06).sortSubgroups(d3.descending)(dChord)
     const arc = d3.arc().innerRadius(r).outerRadius(r + 14), ribbon = d3.ribbon().radius(r)
-    const names = ['西溪湿地', '西湖', '钱塘江', '良渚遗址']
     const color = d3.scaleOrdinal().domain([0, 1, 2, 3]).range(Object.values(LOCATION_COLORS))
     g.append('g').selectAll('path').data(chords).enter().append('path').attr('d', ribbon).attr('fill', (d) => color(d.source.index)).attr('opacity', 0.7).attr('stroke', C_PAPER).attr('stroke-width', 0.5)
-      .on('mouseover', (ev, d) => show(ev, `<strong>${names[d.source.index]} ↔ ${names[d.target.index]}</strong><br>相似度:${d.source.value}`)).on('mousemove', moveTip).on('mouseout', hide)
+      .on('mouseover', (ev, d) => show(ev, `<strong>${CHORD_NAMES[d.source.index]} ↔ ${CHORD_NAMES[d.target.index]}</strong><br>相似度:${d.source.value.toFixed(1)}%`)).on('mousemove', moveTip).on('mouseout', hide)
     const grp = g.append('g').selectAll('g').data(chords.groups).enter().append('g')
     grp.append('path').attr('d', arc).attr('fill', (d) => color(d.index)).attr('stroke', C_PAPER).attr('stroke-width', 1.2)
-    grp.append('text').attr('dy', '.35em').attr('transform', (d) => { const ang = (d.startAngle + d.endAngle) / 2; return `rotate(${(ang * 180 / Math.PI - 90)})translate(${r + 18})${ang > Math.PI ? 'rotate(180)' : ''}` }).attr('text-anchor', (d) => ((d.startAngle + d.endAngle) / 2 > Math.PI ? 'end' : 'start')).style('font-size', '11px').style('fill', C_SOFT).style('font-weight', '600').text((d) => names[d.index])
+    grp.append('text').attr('dy', '.35em').attr('transform', (d) => { const ang = (d.startAngle + d.endAngle) / 2; return `rotate(${(ang * 180 / Math.PI - 90)})translate(${r + 18})${ang > Math.PI ? 'rotate(180)' : ''}` }).attr('text-anchor', (d) => ((d.startAngle + d.endAngle) / 2 > Math.PI ? 'end' : 'start')).style('font-size', '11px').style('fill', C_SOFT).style('font-weight', '600').text((d) => CHORD_NAMES[d.index])
   }
 
   /* =================== THEME 6 =================== */
@@ -536,7 +440,7 @@ export default function TimeDashboard({ active = false, step = 1 }) {
     let activeMi = 3
     const renderContent = (mi) => {
       const m = M[mi], sCol = MONTH_COLORS[mi + 1]
-      const recs = locKeys.map((k) => ({ ...dPara[k], v: dPara[k].v[mi] })).sort((a, b) => b.v - a.v)
+      const recs = locKeys.map((k) => ({ ...dPara[k], v: dPara[k].v[mi], s: dPara[k].s[mi] })).sort((a, b) => b.v - a.v)
       content.attr('class', 'm7-content'); void content.node().offsetWidth
       content.style('border-top', '3px solid ' + sCol)
       content.selectAll('*').remove()
@@ -574,7 +478,7 @@ export default function TimeDashboard({ active = false, step = 1 }) {
       const row = right.append('div').attr('class', 'm7-info-row')
       const b1 = row.append('div').attr('class', 'm7-info')
       b1.append('h5').text('推荐地点')
-      b1.append('p').html(`首选 <b>${recs[0].n}</b>（${recs[0].v} 条），备选 ${recs[1].n}（${recs[1].v} 条）。`)
+      b1.append('p').html(`首选 <b>${recs[0].n}</b>（${recs[0].v} 条 / ${recs[0].s} 种），备选 ${recs[1].n}（${recs[1].v} 条 / ${recs[1].s} 种）。`)
       const b2 = row.append('div').attr('class', 'm7-info')
       b2.append('h5').text('目标鸟种')
       const bw = b2.append('p'); dRose[mi].b.forEach((b) => bw.append('span').attr('class', 'm7-tag').text(b)); bw.append('span').text(' 等')
@@ -675,7 +579,7 @@ export default function TimeDashboard({ active = false, step = 1 }) {
       {/* ===== Step 3：地点差异 ===== */}
       <div className={`td-step ${step === 3 ? 'is-active' : ''}`}>
         <figure className="td-cell td-col td-col--loc">
-          <Cap n="05" t="地点节律" sub="不同地点的季节差异" />
+           <Cap n="05" t="地点差异" sub="不同地点的观测特征对比" />
           <SwBtns value={sw5} set={setSw5} opts={[{ v: 'parallel', t: '平行坐标+筛选' }, { v: 'chord', t: '和弦图' }]} />
           <div ref={refs.c5} className="td-chart" />
         </figure>

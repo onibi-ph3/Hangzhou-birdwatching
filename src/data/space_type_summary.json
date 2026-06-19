@@ -1,0 +1,90 @@
+[
+  {
+    "space_type": "wetland",
+    "label": "湿地",
+    "record_count": 6,
+    "species_count": 6,
+    "rarity_1_count": 5,
+    "rarity_2_count": 1,
+    "rarity_3_count": 0,
+    "rarity_4_count": 0,
+    "rarity_5_count": 0
+  },
+  {
+    "space_type": "water",
+    "label": "水体",
+    "record_count": 37657,
+    "species_count": 345,
+    "rarity_1_count": 79,
+    "rarity_2_count": 78,
+    "rarity_3_count": 68,
+    "rarity_4_count": 68,
+    "rarity_5_count": 52
+  },
+  {
+    "space_type": "forest",
+    "label": "森林 / 林地",
+    "record_count": 9079,
+    "species_count": 231,
+    "rarity_1_count": 73,
+    "rarity_2_count": 56,
+    "rarity_3_count": 45,
+    "rarity_4_count": 32,
+    "rarity_5_count": 25
+  },
+  {
+    "space_type": "park",
+    "label": "公园",
+    "record_count": 24,
+    "species_count": 24,
+    "rarity_1_count": 20,
+    "rarity_2_count": 3,
+    "rarity_3_count": 1,
+    "rarity_4_count": 0,
+    "rarity_5_count": 0
+  },
+  {
+    "space_type": "campus",
+    "label": "校园",
+    "record_count": 1105,
+    "species_count": 110,
+    "rarity_1_count": 61,
+    "rarity_2_count": 26,
+    "rarity_3_count": 12,
+    "rarity_4_count": 9,
+    "rarity_5_count": 2
+  },
+  {
+    "space_type": "grassland",
+    "label": "草地",
+    "record_count": 0,
+    "species_count": 0,
+    "rarity_1_count": 0,
+    "rarity_2_count": 0,
+    "rarity_3_count": 0,
+    "rarity_4_count": 0,
+    "rarity_5_count": 0
+  },
+  {
+    "space_type": "built_up",
+    "label": "建成区",
+    "record_count": 3,
+    "species_count": 3,
+    "rarity_1_count": 2,
+    "rarity_2_count": 1,
+    "rarity_3_count": 0,
+    "rarity_4_count": 0,
+    "rarity_5_count": 0
+  },
+  {
+    "space_type": "other_urban",
+    "label": "其他城市空间",
+    "record_count": 18742,
+    "species_count": 306,
+    "rarity_1_count": 79,
+    "rarity_2_count": 77,
+    "rarity_3_count": 69,
+    "rarity_4_count": 55,
+    "rarity_5_count": 26
+  }
+]
