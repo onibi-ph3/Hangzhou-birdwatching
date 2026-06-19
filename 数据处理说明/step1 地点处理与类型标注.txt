@@ -1,0 +1,52 @@
+step1 地点处理与类型标注
+========================
+
+数据来源
+--------
+清洗后的 ebird_2024_hangzhou_cleaned.csv（66,943 行，454 个唯一地点）
+
+地点名称标准化
+--------------
+分三步执行，每次仅修改 locality 字段值，不删除任何行：
+
+1. 重复名称合并（merge_localities.py）
+   将 11 组坐标一致的英文变体/中英混合变体合并为统一中文名
+   影响：335 行，地点数 481 → 467
+   示例：Lingyin Temple → 灵隐寺，Hangzhou Botanical Garden → 杭州植物园
+
+2. 中英混合名去掉英文（standardize_locality_names.py）
+   去掉 167 个地点的英文括号注释（如"余杭南湖 (South Lake, Yuhang)" → "余杭南湖"）
+   纯中文率：27% → 61%
+
+3. 英文名翻译为中文（translate_english_names.py）
+   翻译 51 个纯英文/英文+坐标名（如 Xihu → 西湖，Hangzhou East Railway Station → 杭州东站）
+   保留 13 个低频英文名（个人标记如 xxl home、backyard 等）
+   纯中文率：61% → 98%（441/454 纯中文）
+
+空间类型标注
+------------
+方法：空间连接（spatial join）
+工具：spatial_join.py
+依据：hangzhou_space_types.geojson（8 个空间类型的杭州面数据）
+
+处理步骤：
+  1. 对每个唯一地点，取所有观测记录的平均坐标
+  2. 用 matplotlib.path.Path 做点面包含判断
+  3. 匹配该地点落在哪个空间类型面内
+
+覆盖结果：
+  water（水体）       148 地点 / 56.2% 记录
+  other_urban（城市绿地） 168 地点 / 28.0% 记录
+  forest（森林）      114 地点 / 13.6% 记录
+  campus（校园）        7 地点 /  1.7% 记录
+  wetland（湿地）       1 地点
+  park（公园）         1 地点
+  built_up（建成区）    1 地点
+  unknown（未匹配）    14 地点 /  0.5% 记录
+  总覆盖率：96.9%（440/454）
+
+未匹配的 14 个地点均为杭州外围区域（太子尖、清凉峰、梅城等），不在空间类型面覆盖范围内。
+
+输出
+----
+- location_space_type_mapping.csv：454 个地点 × 空间类型

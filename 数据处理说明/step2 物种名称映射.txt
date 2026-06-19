@@ -1,0 +1,53 @@
+step2 物种名称映射
+==================
+
+目的
+----
+为 CSV 中的每个物种建立拉丁名 ↔ 简体中文（郑四）↔ 英文 的映射关系，
+供可视化前端直接使用（替代硬编码的中文名）。
+
+数据来源
+--------
+@niaoyouji/chinese-bird-name-bridge v0.1.0-alpha.3
+（https://www.npmjs.com/package/@niaoyouji/chinese-bird-name-bridge）
+
+该库基于 IOC World Bird List 15.1 + 郑光美《中国鸟类分类与分布名录》第 4 版，
+包含 1,508 个中国常见鸟种的多语言对齐数据。
+
+映射流程
+--------
+1. 从 CSV 提取 392 个唯一物种的 scientificName（eBird/Clements 分类）
+2. 从 scientificName 提取 "Genus species" 作为匹配键
+3. 按优先级匹配：
+   a. 直接查 IOC 数据库（1,508 种）
+   b. eBird-Clements 拉丁名差异纠偏表（18 条映射）
+   c. 手动覆盖（3 条 eBird 特有分种）
+
+覆盖结果
+--------
+  IOC 直接匹配：  389 种（99.2%）
+  手动覆盖：       3 种
+  总计：         392 种（100%）
+
+手动覆盖的 3 个物种：
+  Delichon lagopodum（白腹毛脚燕）→ 毛脚燕
+    eBird 将西伯利亚种群从 Delichon urbicum 分出
+  Ictinaetus malayensis（林雕）→ 林雕
+    IOC 拼写为 malaiensis，纯拼写差异
+  Parus cinereus（苍背山雀）→ 苍背山雀
+    eBird 从 Parus major（欧亚大山雀）分出
+
+输出文件
+--------
+- species_mapping.json：完整映射（JSON，供前端直接使用）
+- species_mapping.csv：完整映射（CSV，供数据查看）
+
+字段说明
+--------
+  scientific_name  CSV 中的原始学名（含作者年份）
+  latin_clean      "Genus species" 标准拉丁名
+  zh_CN            简体中文名（郑四标准）
+  en               英文名（IOC 标准）
+  zh_TW            繁体中文名（台湾标准，仅供参考）
+  match_type       匹配方式（ioc / clements_override / manual_override）
+  note             备注（仅手动覆盖行有值）

@@ -1,0 +1,63 @@
+step4 功能群分类
+================
+
+目的
+----
+将杭州 392 种鸟类按生态功能群归类，用于可视化中按功能群维度分析鸟种组成。
+
+分类标准
+--------
+由用户定义，按目（Order）划分，鸻形目按科拆分：
+
+游禽（Waterfowl / Swimming birds）
+  雁形目 Anseriformes（鸭雁类）
+  鸊鷉目 Podicipediformes（鸊鷉）
+  潜鸟目 Gaviiformes（潜鸟）
+  鲣鸟目 Suliformes（鸬鹚等）
+  鸻形目下鸥科 Laridae（鸥、燕鸥）
+
+陆禽（Terrestrial birds）
+  鸡形目 Galliformes（雉鸡类）
+  鸽形目 Columbiformes（鸠鸽类）
+
+猛禽（Raptors）
+  鹰形目 Accipitriformes（鹰鵟雕）
+  鸮形目 Strigiformes（猫头鹰）
+  隼形目 Falconiformes（隼）
+
+涉禽（Wading birds）
+  鹤形目 Gruiformes（秧鸡、鹤）
+  鹈形目 Pelecaniformes（鹭、鹮）
+  鹳形目 Ciconiiformes（鹳）
+  鸻形目下鸻鹬类（除鸥科外的所有科：鹬科、鸻科、反嘴鹬科、水雉科、彩鹬科等）
+
+攀禽（Climbing birds）
+  啄木鸟目 Piciformes（啄木鸟）
+  鹦形目 Psittaciformes（鹦鹉）
+  鹃形目 Cuculiformes（杜鹃）
+  夜鹰目 Caprimulgiformes（夜鹰）
+  雨燕目 Apodiformes（雨燕）
+  咬鹃目 Trogoniformes（咬鹃）
+  佛法僧目 Coraciiformes（翠鸟、佛法僧）
+  犀鸟目 Bucerotiformes（戴胜）
+
+鸣禽（Songbirds）
+  雀形目 Passeriformes（所有鸣禽）
+
+分类结果
+--------
+  鸣禽     194 种 (49.5%)  — 雀形目
+  涉禽      70 种 (17.9%)  — 鹭、秧鸡、鸻鹬类
+  游禽      51 种 (13.0%)  — 鸭雁、鸊鷉、鸥
+  猛禽      35 种 ( 8.9%)  — 鹰隼鸮
+  攀禽      30 种 ( 7.7%)  — 杜鹃、翠鸟、雨燕
+  陆禽      12 种 ( 3.1%)  — 雉鸡、鸠鸽
+
+数据来源
+--------
+- 物种名录：species_mapping.json（392 种）
+- 分类依据：CSV 中的 order（目）和 family（科）字段
+
+输出
+----
+- species_mapping.json：新增 functional_group 字段
