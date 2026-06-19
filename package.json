@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "杭州观鸟地图 / Hangzhou Birdwatching Map — interactive data-vis demo (mock data)",
+  "description": "杭州观鸟手册 / Hangzhou Birdwatching Handbook — interactive data-vis demo (mock data)",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

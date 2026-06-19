@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { geoMercator, geoPath } from 'd3'
 import './BirdMap.css'
 import { speciesById } from '../data/realData'
@@ -13,6 +13,7 @@ const MAP_PADDING = 28
 const ZOOM_SCALE = 2
 const ZOOM_ANCHOR_X = 0.4
 const ZOOM_ANCHOR_Y = 0.48
+const BASE_VIEW_BOX = { x: 0, y: 0, width: VB_W, height: VB_H }
 const VISIBLE_SPACE_TYPES = ['forest', 'wetland']
 const MONTHS = Array.from({ length: 12 }, (_, index) => index + 1)
 
@@ -50,10 +51,97 @@ const getPlaceTip = (place) => {
 
 const maxPlaceRecord = Math.max(...recommendedPlaces.map((place) => place.recordCount))
 const maxPlaceSpecies = Math.max(...recommendedPlaces.map((place) => place.speciesCount))
+const minPlaceRecord = Math.min(...recommendedPlaces.map((place) => place.recordCount))
+const minPlaceSpecies = Math.min(...recommendedPlaces.map((place) => place.speciesCount))
 const placeRadius = sqrtScale([0, maxPlaceRecord], [8, 24])
 const speciesRadius = sqrtScale([0, maxPlaceSpecies], [8, 24])
 
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value))
+
+const easeOutCubic = (t) => 1 - (1 - t) ** 3
+
+const lerp = (a, b, t) => a + (b - a) * t
+
+const getFocusedViewBox = (point) => {
+  const zoomWidth = VB_W / ZOOM_SCALE
+  const zoomHeight = VB_H / ZOOM_SCALE
+  return {
+    x: clamp(point.x - zoomWidth * ZOOM_ANCHOR_X, 0, VB_W - zoomWidth),
+    y: clamp(point.y - zoomHeight * ZOOM_ANCHOR_Y, 0, VB_H - zoomHeight),
+    width: zoomWidth,
+    height: zoomHeight,
+  }
+}
+
+const getMarkerSize = (value, minValue, maxValue) => {
+  const minSize = 24
+  const maxSize = 46
+  if (maxValue === minValue) return (minSize + maxSize) / 2
+  const t = clamp((value - minValue) / (maxValue - minValue), 0, 1)
+  return minSize + Math.sqrt(t) * (maxSize - minSize)
+}
+
+const distance = (a, b) => Math.hypot(a.screenX - b.screenX, a.screenY - b.screenY)
+
+const projectToScreen = (place, viewBox, svgSize) => ({
+  screenX: ((place.x - viewBox.x) / viewBox.width) * svgSize.width,
+  screenY: ((place.y - viewBox.y) / viewBox.height) * svgSize.height,
+})
+
+const buildOverlapGroups = (places, viewBox, svgSize, threshold = 24) => {
+  if (!places.length) return { groups: [], placeToGroup: {} }
+
+  const screenPlaces = places.map((place) => ({
+    ...place,
+    ...projectToScreen(place, viewBox, svgSize),
+  }))
+  const parent = screenPlaces.map((_, index) => index)
+  const find = (index) => {
+    if (parent[index] !== index) parent[index] = find(parent[index])
+    return parent[index]
+  }
+  const union = (a, b) => {
+    const rootA = find(a)
+    const rootB = find(b)
+    if (rootA !== rootB) parent[rootB] = rootA
+  }
+
+  for (let i = 0; i < screenPlaces.length; i += 1) {
+    for (let j = i + 1; j < screenPlaces.length; j += 1) {
+      if (distance(screenPlaces[i], screenPlaces[j]) < threshold) union(i, j)
+    }
+  }
+
+  const grouped = new Map()
+  screenPlaces.forEach((place, index) => {
+    const root = find(index)
+    if (!grouped.has(root)) grouped.set(root, [])
+    grouped.get(root).push(place)
+  })
+
+  const groups = Array.from(grouped.values())
+    .filter((groupPlaces) => groupPlaces.length > 1)
+    .map((groupPlaces) => {
+      const sortedPlaces = [...groupPlaces].sort((a, b) => b.speciesCount - a.speciesCount)
+      return {
+        id: sortedPlaces.map((place) => place.id).sort().join('|'),
+        places: sortedPlaces,
+        x: groupPlaces.reduce((sum, place) => sum + place.x, 0) / groupPlaces.length,
+        y: groupPlaces.reduce((sum, place) => sum + place.y, 0) / groupPlaces.length,
+        screenX: groupPlaces.reduce((sum, place) => sum + place.screenX, 0) / groupPlaces.length,
+        screenY: groupPlaces.reduce((sum, place) => sum + place.screenY, 0) / groupPlaces.length,
+      }
+    })
+
+  const placeToGroup = groups.reduce((acc, group) => {
+    group.places.forEach((place) => {
+      acc[place.id] = group
+    })
+    return acc
+  }, {})
+
+  return { groups, placeToGroup }
+}
 
 const parseBestMonths = (value) => {
   if (Array.isArray(value)) return value.map(Number).filter((month) => month >= 1 && month <= 12)
@@ -87,10 +175,96 @@ const rewindBoundaryForD3 = (geojson) => ({
 
 export default function BirdMap({ state, actions, entered }) {
   const isBirdPage = state?.activePage === 2
+  const svgRef = useRef(null)
+  const overlapPickerRef = useRef(null)
+  const animationFrameRef = useRef(null)
+  const currentViewBoxRef = useRef(BASE_VIEW_BOX)
+  const annotTimerRef = useRef(null)
   const [boundary, setBoundary] = useState(null)
   const [spaceTypes, setSpaceTypes] = useState(null)
   const [loadError, setLoadError] = useState('')
   const [isZoomed, setIsZoomed] = useState(false)
+  const [isAnimating, setIsAnimating] = useState(false)
+  const [svgSize, setSvgSize] = useState({ width: VB_W, height: VB_H })
+  const [overlapPicker, setOverlapPicker] = useState(null)
+  const [currentViewBox, setCurrentViewBox] = useState(BASE_VIEW_BOX)
+  const [showAnnot, setShowAnnot] = useState(true)
+
+  const animateViewBox = (toViewBox, duration = 650, onComplete) => {
+    if (animationFrameRef.current) cancelAnimationFrame(animationFrameRef.current)
+
+    const fromViewBox = currentViewBoxRef.current
+    const start = performance.now()
+    setIsAnimating(true)
+
+    const frame = (now) => {
+      const progress = Math.min((now - start) / duration, 1)
+      const eased = easeOutCubic(progress)
+      const next = {
+        x: lerp(fromViewBox.x, toViewBox.x, eased),
+        y: lerp(fromViewBox.y, toViewBox.y, eased),
+        width: lerp(fromViewBox.width, toViewBox.width, eased),
+        height: lerp(fromViewBox.height, toViewBox.height, eased),
+      }
+
+      currentViewBoxRef.current = next
+      setCurrentViewBox(next)
+
+      if (progress < 1) {
+        animationFrameRef.current = requestAnimationFrame(frame)
+        return
+      }
+
+      currentViewBoxRef.current = toViewBox
+      setCurrentViewBox(toViewBox)
+      setIsAnimating(false)
+      animationFrameRef.current = null
+      onComplete?.()
+    }
+
+    animationFrameRef.current = requestAnimationFrame(frame)
+  }
+
+  useEffect(() => {
+    if (!svgRef.current) return undefined
+
+    const updateSize = () => {
+      const rect = svgRef.current.getBoundingClientRect()
+      if (rect.width > 0 && rect.height > 0) {
+        setSvgSize({ width: rect.width, height: rect.height })
+      }
+    }
+
+    updateSize()
+    const observer = new ResizeObserver(updateSize)
+    observer.observe(svgRef.current)
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    currentViewBoxRef.current = currentViewBox
+  }, [currentViewBox])
+
+  useEffect(
+    () => () => {
+      if (animationFrameRef.current) cancelAnimationFrame(animationFrameRef.current)
+      if (annotTimerRef.current) clearTimeout(annotTimerRef.current)
+    },
+    []
+  )
+
+  useEffect(() => {
+    if (!overlapPicker) return undefined
+
+    const closeOnOutsideClick = (event) => {
+      if (overlapPickerRef.current?.contains(event.target)) return
+      if (event.target.closest?.('.map-overlap-badge')) return
+      setOverlapPicker(null)
+    }
+
+    document.addEventListener('pointerdown', closeOnOutsideClick)
+    return () => document.removeEventListener('pointerdown', closeOnOutsideClick)
+  }, [overlapPicker])
 
   useEffect(() => {
     if (isBirdPage && state?.selectedPlaceId) setIsZoomed(true)
@@ -197,30 +371,102 @@ export default function BirdMap({ state, actions, entered }) {
   const activePlace = selectedPlace || hoveredPlace
   const selectedPoint = selectedPlace ? mapData.places.find((place) => place.id === selectedPlace.id) : null
   const activePoint = activePlace ? mapData.places.find((place) => place.id === activePlace.id) : null
-  const shouldZoom = Boolean(isZoomed && selectedPoint)
-  const zoomWidth = VB_W / ZOOM_SCALE
-  const zoomHeight = VB_H / ZOOM_SCALE
-  const zoomX = shouldZoom ? clamp(selectedPoint.x - zoomWidth * ZOOM_ANCHOR_X, 0, VB_W - zoomWidth) : 0
-  const zoomY = shouldZoom ? clamp(selectedPoint.y - zoomHeight * ZOOM_ANCHOR_Y, 0, VB_H - zoomHeight) : 0
-  const currentViewBox = shouldZoom
-    ? `${zoomX} ${zoomY} ${zoomWidth} ${zoomHeight}`
-    : `0 0 ${VB_W} ${VB_H}`
+  const shouldZoom = Boolean(isZoomed || isAnimating || selectedPoint)
+  const currentViewBoxValue = `${currentViewBox.x} ${currentViewBox.y} ${currentViewBox.width} ${currentViewBox.height}`
+  const viewBoxMetrics = currentViewBox
+  const overlapData = useMemo(
+    () => buildOverlapGroups(mapData.places, viewBoxMetrics, svgSize),
+    [mapData.places, svgSize, viewBoxMetrics.x, viewBoxMetrics.y, viewBoxMetrics.width, viewBoxMetrics.height]
+  )
+  const markerPlaces = useMemo(
+    () =>
+      mapData.places.map((place) => ({
+        ...place,
+        ...projectToScreen(place, viewBoxMetrics, svgSize),
+        markerSize: Math.round(
+          isBirdPage
+            ? getMarkerSize(place.speciesCount, minPlaceSpecies, maxPlaceSpecies)
+            : getMarkerSize(place.recordCount, minPlaceRecord, maxPlaceRecord)
+        ),
+      })),
+    [isBirdPage, mapData.places, svgSize, viewBoxMetrics.x, viewBoxMetrics.y, viewBoxMetrics.width, viewBoxMetrics.height]
+  )
+  const activeMarker = activePlace ? markerPlaces.find((place) => place.id === activePlace.id) : null
+  const cardPlacement = activeMarker?.screenX > svgSize.width * 0.62 ? 'left-bottom' : 'right-bottom'
   const activeMonths = activePoint ? parseBestMonths(activePoint.bestMonths) : []
   const activeBirdNames = activePoint ? getRepresentativeBirdNames(activePoint) : []
   const legendMetric = isBirdPage ? '物种数' : '观测记录数'
   const legendNote = isBirdPage ? '气泡越大，地点记录到的鸟种越多' : '气泡越大，公开观测记录越多'
 
-  const resetMapView = () => {
-    setIsZoomed(false)
-    if (isBirdPage) {
-      actions?.select('PlaceId', null)
-      actions?.select('BirdGroup', null)
+  useEffect(() => {
+    if (!selectedPoint) {
+      if (currentViewBoxRef.current.width !== VB_W || currentViewBoxRef.current.height !== VB_H) {
+        setShowAnnot(false)
+        animateViewBox(BASE_VIEW_BOX, 650, () => {
+          setIsZoomed(false)
+          setShowAnnot(true)
+        })
+      }
+      return undefined
     }
+
+    setIsZoomed(true)
+    setShowAnnot(false)
+    if (annotTimerRef.current) clearTimeout(annotTimerRef.current)
+    annotTimerRef.current = setTimeout(() => setShowAnnot(true), 160)
+    animateViewBox(getFocusedViewBox(selectedPoint), 650)
+
+    return () => {
+      if (annotTimerRef.current) clearTimeout(annotTimerRef.current)
+    }
+  }, [selectedPoint?.id, selectedPoint?.x, selectedPoint?.y])
+
+  const resetMapView = () => {
+    setOverlapPicker(null)
+    setShowAnnot(false)
+    animateViewBox(BASE_VIEW_BOX, 650, () => {
+      setIsZoomed(false)
+      setShowAnnot(true)
+      if (isBirdPage) {
+        actions?.select('PlaceId', null)
+        actions?.select('BirdGroup', null)
+      } else {
+        actions?.select('Location', null)
+      }
+    })
   }
+
+  const openOverlapPicker = (group) => {
+    actions?.hover('Location', null)
+    setOverlapPicker({
+      id: group.id,
+      places: group.places.map((place) => place.id),
+    })
+  }
+
+  const selectPlace = (placeId) => {
+    setOverlapPicker(null)
+    actions?.select(isBirdPage ? 'PlaceId' : 'Location', placeId)
+  }
+
+  const handlePlaceClick = (event, place) => {
+    event.stopPropagation()
+    selectPlace(place.id)
+  }
+
+  const handlePlaceKeyDown = (event, place) => {
+    if (event.key !== 'Enter' && event.key !== ' ') return
+    event.preventDefault()
+    selectPlace(place.id)
+  }
+
+  const pickerPlaces = overlapPicker
+    ? overlapPicker.places.map((placeId) => markerPlaces.find((place) => place.id === placeId)).filter(Boolean)
+    : []
 
   return (
     <div className={`bird-map ${entered ? 'is-entered' : ''} ${shouldZoom ? 'is-zoomed' : ''}`}>
-      <div className="bird-map__canvas">
+      <div className="bird-map__canvas" onClick={() => setOverlapPicker(null)}>
         {shouldZoom && (
           <button className="map-reset" type="button" onClick={resetMapView}>
             {isBirdPage ? '返回全杭州' : '返回全图'}
@@ -228,8 +474,9 @@ export default function BirdMap({ state, actions, entered }) {
         )}
 
         <svg
+          ref={svgRef}
           className="bird-map__svg"
-          viewBox={currentViewBox}
+          viewBox={currentViewBoxValue}
           preserveAspectRatio="xMidYMid meet"
           role="img"
           aria-label="杭州鸟类观测地图"
@@ -264,16 +511,11 @@ export default function BirdMap({ state, actions, entered }) {
                     transform={`translate(${place.x},${place.y})`}
                     onMouseEnter={() => actions?.hover('Location', place.id)}
                     onMouseLeave={() => actions?.hover('Location', null)}
-                    onClick={() => actions?.select(isBirdPage ? 'PlaceId' : 'Location', isSelected ? null : place.id)}
+                    onClick={(event) => handlePlaceClick(event, place)}
                     role="button"
                     tabIndex="0"
                     aria-label={`${place.name}, ${place.recordCount} records, ${place.speciesCount} species`}
-                    onKeyDown={(event) => {
-                      if (event.key === 'Enter' || event.key === ' ') {
-                        event.preventDefault()
-                        actions?.select(isBirdPage ? 'PlaceId' : 'Location', isSelected ? null : place.id)
-                      }
-                    }}
+                    onKeyDown={(event) => handlePlaceKeyDown(event, place)}
                   >
                     <circle className="map-place__halo" r={place.r + 8} />
                     <g className="map-place__pin" transform={`scale(${isSelected ? iconScale * 1.16 : iconScale})`}>
@@ -286,6 +528,34 @@ export default function BirdMap({ state, actions, entered }) {
                   </g>
                 )
               })}
+            </g>
+
+            <g className="map-overlap-layer">
+              {overlapData.groups.map((group) => (
+                <g
+                  key={group.id}
+                  className={`map-overlap-badge ${overlapPicker?.id === group.id ? 'is-open' : ''}`}
+                  transform={`translate(${group.x + 18},${group.y - 18})`}
+                  role="button"
+                  tabIndex="0"
+                  aria-label={`附近地点 ${group.places.length} 个`}
+                  onClick={(event) => {
+                    event.stopPropagation()
+                    openOverlapPicker(group)
+                  }}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault()
+                      openOverlapPicker(group)
+                    }
+                  }}
+                >
+                  <circle r="11" />
+                  <text textAnchor="middle" y="4">
+                    {group.places.length}
+                  </text>
+                </g>
+              ))}
             </g>
 
             {/* 悬浮标签层——置于最顶层，避免被其他元素遮挡 */}
@@ -320,8 +590,120 @@ export default function BirdMap({ state, actions, entered }) {
           )}
         </svg>
 
+        <div className="marker-overlay-layer" aria-hidden={false}>
+          {overlapData.groups.map((group) => (
+            <button
+              key={group.id}
+              className={`map-overlap-badge ${overlapPicker?.id === group.id ? 'is-open' : ''}`}
+              type="button"
+              aria-label={`附近地点 ${group.places.length} 个`}
+              style={{
+                left: `${group.screenX}px`,
+                top: `${group.screenY}px`,
+              }}
+              onClick={(event) => {
+                event.stopPropagation()
+                openOverlapPicker(group)
+              }}
+            >
+              {group.places.length}
+            </button>
+          ))}
+
+          {markerPlaces.map((place, index) => {
+            const { dimmed, highlighted, isSelected, isFocus } = place.visualState
+            return (
+              <button
+                key={place.id}
+                className={`map-place ${dimmed ? 'is-dimmed' : ''} ${
+                  highlighted || isFocus ? 'is-hi' : ''
+                } ${isSelected ? 'is-selected' : ''}`}
+                type="button"
+                style={{
+                  '--place-color': place.color,
+                  '--marker-size': `${place.markerSize}px`,
+                  animationDelay: `${index * 45}ms`,
+                  left: `${place.screenX}px`,
+                  top: `${place.screenY}px`,
+                }}
+                onMouseEnter={() => actions?.hover('Location', place.id)}
+                onMouseLeave={() => actions?.hover('Location', null)}
+                onClick={(event) => handlePlaceClick(event, place)}
+                onKeyDown={(event) => handlePlaceKeyDown(event, place)}
+                aria-label={`${place.name}, ${place.recordCount} records, ${place.speciesCount} species`}
+              >
+                <span className="map-place__halo" aria-hidden="true" />
+                <svg className="map-place__pin" viewBox="-1.4 -3.9 2.8 4.1" aria-hidden="true">
+                  <path
+                    className="map-place__pin-body"
+                    d="M0 0 C-0.85 -0.88 -1.22 -1.52 -1.22 -2.18 C-1.22 -3.02 -0.68 -3.64 0 -3.64 C0.68 -3.64 1.22 -3.02 1.22 -2.18 C1.22 -1.52 0.85 -0.88 0 0 Z"
+                  />
+                  <circle className="map-place__pin-hole" cx="0" cy="-2.25" r="0.36" />
+                </svg>
+              </button>
+            )
+          })}
+
+          {markerPlaces.map((place) => {
+            const { highlighted, isFocus } = place.visualState
+            if (!highlighted && !isFocus) return null
+            return (
+              <div
+                key={`label-${place.id}`}
+                className="map-place__label"
+                style={{
+                  left: `${place.screenX}px`,
+                  top: `${place.screenY - place.markerSize - 6}px`,
+                }}
+              >
+                {place.name}
+              </div>
+            )
+          })}
+        </div>
+
+        {pickerPlaces.length > 1 && (
+          <aside ref={overlapPickerRef} className="map-overlap-picker" onClick={(event) => event.stopPropagation()}>
+            <div className="map-overlap-picker__head">
+              <div className="map-overlap-picker__title">附近地点</div>
+              <button
+                className="map-overlap-picker__close"
+                type="button"
+                aria-label="关闭附近地点列表"
+                onClick={() => setOverlapPicker(null)}
+              >
+                ×
+              </button>
+            </div>
+            <div className="map-overlap-picker__list">
+              {pickerPlaces.map((place) => {
+                const isSelected = selectedId === place.id
+                return (
+                  <button
+                    key={place.id}
+                    className={`map-overlap-picker__item ${isSelected ? 'is-selected' : ''}`}
+                    type="button"
+                    onClick={() => selectPlace(place.id)}
+                  >
+                    <span className="map-overlap-picker__name">{place.name}</span>
+                    <span className="map-overlap-picker__type">{place.typeLabel}</span>
+                    <span className="map-overlap-picker__stats">
+                      {formatNumber(place.recordCount)} 记录 · {place.speciesCount} 物种
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
+          </aside>
+        )}
+
         {activePoint && (
-          <aside className="map-annot">
+          <aside
+            className={`map-annot map-annot--${cardPlacement} ${
+              selectedPlace && !showAnnot ? 'is-entering' : 'is-visible'
+            }`}
+            onClick={(event) => event.stopPropagation()}
+          >
             <button
               className="map-annot__close"
               type="button"

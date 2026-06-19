@@ -156,7 +156,7 @@ export default function App() {
 
         <footer className="app__footer">
           <div className="app__footer-inner">
-            <p>杭州观鸟地图 · Hangzhou Birdwatching Map — 数据可视化课程项目</p>
+            <p>杭州观鸟手册 · Hangzhou Birdwatching Handbook — 数据可视化课程项目</p>
             <p className="app__footer-note">
               原始观测记录通过 <a href="https://www.gbif.org" target="_blank" rel="noopener noreferrer">GBIF</a>（Global Biodiversity Information Facility）获取<br />
               学名与中文学名对照通过 <a href="https://www.npmjs.com/package/@niaoyouji/chinese-bird-name-bridge" target="_blank" rel="noopener noreferrer">@niaoyouji/chinese-bird-name-bridge v0.1.0-alpha.3</a> 调用 IOC World Bird List 15.1 + 郑光美《中国鸟类分类与分布名录》第 4 版（1,508 种中国常见鸟种多语言对齐数据）获得<br />

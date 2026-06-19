@@ -113,6 +113,15 @@
   overflow-wrap: break-word;
 }
 
+.bw-tooltip__note {
+  display: block;
+  margin-top: 2px;
+  color: rgba(253, 253, 249, 0.48);
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 400;
+}
+
 .bird-tooltip-monthbar-wrap {
   display: flex;
   flex-direction: column;

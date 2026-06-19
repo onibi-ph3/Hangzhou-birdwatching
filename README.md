@@ -1,4 +1,4 @@
-# 杭州观鸟地图 / Hangzhou Birdwatching Map
+# 杭州观鸟手册 / Hangzhou Birdwatching Handbook
 
 基于 eBird 2024 年杭州记录的可视化项目，包含地图、时序分析、生态类群组成、和弦图等交互图表。
 

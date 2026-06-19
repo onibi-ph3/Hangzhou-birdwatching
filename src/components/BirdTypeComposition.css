@@ -88,6 +88,31 @@
   color: var(--ink-soft);
 }
 
+.bird-standard-card__close {
+  position: absolute;
+  top: 9px;
+  right: 10px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(47, 84, 56, 0.55);
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.bird-standard-card__close:hover {
+  background: rgba(95, 136, 56, 0.1);
+  color: rgba(47, 84, 56, 0.86);
+}
+
 .bird-standard-card h4,
 .bird-standard-card h5 {
   margin: 0;
@@ -98,6 +123,7 @@
 
 .bird-standard-card h4 {
   font-size: 16px;
+  padding-right: 28px;
 }
 
 .bird-standard-card h5 {

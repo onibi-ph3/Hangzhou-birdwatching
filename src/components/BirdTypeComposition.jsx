@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import './BirdTypeComposition.css'
 import {
   BIRD_TYPES,
@@ -66,6 +66,8 @@ const getCompositionRows = (placeId) => {
 export default function BirdTypeComposition({ state, actions }) {
   const [hoveredGroup, setHoveredGroup] = useState(null)
   const [showStandards, setShowStandards] = useState(false)
+  const standardCardRef = useRef(null)
+  const standardTriggerRef = useRef(null)
   const samplePlaceId = state.selectedPlaceId || null
   const sampleName = samplePlaceId ? locationById[samplePlaceId]?.location_name : '全杭州'
   const rows = getCompositionRows(samplePlaceId)
@@ -99,6 +101,19 @@ export default function BirdTypeComposition({ state, actions }) {
     actions.select('BirdGroup', null)
   }
 
+  useEffect(() => {
+    if (!showStandards) return undefined
+
+    const closeOnOutsideClick = (event) => {
+      if (standardCardRef.current?.contains(event.target)) return
+      if (standardTriggerRef.current?.contains(event.target)) return
+      setShowStandards(false)
+    }
+
+    document.addEventListener('pointerdown', closeOnOutsideClick)
+    return () => document.removeEventListener('pointerdown', closeOnOutsideClick)
+  }, [showStandards])
+
   return (
     <section className="bird-comp">
       <div className="ig-head">
@@ -108,6 +123,7 @@ export default function BirdTypeComposition({ state, actions }) {
         </div>
         <div className="bird-comp__head-actions">
           <button
+            ref={standardTriggerRef}
             className="bird-comp__standard-trigger"
             type="button"
             aria-expanded={showStandards}
@@ -126,13 +142,21 @@ export default function BirdTypeComposition({ state, actions }) {
       </div>
 
       {showStandards && (
-        <div className="bird-comp__popover-layer" onClick={() => setShowStandards(false)}>
+        <div className="bird-comp__popover-layer">
           <aside
+            ref={standardCardRef}
             className="bird-standard-card"
             role="dialog"
             aria-label="鸟类生态类群分类标准说明"
-            onClick={(event) => event.stopPropagation()}
           >
+            <button
+              className="bird-standard-card__close"
+              type="button"
+              aria-label="关闭分类标准说明"
+              onClick={() => setShowStandards(false)}
+            >
+              ×
+            </button>
             <div className="bird-standard-card__intro">
               <h4>分类标准是什么</h4>
               <p>

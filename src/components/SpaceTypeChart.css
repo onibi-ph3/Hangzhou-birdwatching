@@ -1,4 +1,7 @@
-.space-chart { width: 100%; }
+.space-chart {
+  position: relative;
+  width: 100%;
+}
 
 /* 通用信息图表头 */
 .ig-head {
@@ -28,6 +31,18 @@
 .ig-legend span { display: inline-flex; align-items: center; gap: 4px; }
 .ig-legend__rarity { gap: 2px; }
 .sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+
+.space-chart__head-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.space-chart__popover-layer {
+  z-index: 35;
+}
 
 .ig-axis-note {
   display: flex;

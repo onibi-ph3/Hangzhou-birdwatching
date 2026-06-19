@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import './SpaceTypeChart.css'
 import Tooltip from './Tooltip'
 import {
@@ -16,11 +16,27 @@ const maxSpecies = Math.max(..._sortedSummary.map((d) => d.species_count))
 export default function SpaceTypeChart({ state, actions }) {
   const [entered, setEntered] = useState(false)
   const [tip, setTip] = useState({ visible: false, x: 0, y: 0, d: null })
+  const [showStandards, setShowStandards] = useState(false)
+  const standardCardRef = useRef(null)
+  const standardTriggerRef = useRef(null)
 
   useEffect(() => {
     const t = setTimeout(() => setEntered(true), 80)
     return () => clearTimeout(t)
   }, [])
+
+  useEffect(() => {
+    if (!showStandards) return undefined
+
+    const closeOnOutsideClick = (event) => {
+      if (standardCardRef.current?.contains(event.target)) return
+      if (standardTriggerRef.current?.contains(event.target)) return
+      setShowStandards(false)
+    }
+
+    document.addEventListener('pointerdown', closeOnOutsideClick)
+    return () => document.removeEventListener('pointerdown', closeOnOutsideClick)
+  }, [showStandards])
 
   const active = state.selectedSpaceType
   const hovered = state.hoveredSpaceType
@@ -38,6 +54,17 @@ export default function SpaceTypeChart({ state, actions }) {
           <h3 className="ig-head__title">空间类型比较</h3>
           <span aria-hidden="true">Space Type Comparison</span>
         </div>
+        <div className="space-chart__head-actions">
+          <button
+            ref={standardTriggerRef}
+            className="bird-comp__standard-trigger"
+            type="button"
+            aria-expanded={showStandards}
+            onClick={() => setShowStandards((open) => !open)}
+          >
+            <span className="bird-comp__standard-icon" aria-hidden="true">?</span>
+            <span>分类标准是什么</span>
+          </button>
         <div className="ig-legend">
           <span><i className="sw" style={{ background: 'var(--chart-record)' }} />记录数</span>
           <span className="ig-legend__rarity">
@@ -47,7 +74,53 @@ export default function SpaceTypeChart({ state, actions }) {
             ))}
           </span>
         </div>
+        </div>
       </div>
+      {showStandards && (
+        <div className="bird-comp__popover-layer space-chart__popover-layer">
+          <aside
+            ref={standardCardRef}
+            className="bird-standard-card"
+            role="dialog"
+            aria-label="空间类型分类标准说明"
+          >
+            <button
+              className="bird-standard-card__close"
+              type="button"
+              aria-label="关闭分类标准说明"
+              onClick={() => setShowStandards(false)}
+            >
+              ×
+            </button>
+            <div className="bird-standard-card__intro">
+              <h4>分类标准是什么</h4>
+              <p>
+                本模块用于说明不同城市空间类型与观鸟记录之间的关系。当前分类说明为占位内容，后续会补充正式的数据来源、划分依据与解释口径。
+              </p>
+            </div>
+            <div className="bird-standard-card__note">
+              <h5>分类依据</h5>
+              <p>暂按水体、森林/林地、公园、校园、湿地、建成区等常见观鸟空间进行整理，便于比较记录数与物种丰富度。</p>
+            </div>
+            <div className="bird-standard-index" aria-label="空间类型与说明">
+              {['水体', '森林 / 林地', '公园', '校园', '湿地', '建成区'].map((label) => (
+                <div className="bird-standard-index__row" key={label}>
+                  <span
+                    className="bird-standard-index__group"
+                    style={{ '--group-color': '#7BAFA6', '--group-bg': '#DDF1EC' }}
+                  >
+                    {label}
+                  </span>
+                  <span className="bird-standard-index__orders">
+                    <span className="bird-standard-index__pill">临时说明</span>
+                    <span className="bird-standard-index__pill">待补充</span>
+                  </span>
+                </div>
+              ))}
+            </div>
+          </aside>
+        </div>
+      )}
       <div className="ig-axis-note"><span>← 记录数</span><span>物种数 →</span></div>
 
       <div className="space-rows">

@@ -4,6 +4,8 @@ const birdCardImageModules = import.meta.glob('../imports/Birdcards/*.{png,jpg,j
   query: '?url',
 })
 
+import speciesObservationStats from './species_observation_stats.json'
+
 const birdImageByName = Object.fromEntries(
   Object.entries(birdCardImageModules).map(([path, src]) => {
     const fileName = decodeURIComponent(path.split('/').pop() || '')
@@ -20,13 +22,76 @@ const GROUP_TO_TYPE = {
   攀禽: 'climbing',
 }
 
-const TYPE_DEFAULTS = {
-  songbird: { places: ['botanical', 'zju', 'jiuxi'], months: [3, 4, 5, 10] },
-  landbird: { places: ['zju', 'citypark', 'canal'], months: [3, 4, 5, 6] },
-  wading: { places: ['xixi', 'qiantang', 'westlake', 'xianghu'], months: [4, 5, 9, 10] },
-  waterfowl: { places: ['westlake', 'xixi', 'xianghu'], months: [11, 12, 1, 2] },
-  climbing: { places: ['westlake', 'botanical', 'xixi'], months: [5, 6, 9, 10] },
-  raptor: { places: ['banshan', 'jiuxi', 'qiantang'], months: [3, 4, 9, 10] },
+const FALLBACK_MONTHS_BY_TYPE = {
+  songbird: [3, 4, 5, 10],
+  landbird: [3, 4, 5, 6],
+  wading: [4, 5, 9, 10],
+  waterfowl: [11, 12, 1, 2],
+  climbing: [5, 6, 9, 10],
+  raptor: [3, 4, 9, 10],
+}
+
+const normalizeMonths = (months) =>
+  Array.isArray(months) ? months.map(Number).filter((month) => month >= 1 && month <= 12) : []
+
+const getBinomial = (value) => {
+  const match = String(value || '').match(/^([A-Z][a-z-]+)\s+([a-z-]+)/)
+  return match ? `${match[1]} ${match[2]}` : value
+}
+
+const getFallbackMonths = (bird, birdType) => normalizeMonths(bird.bestMonths).length
+  ? normalizeMonths(bird.bestMonths)
+  : FALLBACK_MONTHS_BY_TYPE[birdType] || FALLBACK_MONTHS_BY_TYPE.songbird
+
+const buildRealStats = (bird, birdType) => {
+  const fallbackBestMonths = getFallbackMonths(bird, birdType)
+  const speciesKey = getBinomial(bird.scientificName)
+  const observedStats = speciesObservationStats[speciesKey]
+
+  if (observedStats) {
+    const locationStats = Object.fromEntries(
+      Object.entries(observedStats.locationStats || {}).map(([locationId, row]) => [
+        locationId,
+        {
+          ...row,
+          recordCountSource: 'real-observation-records',
+          bestMonthsSource: 'real-observation-records',
+        },
+      ])
+    )
+
+    return {
+      totalRecordCount: observedStats.totalRecordCount,
+      totalRecordCountExact: true,
+      topLocations: observedStats.topLocations || [],
+      bestMonths: normalizeMonths(observedStats.bestMonths).length ? observedStats.bestMonths : fallbackBestMonths,
+      locationStats,
+      fallbackBestMonths,
+      fallbackRecordCount: bird.records,
+      fallbackPlaces: bird.places || [],
+      statsSource: 'real',
+      topLocationsSource: 'real-observation-records',
+      bestMonthsSource: normalizeMonths(observedStats.bestMonths).length
+        ? 'real-observation-records'
+        : 'fallback-commonBirds-bestMonths',
+      recordCountSource: 'real-observation-records',
+    }
+  }
+
+  return {
+    totalRecordCount: Number.isFinite(bird.records) ? bird.records : 0,
+    totalRecordCountExact: false,
+    topLocations: [],
+    bestMonths: fallbackBestMonths,
+    locationStats: {},
+    fallbackBestMonths,
+    fallbackRecordCount: bird.records,
+    fallbackPlaces: bird.places || [],
+    statsSource: 'fallback',
+    topLocationsSource: 'none',
+    bestMonthsSource: 'fallback-commonBirds-bestMonths',
+    recordCountSource: 'fallback-commonBirds-records',
+  }
 }
 
 export const commonBirds = [
@@ -237,7 +302,7 @@ const getBirdImage = (bird) => birdImageByName[bird.imageName || bird.name]
 
 export const commonBirdCards = commonBirds.map((bird) => {
   const birdType = GROUP_TO_TYPE[bird.group] || 'songbird'
-  const defaults = TYPE_DEFAULTS[birdType] || TYPE_DEFAULTS.songbird
+  const realStats = buildRealStats(bird, birdType)
 
   return {
     species_id: `top20_${bird.rank}_${bird.name}`,
@@ -245,14 +310,40 @@ export const commonBirdCards = commonBirds.map((bird) => {
     scientific_name: bird.scientificName,
     order: bird.order,
     group: bird.group,
-    places: bird.places || defaults.places,
+    places: realStats.topLocations.map((place) => place.id),
+    topLocations: realStats.topLocations,
     bird_type: birdType,
-    record_count: bird.records,
-    main_locations: bird.places || defaults.places,
-    best_months: bird.bestMonths || defaults.months,
+    record_count: realStats.totalRecordCount,
+    totalRecordCount: realStats.totalRecordCount,
+    totalRecordCountExact: realStats.totalRecordCountExact,
+    main_locations: realStats.topLocations.map((place) => place.id),
+    best_months: realStats.bestMonths,
+    locationStats: realStats.locationStats,
+    fallbackBestMonths: realStats.fallbackBestMonths,
+    fallbackRecordCount: realStats.fallbackRecordCount,
+    fallbackPlaces: realStats.fallbackPlaces,
+    statsSource: realStats.statsSource,
+    topLocationsSource: realStats.topLocationsSource,
+    bestMonthsSource: realStats.bestMonthsSource,
+    recordCountSource: realStats.recordCountSource,
     rarity_level: 1,
     tag: '常见',
     icon: '',
     image: getBirdImage(bird),
   }
 })
+
+if (import.meta.env.DEV) {
+  console.table(
+    commonBirdCards.slice(0, 10).map((bird) => ({
+      name: bird.chinese_name,
+      totalRecordCount: bird.totalRecordCount,
+      topLocations: bird.topLocations.map((place) => place.name).join('、') || '暂无地点统计',
+      bestMonths: bird.best_months.join('、'),
+      statsSource: bird.statsSource,
+      topLocationsSource: bird.topLocationsSource,
+      bestMonthsSource: bird.bestMonthsSource,
+      recordCountSource: bird.recordCountSource,
+    }))
+  )
+}

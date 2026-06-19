@@ -16,8 +16,8 @@ export default function Header({ activePage = 1, onSelectPage }) {
       <div className="site-header__inner">
         <div className="site-header__brand">
           <span className="site-header__mark" aria-hidden>🪶</span>
-          <span className="site-header__name">杭州观鸟地图</span>
-          <span className="site-header__en">Hangzhou Birdwatching Map</span>
+          <span className="site-header__name">杭州观鸟手册</span>
+          <span className="site-header__en">Hangzhou Birdwatching Handbook</span>
         </div>
         <nav className="site-header__tabs" aria-label="页面导航">
           {NAV_TABS.map((tab) => (

@@ -58,9 +58,12 @@ export default function CommonBirdMatrix({ state, actions, active = true }) {
   const visibleBirds = useMemo(
     () =>
       commonBirdCards
-        .filter((bird) => !samplePlaceId || (locationSpecies[samplePlaceId] || []).includes(bird.chinese_name))
+        .filter((bird) => !samplePlaceId || (bird.locationStats?.[samplePlaceId]?.recordCount || 0) > 0)
         .filter((bird) => !selectedBirdGroup || bird.bird_type === selectedBirdGroup)
-        .sort((a, b) => b.record_count - a.record_count)
+        .sort((a, b) => {
+          if (!samplePlaceId) return b.record_count - a.record_count
+          return (b.locationStats?.[samplePlaceId]?.recordCount || 0) - (a.locationStats?.[samplePlaceId]?.recordCount || 0)
+        })
         .slice(0, 20),
     [samplePlaceId, selectedBirdGroup]
   )
@@ -68,6 +71,17 @@ export default function CommonBirdMatrix({ state, actions, active = true }) {
   const activeBirdId = pinnedBirdId || hoveredBirdId
   const activeBird = visibleBirds.find((bird) => bird.species_id === activeBirdId)
   const sampleName = samplePlaceId ? locationById[samplePlaceId]?.location_name : '全杭州'
+  const activePlaceStats = samplePlaceId && activeBird ? activeBird.locationStats?.[samplePlaceId] : null
+  const hasExactPlaceRecord = activePlaceStats?.recordCountSource === 'real'
+  const tooltipRecordCount = hasExactPlaceRecord ? activePlaceStats.recordCount : activeBird?.totalRecordCount
+  const tooltipRecordNote = samplePlaceId && activeBird && !hasExactPlaceRecord ? '全杭州参考' : ''
+  const tooltipMonths = hasExactPlaceRecord && activePlaceStats.bestMonths?.length
+    ? activePlaceStats.bestMonths
+    : activeBird?.best_months
+  const tooltipMonthNote = samplePlaceId && activeBird && !hasExactPlaceRecord ? '全杭州参考' : ''
+  const tooltipLocationNames = activeBird?.topLocations?.map((place) => place.name).filter(Boolean) || []
+  const tooltipLocationText = tooltipLocationNames.length ? tooltipLocationNames.join('、') : '暂无地点统计'
+  const tooltipLocationNote = samplePlaceId && activeBird ? '全杭州 Top 3' : ''
 
   // Collapse species list when location changes
   useEffect(() => { setShowAllSpecies(false) }, [samplePlaceId])
@@ -271,17 +285,26 @@ export default function CommonBirdMatrix({ state, actions, active = true }) {
             </div>
             <div className="bw-tooltip__row">
               <span>常见地点</span>
-              <strong>{activeBird.places.map((id) => locationById[id]?.location_name).filter(Boolean).join('、')}</strong>
+              <strong>
+                {tooltipLocationText}
+                {tooltipLocationNote && <em className="bw-tooltip__note">{tooltipLocationNote}</em>}
+              </strong>
             </div>
             <div className="bw-tooltip__row">
               <span>常见月份</span>
               <strong>
-                <MiniMonthBar months={activeBird.best_months} />
+                <MiniMonthBar months={tooltipMonths} />
+                {tooltipMonthNote && <em className="bw-tooltip__note">{tooltipMonthNote}</em>}
               </strong>
             </div>
             <div className="bw-tooltip__row">
               <span>记录数</span>
-              <strong>{formatNumber(activeBird.record_count)}</strong>
+              <strong>
+                {Number.isFinite(tooltipRecordCount) && tooltipRecordCount > 0
+                  ? formatNumber(tooltipRecordCount)
+                  : '暂无记录统计'}
+                {tooltipRecordNote && <em className="bw-tooltip__note">{tooltipRecordNote}</em>}
+              </strong>
             </div>
           </>
         )}
