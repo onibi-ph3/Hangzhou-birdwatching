@@ -46,4 +46,3 @@ visualization/
 └── vite.config.js
 ```
 
-数据预处理脚本位于 `../数据处理/`。

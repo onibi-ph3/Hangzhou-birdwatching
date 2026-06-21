@@ -3,7 +3,7 @@
     "locality": "北湖草荡",
     "record_count": 8886,
     "species_count": 236,
-    "space_type": "water",
+    "space_type": "tree_cover",
     "best_months": [
       6,
       10,
@@ -85,7 +85,7 @@
     "locality": "江洋畈生态公园",
     "record_count": 6613,
     "species_count": 171,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       5,
       9,
@@ -249,7 +249,7 @@
     "locality": "浙江大学紫金港校区",
     "record_count": 5413,
     "species_count": 186,
-    "space_type": "water",
+    "space_type": "built_up",
     "best_months": [
       4,
       9,
@@ -331,7 +331,7 @@
     "locality": "杭州植物园",
     "record_count": 4683,
     "species_count": 162,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       3,
@@ -413,7 +413,7 @@
     "locality": "西溪国家湿地公园",
     "record_count": 3429,
     "species_count": 160,
-    "space_type": "water",
+    "space_type": "tree_cover",
     "best_months": [
       3,
       4,
@@ -495,7 +495,7 @@
     "locality": "青山湖",
     "record_count": 3083,
     "species_count": 174,
-    "space_type": "other_urban",
+    "space_type": "water",
     "best_months": [
       3,
       9,
@@ -577,7 +577,7 @@
     "locality": "五丰岛",
     "record_count": 2542,
     "species_count": 192,
-    "space_type": "water",
+    "space_type": "tree_cover",
     "best_months": [
       4,
       10,
@@ -659,7 +659,7 @@
     "locality": "西天目山国家级自然保护区",
     "record_count": 1747,
     "species_count": 135,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       4,
       6,
@@ -741,7 +741,7 @@
     "locality": "太子尖",
     "record_count": 1733,
     "species_count": 120,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       4,
       6,
@@ -823,7 +823,7 @@
     "locality": "五常湿地",
     "record_count": 1709,
     "species_count": 135,
-    "space_type": "water",
+    "space_type": "cropland",
     "best_months": [
       5,
       8,
@@ -905,7 +905,7 @@
     "locality": "大清谷",
     "record_count": 1597,
     "species_count": 104,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       2,
       5,
@@ -987,7 +987,7 @@
     "locality": "寺坞岭群山",
     "record_count": 1502,
     "species_count": 121,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       3,
       4,
@@ -1069,7 +1069,7 @@
     "locality": "浦沿江滩",
     "record_count": 1480,
     "species_count": 116,
-    "space_type": "water",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       10,
@@ -1397,7 +1397,7 @@
     "locality": "闲林水库",
     "record_count": 712,
     "species_count": 106,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       2,
       3,
@@ -1479,7 +1479,7 @@
     "locality": "良渚古城遗址公园",
     "record_count": 618,
     "species_count": 102,
-    "space_type": "other_urban",
+    "space_type": "cropland",
     "best_months": [
       2,
       3,
@@ -1561,7 +1561,7 @@
     "locality": "新涨沙--元宝沙",
     "record_count": 612,
     "species_count": 116,
-    "space_type": "water",
+    "space_type": "cropland",
     "best_months": [
       3,
       4,
@@ -1725,7 +1725,7 @@
     "locality": "老和山",
     "record_count": 556,
     "species_count": 60,
-    "space_type": "campus",
+    "space_type": "tree_cover",
     "best_months": [
       5,
       10,
@@ -1889,7 +1889,7 @@
     "locality": "浙江工业大学屏峰校区",
     "record_count": 414,
     "species_count": 58,
-    "space_type": "campus",
+    "space_type": "built_up",
     "best_months": [
       3,
       5,
@@ -1971,7 +1971,7 @@
     "locality": "半山国家森林公园",
     "record_count": 368,
     "species_count": 82,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       3,
       9,
@@ -2135,7 +2135,7 @@
     "locality": "蒋村水景公园",
     "record_count": 304,
     "species_count": 57,
-    "space_type": "water",
+    "space_type": "bare",
     "best_months": [
       3,
       4,
@@ -2217,7 +2217,7 @@
     "locality": "清凉峰国家级自然保护区",
     "record_count": 291,
     "species_count": 71,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       5,
       6,
@@ -2299,7 +2299,7 @@
     "locality": "杨村--周浦农田",
     "record_count": 286,
     "species_count": 93,
-    "space_type": "other_urban",
+    "space_type": "cropland",
     "best_months": [
       4,
       5,
@@ -2381,7 +2381,7 @@
     "locality": "午潮山国家森林公园",
     "record_count": 219,
     "species_count": 67,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       3,
       8,
@@ -2545,7 +2545,7 @@
     "locality": "杭州花圃",
     "record_count": 208,
     "species_count": 53,
-    "space_type": "water",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       3,
@@ -2627,7 +2627,7 @@
     "locality": "西湖文化广场",
     "record_count": 199,
     "species_count": 37,
-    "space_type": "other_urban",
+    "space_type": "bare",
     "best_months": [
       3,
       9,
@@ -2709,7 +2709,7 @@
     "locality": "临平山",
     "record_count": 175,
     "species_count": 60,
-    "space_type": "water",
+    "space_type": "tree_cover",
     "best_months": [
       3,
       4,
@@ -2791,7 +2791,7 @@
     "locality": "桐洲岛",
     "record_count": 169,
     "species_count": 71,
-    "space_type": "water",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       3,
@@ -2873,7 +2873,7 @@
     "locality": "邱家桥",
     "record_count": 168,
     "species_count": 38,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -2955,7 +2955,7 @@
     "locality": "茅家埠",
     "record_count": 160,
     "species_count": 49,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       4,
       5,
@@ -3037,7 +3037,7 @@
     "locality": "祥符--城市绿地",
     "record_count": 155,
     "species_count": 40,
-    "space_type": "water",
+    "space_type": "built_up",
     "best_months": [
       3,
       4,
@@ -3119,7 +3119,7 @@
     "locality": "柳浪闻莺",
     "record_count": 140,
     "species_count": 41,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -3283,7 +3283,7 @@
     "locality": "怀希路尽头 围墙内芦苇荡生境 CN-浙江省 (30.3666,120.2475)",
     "record_count": 136,
     "species_count": 40,
-    "space_type": "unknown",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       3,
@@ -3365,7 +3365,7 @@
     "locality": "浙江大学玉泉校区",
     "record_count": 132,
     "species_count": 50,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       3,
       5,
@@ -3447,7 +3447,7 @@
     "locality": "钱塘江外十工段",
     "record_count": 130,
     "species_count": 76,
-    "space_type": "other_urban",
+    "space_type": "water",
     "best_months": [
       4,
       10,
@@ -3529,7 +3529,7 @@
     "locality": "阿里云云谷园区北，杭州市 CN-浙江省 (30.3197,120.0379)",
     "record_count": 129,
     "species_count": 45,
-    "space_type": "water",
+    "space_type": "built_up",
     "best_months": [
       2,
       3,
@@ -3611,7 +3611,7 @@
     "locality": "径山",
     "record_count": 119,
     "species_count": 43,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       3,
@@ -3693,7 +3693,7 @@
     "locality": "宝石山",
     "record_count": 118,
     "species_count": 32,
-    "space_type": "water",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       5,
@@ -3775,7 +3775,7 @@
     "locality": "荆大路云梦路东南, 杭州市 CN-浙江省 (30.3230,120.0334)",
     "record_count": 111,
     "species_count": 38,
-    "space_type": "water",
+    "space_type": "bare",
     "best_months": [
       1,
       2,
@@ -3939,7 +3939,7 @@
     "locality": "先照禅寺",
     "record_count": 103,
     "species_count": 45,
-    "space_type": "water",
+    "space_type": "cropland",
     "best_months": [
       3,
       6,
@@ -4021,7 +4021,7 @@
     "locality": "皋亭山",
     "record_count": 99,
     "species_count": 48,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       2,
       5,
@@ -4103,7 +4103,7 @@
     "locality": "浙江农林大学东湖校区",
     "record_count": 96,
     "species_count": 55,
-    "space_type": "campus",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -4267,7 +4267,7 @@
     "locality": "浙江工业大学朝晖校区",
     "record_count": 91,
     "species_count": 21,
-    "space_type": "other_urban",
+    "space_type": "water",
     "best_months": [
       1,
       2,
@@ -4349,7 +4349,7 @@
     "locality": "金竹牌村",
     "record_count": 80,
     "species_count": 52,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       3,
       5,
@@ -4431,7 +4431,7 @@
     "locality": "余杭中央公园",
     "record_count": 78,
     "species_count": 32,
-    "space_type": "water",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       8,
@@ -4513,7 +4513,7 @@
     "locality": "青山村",
     "record_count": 76,
     "species_count": 48,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -4595,7 +4595,7 @@
     "locality": "法云古村",
     "record_count": 70,
     "species_count": 24,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -4677,7 +4677,7 @@
     "locality": "灵山",
     "record_count": 69,
     "species_count": 39,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -4759,7 +4759,7 @@
     "locality": "杭州吴山风景区",
     "record_count": 68,
     "species_count": 38,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       5,
       6,
@@ -4841,7 +4841,7 @@
     "locality": "杭州城北体育公园",
     "record_count": 63,
     "species_count": 35,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -4923,7 +4923,7 @@
     "locality": "西湖-来鹤亭 (30.2584, 120.1111)",
     "record_count": 63,
     "species_count": 44,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -5005,7 +5005,7 @@
     "locality": "钱塘江十九工段",
     "record_count": 63,
     "species_count": 49,
-    "space_type": "other_urban",
+    "space_type": "water",
     "best_months": [
       7,
       8,
@@ -5087,7 +5087,7 @@
     "locality": "玉泉-之江徒步路线",
     "record_count": 62,
     "species_count": 27,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -5169,7 +5169,7 @@
     "locality": "杭州萧山国际机场",
     "record_count": 56,
     "species_count": 53,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       3,
       4,
@@ -5251,7 +5251,7 @@
     "locality": "北塘河",
     "record_count": 55,
     "species_count": 30,
-    "space_type": "water",
+    "space_type": "built_up",
     "best_months": [
       3,
       4,
@@ -5333,7 +5333,7 @@
     "locality": "仇山",
     "record_count": 49,
     "species_count": 26,
-    "space_type": "other_urban",
+    "space_type": "cropland",
     "best_months": [
       1,
       2,
@@ -5415,7 +5415,7 @@
     "locality": "景德隐寺",
     "record_count": 48,
     "species_count": 32,
-    "space_type": "unknown",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       5,
@@ -5497,7 +5497,7 @@
     "locality": "大农港公园",
     "record_count": 47,
     "species_count": 26,
-    "space_type": "other_urban",
+    "space_type": "grassland",
     "best_months": [
       1,
       2,
@@ -5579,7 +5579,7 @@
     "locality": "天目溪流域",
     "record_count": 47,
     "species_count": 27,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -5661,7 +5661,7 @@
     "locality": "天目山镇, 杭州市 CN-浙江省 30.32605, 119.44034",
     "record_count": 47,
     "species_count": 37,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -5743,7 +5743,7 @@
     "locality": "网红龙鳞坝",
     "record_count": 46,
     "species_count": 23,
-    "space_type": "other_urban",
+    "space_type": "grassland",
     "best_months": [
       1,
       2,
@@ -5825,7 +5825,7 @@
     "locality": "羡山林场",
     "record_count": 45,
     "species_count": 31,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       3,
@@ -5907,7 +5907,7 @@
     "locality": "西湖 (30.25641, 120.11069)",
     "record_count": 44,
     "species_count": 38,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -5989,7 +5989,7 @@
     "locality": "顺溪坞",
     "record_count": 44,
     "species_count": 19,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -6071,7 +6071,7 @@
     "locality": "南湖泄洪区 (30.249, 119.912)",
     "record_count": 42,
     "species_count": 31,
-    "space_type": "other_urban",
+    "space_type": "grassland",
     "best_months": [
       1,
       2,
@@ -6153,7 +6153,7 @@
     "locality": "xxl home",
     "record_count": 42,
     "species_count": 11,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       6,
@@ -6235,7 +6235,7 @@
     "locality": "馒头山",
     "record_count": 38,
     "species_count": 33,
-    "space_type": "other_urban",
+    "space_type": "cropland",
     "best_months": [
       1,
       2,
@@ -6317,7 +6317,7 @@
     "locality": "富春村",
     "record_count": 37,
     "species_count": 32,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -6399,7 +6399,7 @@
     "locality": "0622 太子尖路线",
     "record_count": 37,
     "species_count": 19,
-    "space_type": "unknown",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -6481,7 +6481,7 @@
     "locality": "佳兆业·西溪璞园",
     "record_count": 36,
     "species_count": 31,
-    "space_type": "other_urban",
+    "space_type": "cropland",
     "best_months": [
       3,
       4,
@@ -6563,7 +6563,7 @@
     "locality": "九溪十八涧",
     "record_count": 36,
     "species_count": 25,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       5,
       7,
@@ -6645,7 +6645,7 @@
     "locality": "博岚路绿化带",
     "record_count": 34,
     "species_count": 21,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -6727,7 +6727,7 @@
     "locality": "良渚--茶语公园",
     "record_count": 34,
     "species_count": 34,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -6809,7 +6809,7 @@
     "locality": "九炮山",
     "record_count": 32,
     "species_count": 17,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -6891,7 +6891,7 @@
     "locality": "吴山景区",
     "record_count": 30,
     "species_count": 20,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       3,
       4,
@@ -7055,7 +7055,7 @@
     "locality": "翰墨香林苑",
     "record_count": 29,
     "species_count": 13,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       9,
@@ -7137,7 +7137,7 @@
     "locality": "小和山",
     "record_count": 28,
     "species_count": 27,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       3,
       6,
@@ -7219,7 +7219,7 @@
     "locality": "方定坞",
     "record_count": 28,
     "species_count": 14,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -7301,7 +7301,7 @@
     "locality": "望湖公_ (30.234, 119.737)",
     "record_count": 28,
     "species_count": 28,
-    "space_type": "unknown",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -7383,7 +7383,7 @@
     "locality": "大奇山小环线",
     "record_count": 27,
     "species_count": 27,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -7465,7 +7465,7 @@
     "locality": "无他村",
     "record_count": 27,
     "species_count": 9,
-    "space_type": "forest",
+    "space_type": "bare",
     "best_months": [
       1,
       2,
@@ -7547,7 +7547,7 @@
     "locality": "西湖爱心线徒步观鸟",
     "record_count": 26,
     "species_count": 26,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -7629,7 +7629,7 @@
     "locality": "浦沿--回龙山",
     "record_count": 26,
     "species_count": 12,
-    "space_type": "water",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -7793,7 +7793,7 @@
     "locality": "大清谷, 杭州市 CN-浙江省 (30.1924,120.0667)",
     "record_count": 26,
     "species_count": 24,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -7875,7 +7875,7 @@
     "locality": "顺坝垦区",
     "record_count": 26,
     "species_count": 26,
-    "space_type": "water",
+    "space_type": "cropland",
     "best_months": [
       1,
       2,
@@ -7957,7 +7957,7 @@
     "locality": "滨江--六和文化公园",
     "record_count": 25,
     "species_count": 16,
-    "space_type": "water",
+    "space_type": "built_up",
     "best_months": [
       3,
       4,
@@ -8121,7 +8121,7 @@
     "locality": "阳陂湖生态湿地公园",
     "record_count": 24,
     "species_count": 24,
-    "space_type": "park",
+    "space_type": "cropland",
     "best_months": [
       1,
       2,
@@ -8203,7 +8203,7 @@
     "locality": "西湖-来鹤亭 (30.2591, 120.1116)",
     "record_count": 24,
     "species_count": 24,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -8285,7 +8285,7 @@
     "locality": "灵隐路8号 (30.25109, 120.12617)",
     "record_count": 24,
     "species_count": 12,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -8367,7 +8367,7 @@
     "locality": "王家庄",
     "record_count": 23,
     "species_count": 23,
-    "space_type": "water",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -8449,7 +8449,7 @@
     "locality": "冠山公园",
     "record_count": 23,
     "species_count": 22,
-    "space_type": "water",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -8531,7 +8531,7 @@
     "locality": "望湖公园",
     "record_count": 23,
     "species_count": 23,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -8695,7 +8695,7 @@
     "locality": "九溪公园",
     "record_count": 22,
     "species_count": 21,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -8777,7 +8777,7 @@
     "locality": "临安 (30.30776, 119.48457)",
     "record_count": 22,
     "species_count": 22,
-    "space_type": "water",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -8859,7 +8859,7 @@
     "locality": "天目学院 (30.32111, 119.44396)",
     "record_count": 22,
     "species_count": 22,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -8941,7 +8941,7 @@
     "locality": "张家山, 杭州市 CN-浙江省 (30.1549,120.0515)",
     "record_count": 22,
     "species_count": 22,
-    "space_type": "campus",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -9023,7 +9023,7 @@
     "locality": "蒋村街道, 杭州市 CN-浙江省 30.26629, 120.07594",
     "record_count": 22,
     "species_count": 22,
-    "space_type": "water",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -9105,7 +9105,7 @@
     "locality": "梅城镇, 杭州市 CN-浙江省 29.56840, 119.55653",
     "record_count": 22,
     "species_count": 22,
-    "space_type": "unknown",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -9187,7 +9187,7 @@
     "locality": "太子湾公园",
     "record_count": 21,
     "species_count": 19,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -9269,7 +9269,7 @@
     "locality": "红卫围垦水田",
     "record_count": 21,
     "species_count": 21,
-    "space_type": "other_urban",
+    "space_type": "grassland",
     "best_months": [
       1,
       2,
@@ -9351,7 +9351,7 @@
     "locality": "江洋畈",
     "record_count": 21,
     "species_count": 21,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -9433,7 +9433,7 @@
     "locality": "临安",
     "record_count": 21,
     "species_count": 18,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -9515,7 +9515,7 @@
     "locality": "上塘河",
     "record_count": 21,
     "species_count": 15,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -9597,7 +9597,7 @@
     "locality": "飞来峰景区",
     "record_count": 20,
     "species_count": 10,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -9679,7 +9679,7 @@
     "locality": "杭州市, 浙江省, CN (30.331, 119.947)",
     "record_count": 20,
     "species_count": 20,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -9761,7 +9761,7 @@
     "locality": "灵隐寺",
     "record_count": 20,
     "species_count": 15,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       4,
@@ -9925,7 +9925,7 @@
     "locality": "西湖区西溪杭州城西休闲公园北门南(天目山路南)",
     "record_count": 20,
     "species_count": 20,
-    "space_type": "other_urban",
+    "space_type": "bare",
     "best_months": [
       1,
       2,
@@ -10007,7 +10007,7 @@
     "locality": "寺坞岭",
     "record_count": 20,
     "species_count": 15,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -10089,7 +10089,7 @@
     "locality": "临平东湖公园",
     "record_count": 20,
     "species_count": 20,
-    "space_type": "water",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -10171,7 +10171,7 @@
     "locality": "浦沿街道, 杭州市 CN-浙江省 30.18007, 120.12719",
     "record_count": 20,
     "species_count": 17,
-    "space_type": "water",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -10253,7 +10253,7 @@
     "locality": "大落寺山塘",
     "record_count": 19,
     "species_count": 19,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -10335,7 +10335,7 @@
     "locality": "杭州云谷学校",
     "record_count": 19,
     "species_count": 18,
-    "space_type": "water",
+    "space_type": "bare",
     "best_months": [
       4,
       7,
@@ -10417,7 +10417,7 @@
     "locality": "梅里村",
     "record_count": 19,
     "species_count": 19,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -10499,7 +10499,7 @@
     "locality": "方山",
     "record_count": 19,
     "species_count": 19,
-    "space_type": "water",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -10581,7 +10581,7 @@
     "locality": "之江绿道萧山东段, 杭州市 CN-浙江省 30.27392, 120.30750",
     "record_count": 19,
     "species_count": 19,
-    "space_type": "water",
+    "space_type": "grassland",
     "best_months": [
       1,
       2,
@@ -10663,7 +10663,7 @@
     "locality": "宝塔山",
     "record_count": 19,
     "species_count": 19,
-    "space_type": "unknown",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -10745,7 +10745,7 @@
     "locality": "蒋家塘湿地",
     "record_count": 18,
     "species_count": 18,
-    "space_type": "water",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -10827,7 +10827,7 @@
     "locality": "金印禅寺, 杭州市 CN-浙江省 (30.3196,120.0290)",
     "record_count": 18,
     "species_count": 18,
-    "space_type": "water",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -10909,7 +10909,7 @@
     "locality": "龙陈坞",
     "record_count": 18,
     "species_count": 15,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       8,
@@ -10991,7 +10991,7 @@
     "locality": "富阳场口, Hangzhou, Zhejiang, 0 (29.921, 119.896)",
     "record_count": 18,
     "species_count": 18,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -11155,7 +11155,7 @@
     "locality": "东天目山",
     "record_count": 17,
     "species_count": 17,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -11237,7 +11237,7 @@
     "locality": "八卦田遗址公园",
     "record_count": 17,
     "species_count": 15,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -11319,7 +11319,7 @@
     "locality": "临安 (30.34637, 119.43820)",
     "record_count": 17,
     "species_count": 17,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -11401,7 +11401,7 @@
     "locality": "天目山镇, 杭州市 CN-浙江省 天目溪徐村",
     "record_count": 17,
     "species_count": 17,
-    "space_type": "water",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -11483,7 +11483,7 @@
     "locality": "虹迪路苗圃",
     "record_count": 17,
     "species_count": 17,
-    "space_type": "water",
+    "space_type": "cropland",
     "best_months": [
       1,
       2,
@@ -11565,7 +11565,7 @@
     "locality": "石舍村",
     "record_count": 17,
     "species_count": 17,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -11647,7 +11647,7 @@
     "locality": "临安 (30.3690, 119.4210)",
     "record_count": 17,
     "species_count": 14,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -11729,7 +11729,7 @@
     "locality": "宁围街道, 杭州市 CN-浙江省 30.28263, 120.28346",
     "record_count": 17,
     "species_count": 17,
-    "space_type": "water",
+    "space_type": "bare",
     "best_months": [
       1,
       2,
@@ -11811,7 +11811,7 @@
     "locality": "和睦湿地",
     "record_count": 17,
     "species_count": 17,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -11975,7 +11975,7 @@
     "locality": "兰里景区",
     "record_count": 16,
     "species_count": 16,
-    "space_type": "water",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -12057,7 +12057,7 @@
     "locality": "九溪, 杭州市 CN-浙江省 (30.2024,120.1134)",
     "record_count": 16,
     "species_count": 16,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -12139,7 +12139,7 @@
     "locality": "富阳杨梅山村",
     "record_count": 16,
     "species_count": 16,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -12221,7 +12221,7 @@
     "locality": "鱼满仓",
     "record_count": 16,
     "species_count": 16,
-    "space_type": "other_urban",
+    "space_type": "cropland",
     "best_months": [
       1,
       2,
@@ -12303,7 +12303,7 @@
     "locality": "中_浙江 杭州西湖",
     "record_count": 16,
     "species_count": 16,
-    "space_type": "water",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -12385,7 +12385,7 @@
     "locality": "半山国家森林公园绿道, 杭州市 CN-浙江省 30.36170, 120.19593",
     "record_count": 15,
     "species_count": 10,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -12467,7 +12467,7 @@
     "locality": "悦江新远影城, 杭州市 CN-浙江省 30.19423, 120.16988",
     "record_count": 15,
     "species_count": 15,
-    "space_type": "water",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -12549,7 +12549,7 @@
     "locality": "良渚文化村滨河公园",
     "record_count": 15,
     "species_count": 12,
-    "space_type": "water",
+    "space_type": "cropland",
     "best_months": [
       1,
       2,
@@ -12631,7 +12631,7 @@
     "locality": "大奇山国家森林公园",
     "record_count": 15,
     "species_count": 15,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -12713,7 +12713,7 @@
     "locality": "临安 (30.35345, 119.45099)",
     "record_count": 15,
     "species_count": 15,
-    "space_type": "unknown",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -12795,7 +12795,7 @@
     "locality": "雁荡湿地",
     "record_count": 15,
     "species_count": 15,
-    "space_type": "water",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -12877,7 +12877,7 @@
     "locality": "南高峰 (30.2244,120.1264)",
     "record_count": 15,
     "species_count": 15,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -12959,7 +12959,7 @@
     "locality": "松鹤山庄(杨公堤), 杭州市 CN-浙江省 (30.2321,120.1360)",
     "record_count": 14,
     "species_count": 14,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -13041,7 +13041,7 @@
     "locality": "绿堤, 杭州市 CN-浙江省 (30.2747,120.0879)",
     "record_count": 14,
     "species_count": 14,
-    "space_type": "water",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -13123,7 +13123,7 @@
     "locality": "大同镇, 杭州市 CN-浙江省 (29.2737,119.0721)",
     "record_count": 14,
     "species_count": 14,
-    "space_type": "other_urban",
+    "space_type": "cropland",
     "best_months": [
       1,
       2,
@@ -13205,7 +13205,7 @@
     "locality": "青山湖水上森林",
     "record_count": 14,
     "species_count": 14,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -13369,7 +13369,7 @@
     "locality": "花港观鱼",
     "record_count": 14,
     "species_count": 14,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -13451,7 +13451,7 @@
     "locality": "龙门山",
     "record_count": 13,
     "species_count": 13,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -13533,7 +13533,7 @@
     "locality": "白鹤村",
     "record_count": 13,
     "species_count": 13,
-    "space_type": "other_urban",
+    "space_type": "cropland",
     "best_months": [
       1,
       2,
@@ -13615,7 +13615,7 @@
     "locality": "蜀山街道",
     "record_count": 13,
     "species_count": 13,
-    "space_type": "water",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -13697,7 +13697,7 @@
     "locality": "浙江外国语学院",
     "record_count": 13,
     "species_count": 12,
-    "space_type": "campus",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -13861,7 +13861,7 @@
     "locality": "南湖地铁站",
     "record_count": 12,
     "species_count": 12,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -13943,7 +13943,7 @@
     "locality": "杭州市, 浙江省, CN (30.309, 119.862)",
     "record_count": 12,
     "species_count": 12,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -14025,7 +14025,7 @@
     "locality": "萧山雁荡湿地",
     "record_count": 12,
     "species_count": 6,
-    "space_type": "other_urban",
+    "space_type": "grassland",
     "best_months": [
       1,
       2,
@@ -14107,7 +14107,7 @@
     "locality": "青山湖东",
     "record_count": 12,
     "species_count": 12,
-    "space_type": "water",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -14435,7 +14435,7 @@
     "locality": "仇山村",
     "record_count": 11,
     "species_count": 10,
-    "space_type": "other_urban",
+    "space_type": "cropland",
     "best_months": [
       1,
       2,
@@ -14517,7 +14517,7 @@
     "locality": "小庄村",
     "record_count": 11,
     "species_count": 11,
-    "space_type": "other_urban",
+    "space_type": "grassland",
     "best_months": [
       1,
       2,
@@ -14599,7 +14599,7 @@
     "locality": "滨江公园及附近绿地",
     "record_count": 11,
     "species_count": 11,
-    "space_type": "water",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -14681,7 +14681,7 @@
     "locality": "观音桥, 杭州市 CN-浙江省 30.25959, 120.05433",
     "record_count": 11,
     "species_count": 11,
-    "space_type": "water",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -14763,7 +14763,7 @@
     "locality": "之江文化广场",
     "record_count": 11,
     "species_count": 11,
-    "space_type": "other_urban",
+    "space_type": "grassland",
     "best_months": [
       1,
       2,
@@ -14927,7 +14927,7 @@
     "locality": "半山国家森林公园绿道, 杭州市 CN-浙江省 30.36108, 120.19810",
     "record_count": 11,
     "species_count": 11,
-    "space_type": "other_urban",
+    "space_type": "water",
     "best_months": [
       1,
       2,
@@ -15009,7 +15009,7 @@
     "locality": "蒋家塘",
     "record_count": 11,
     "species_count": 11,
-    "space_type": "water",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -15091,7 +15091,7 @@
     "locality": "闻涛路, コウシュウ CN-浙江",
     "record_count": 11,
     "species_count": 11,
-    "space_type": "water",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -15173,7 +15173,7 @@
     "locality": "龙门古镇",
     "record_count": 11,
     "species_count": 11,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -15255,7 +15255,7 @@
     "locality": "西溪莲冰桥 (30.264, 120.062)",
     "record_count": 11,
     "species_count": 11,
-    "space_type": "water",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -15419,7 +15419,7 @@
     "locality": "棠舒线, 杭州市 CN-浙江省 (29.8408,119.7471)",
     "record_count": 11,
     "species_count": 11,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -15501,7 +15501,7 @@
     "locality": "杭州市, CN (30.251, 119.913)",
     "record_count": 11,
     "species_count": 11,
-    "space_type": "water",
+    "space_type": "cropland",
     "best_months": [
       1,
       2,
@@ -15583,7 +15583,7 @@
     "locality": "浙江大学医学院附属儿童医院",
     "record_count": 10,
     "species_count": 10,
-    "space_type": "water",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -15747,7 +15747,7 @@
     "locality": "赵公堤",
     "record_count": 10,
     "species_count": 10,
-    "space_type": "water",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -15829,7 +15829,7 @@
     "locality": "南湖地铁站东 (30.246, 119.917)",
     "record_count": 10,
     "species_count": 10,
-    "space_type": "other_urban",
+    "space_type": "bare",
     "best_months": [
       1,
       2,
@@ -15993,7 +15993,7 @@
     "locality": "杭州市, 浙江省, CN (30.438, 120.279)",
     "record_count": 10,
     "species_count": 10,
-    "space_type": "water",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -16075,7 +16075,7 @@
     "locality": "梅家坞村",
     "record_count": 10,
     "species_count": 5,
-    "space_type": "forest",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -16157,7 +16157,7 @@
     "locality": "锦江半岛, 杭州市 CN-浙江省 30.29665, 120.27205",
     "record_count": 10,
     "species_count": 10,
-    "space_type": "water",
+    "space_type": "grassland",
     "best_months": [
       1,
       2,
@@ -16239,7 +16239,7 @@
     "locality": "杭州 (29.905, 119.944)",
     "record_count": 10,
     "species_count": 10,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -16321,7 +16321,7 @@
     "locality": "临安服务区",
     "record_count": 10,
     "species_count": 5,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -16403,7 +16403,7 @@
     "locality": "草山岗星空营地",
     "record_count": 10,
     "species_count": 10,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -16485,7 +16485,7 @@
     "locality": "玲珑山",
     "record_count": 10,
     "species_count": 10,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -16567,7 +16567,7 @@
     "locality": "天目山",
     "record_count": 10,
     "species_count": 8,
-    "space_type": "water",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -16649,7 +16649,7 @@
     "locality": "先锋河西路89号, 杭州市 CN-浙江省 30.26016, 120.26204",
     "record_count": 10,
     "species_count": 10,
-    "space_type": "water",
+    "space_type": "cropland",
     "best_months": [
       1,
       2,
@@ -16731,7 +16731,7 @@
     "locality": "杭州 (30.283, 120.028)",
     "record_count": 10,
     "species_count": 10,
-    "space_type": "water",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -16813,7 +16813,7 @@
     "locality": "Liangzhu Archeology Heritage Park,",
     "record_count": 10,
     "species_count": 10,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -16895,7 +16895,7 @@
     "locality": "淳安何包山村",
     "record_count": 10,
     "species_count": 10,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -16977,7 +16977,7 @@
     "locality": "方桂亭",
     "record_count": 9,
     "species_count": 8,
-    "space_type": "water",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -17059,7 +17059,7 @@
     "locality": "环山乡",
     "record_count": 9,
     "species_count": 6,
-    "space_type": "other_urban",
+    "space_type": "cropland",
     "best_months": [
       1,
       2,
@@ -17141,7 +17141,7 @@
     "locality": "文三路105号",
     "record_count": 9,
     "species_count": 6,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -17223,7 +17223,7 @@
     "locality": "传雅沙--富春村",
     "record_count": 9,
     "species_count": 9,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -17387,7 +17387,7 @@
     "locality": "千分绿大道 (29.558, 118.855)",
     "record_count": 9,
     "species_count": 9,
-    "space_type": "other_urban",
+    "space_type": "bare",
     "best_months": [
       1,
       2,
@@ -17469,7 +17469,7 @@
     "locality": "西溪湿地",
     "record_count": 9,
     "species_count": 9,
-    "space_type": "other_urban",
+    "space_type": "cropland",
     "best_months": [
       1,
       2,
@@ -17551,7 +17551,7 @@
     "locality": "湘湖路150号, 杭州市 CN-浙江省 30.15455, 120.24493",
     "record_count": 9,
     "species_count": 9,
-    "space_type": "water",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -17633,7 +17633,7 @@
     "locality": "浙江大学西溪校区",
     "record_count": 9,
     "species_count": 8,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -17715,7 +17715,7 @@
     "locality": "西天目山",
     "record_count": 9,
     "species_count": 9,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -17797,7 +17797,7 @@
     "locality": "淳安--吴峰村",
     "record_count": 9,
     "species_count": 9,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -17879,7 +17879,7 @@
     "locality": "北湖绿道, 杭州市 CN-浙江省 (30.3531,119.9505)",
     "record_count": 9,
     "species_count": 9,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -17961,7 +17961,7 @@
     "locality": "少天线, 杭州市 CN-浙江省 30.25860, 119.47586",
     "record_count": 9,
     "species_count": 9,
-    "space_type": "forest",
+    "space_type": "bare",
     "best_months": [
       1,
       2,
@@ -18043,7 +18043,7 @@
     "locality": "杭州市, 浙江省, CN (30.249, 119.788)",
     "record_count": 9,
     "species_count": 9,
-    "space_type": "forest",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -18125,7 +18125,7 @@
     "locality": "天缘 (30.23091, 120.13881)",
     "record_count": 9,
     "species_count": 9,
-    "space_type": "other_urban",
+    "space_type": "water",
     "best_months": [
       1,
       2,
@@ -18207,7 +18207,7 @@
     "locality": "杭州西湖风景名胜区-江洋畈生态公园, 杭州市 CN-浙江省 (30.2066,120.1404)",
     "record_count": 9,
     "species_count": 9,
-    "space_type": "other_urban",
+    "space_type": "water",
     "best_months": [
       1,
       2,
@@ -18289,7 +18289,7 @@
     "locality": "昌化溪",
     "record_count": 9,
     "species_count": 9,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -18371,7 +18371,7 @@
     "locality": "新安绿道七里扬帆段, 杭州市 CN-浙江省 29.60880, 119.57057",
     "record_count": 9,
     "species_count": 9,
-    "space_type": "forest",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -18453,7 +18453,7 @@
     "locality": "栗柴坞",
     "record_count": 8,
     "species_count": 8,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -18617,7 +18617,7 @@
     "locality": "水景公园",
     "record_count": 8,
     "species_count": 8,
-    "space_type": "water",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -18699,7 +18699,7 @@
     "locality": "联盟村",
     "record_count": 8,
     "species_count": 8,
-    "space_type": "forest",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -18781,7 +18781,7 @@
     "locality": "吉庆山隧道接线 (30.234, 120.119)",
     "record_count": 8,
     "species_count": 8,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -18863,7 +18863,7 @@
     "locality": "仁里村",
     "record_count": 8,
     "species_count": 8,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -18945,7 +18945,7 @@
     "locality": "北景园生态公园",
     "record_count": 8,
     "species_count": 8,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -19027,7 +19027,7 @@
     "locality": "灵峰探梅",
     "record_count": 8,
     "species_count": 8,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -19109,7 +19109,7 @@
     "locality": "龙井",
     "record_count": 8,
     "species_count": 7,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -19191,7 +19191,7 @@
     "locality": "临安 (30.33189, 119.45344)",
     "record_count": 8,
     "species_count": 8,
-    "space_type": "forest",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -19273,7 +19273,7 @@
     "locality": "云道路 (30.2772, 120.1608)",
     "record_count": 8,
     "species_count": 4,
-    "space_type": "unknown",
+    "space_type": "water",
     "best_months": [
       1,
       2,
@@ -19355,7 +19355,7 @@
     "locality": "浙大森林",
     "record_count": 8,
     "species_count": 8,
-    "space_type": "water",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -19437,7 +19437,7 @@
     "locality": "牵牛岗",
     "record_count": 8,
     "species_count": 8,
-    "space_type": "forest",
+    "space_type": "grassland",
     "best_months": [
       1,
       2,
@@ -19519,7 +19519,7 @@
     "locality": "浙江省立同德医院",
     "record_count": 8,
     "species_count": 5,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -19601,7 +19601,7 @@
     "locality": "园区二路, 杭州市 CN-浙江省 (30.2633,120.3048)",
     "record_count": 8,
     "species_count": 8,
-    "space_type": "water",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -19683,7 +19683,7 @@
     "locality": "禅源寺(临安区西天目乡天目山自然保护区)",
     "record_count": 8,
     "species_count": 8,
-    "space_type": "forest",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -19765,7 +19765,7 @@
     "locality": "头龙头",
     "record_count": 8,
     "species_count": 4,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -19847,7 +19847,7 @@
     "locality": "湘湖莲华寺",
     "record_count": 8,
     "species_count": 8,
-    "space_type": "water",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -19929,7 +19929,7 @@
     "locality": "江滨东大道, 杭州市, 浙江省 (30.078, 120.023)",
     "record_count": 8,
     "species_count": 8,
-    "space_type": "water",
+    "space_type": "cropland",
     "best_months": [
       1,
       2,
@@ -20011,7 +20011,7 @@
     "locality": "益乐路235号 (30.29, 120.113)",
     "record_count": 8,
     "species_count": 8,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -20093,7 +20093,7 @@
     "locality": "hangzhou mountain",
     "record_count": 8,
     "species_count": 8,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -20175,7 +20175,7 @@
     "locality": "云栖竹径",
     "record_count": 8,
     "species_count": 8,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -20257,7 +20257,7 @@
     "locality": "南山路91号, 杭州市 CN-浙江省 (30.2396,120.1566)",
     "record_count": 7,
     "species_count": 7,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -20339,7 +20339,7 @@
     "locality": "五常湿地, 高教路313号, 杭州市 CN-浙江省 (30.2687,120.0225)",
     "record_count": 7,
     "species_count": 7,
-    "space_type": "water",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -20503,7 +20503,7 @@
     "locality": "狮山公园, 杭州市 CN-浙江省 30.27847, 119.82519",
     "record_count": 7,
     "species_count": 7,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -20585,7 +20585,7 @@
     "locality": "皋亭山千桃园",
     "record_count": 7,
     "species_count": 7,
-    "space_type": "other_urban",
+    "space_type": "cropland",
     "best_months": [
       1,
       2,
@@ -20667,7 +20667,7 @@
     "locality": "八卦田",
     "record_count": 7,
     "species_count": 7,
-    "space_type": "other_urban",
+    "space_type": "cropland",
     "best_months": [
       1,
       2,
@@ -20749,7 +20749,7 @@
     "locality": "九溪烟树以南",
     "record_count": 7,
     "species_count": 7,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -20831,7 +20831,7 @@
     "locality": "临安 (30.36222, 119.43989)",
     "record_count": 7,
     "species_count": 7,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -20913,7 +20913,7 @@
     "locality": "如意尖",
     "record_count": 7,
     "species_count": 5,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -20995,7 +20995,7 @@
     "locality": "浙江大学华家池校区",
     "record_count": 7,
     "species_count": 6,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -21077,7 +21077,7 @@
     "locality": "环城东路",
     "record_count": 7,
     "species_count": 7,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -21159,7 +21159,7 @@
     "locality": "九房桥村",
     "record_count": 7,
     "species_count": 7,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -21241,7 +21241,7 @@
     "locality": "仁和仓北弄6号 (30.301, 120.145)",
     "record_count": 7,
     "species_count": 7,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -21323,7 +21323,7 @@
     "locality": "虎跑公园",
     "record_count": 7,
     "species_count": 7,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -21405,7 +21405,7 @@
     "locality": "锦溪绿道, 杭州市 CN-浙江省 (30.2292,119.7343)",
     "record_count": 7,
     "species_count": 7,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -21487,7 +21487,7 @@
     "locality": "钱江陵园",
     "record_count": 7,
     "species_count": 7,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -21569,7 +21569,7 @@
     "locality": "青山湖环湖绿道, Hangzhou, Zhejiang, 0 (30.251, 119.748)",
     "record_count": 6,
     "species_count": 6,
-    "space_type": "other_urban",
+    "space_type": "grassland",
     "best_months": [
       1,
       2,
@@ -21651,7 +21651,7 @@
     "locality": "憩园",
     "record_count": 6,
     "species_count": 6,
-    "space_type": "water",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -21733,7 +21733,7 @@
     "locality": "杭州市西湖水域管理处玉皇预处理场, 杭州市 CN-浙江省 30.20761, 120.14570",
     "record_count": 6,
     "species_count": 6,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -21815,7 +21815,7 @@
     "locality": "杭州西湖风景名胜区-湖山一览, 杭州市 CN-浙江省 (30.2388,120.0962)",
     "record_count": 6,
     "species_count": 6,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -21897,7 +21897,7 @@
     "locality": "文二西路 (30.28095, 120.08106)",
     "record_count": 6,
     "species_count": 6,
-    "space_type": "water",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -21979,7 +21979,7 @@
     "locality": "天子山",
     "record_count": 6,
     "species_count": 6,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -22061,7 +22061,7 @@
     "locality": "联盟村2",
     "record_count": 6,
     "species_count": 6,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -22143,7 +22143,7 @@
     "locality": "木兰山茶园",
     "record_count": 6,
     "species_count": 6,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -22225,7 +22225,7 @@
     "locality": "临安--龙坑坞",
     "record_count": 6,
     "species_count": 5,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -22307,7 +22307,7 @@
     "locality": "九溪",
     "record_count": 6,
     "species_count": 5,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -22389,7 +22389,7 @@
     "locality": "杭州龙凤竹农家 (30.36680, 119.43061)",
     "record_count": 6,
     "species_count": 6,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -22471,7 +22471,7 @@
     "locality": "雷峰塔东边",
     "record_count": 6,
     "species_count": 6,
-    "space_type": "forest",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -22553,7 +22553,7 @@
     "locality": "102省道, 杭州市 CN-浙江省 30.05527, 118.93783",
     "record_count": 6,
     "species_count": 6,
-    "space_type": "other_urban",
+    "space_type": "grassland",
     "best_months": [
       1,
       2,
@@ -22635,7 +22635,7 @@
     "locality": "杭州新侨酒店 (30.254, 120.161)",
     "record_count": 6,
     "species_count": 6,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -22717,7 +22717,7 @@
     "locality": "邱家桥农田",
     "record_count": 6,
     "species_count": 6,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -22799,7 +22799,7 @@
     "locality": "湖滨路47号 (30.256, 120.157)",
     "record_count": 6,
     "species_count": 6,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -22881,7 +22881,7 @@
     "locality": "总官堂",
     "record_count": 6,
     "species_count": 6,
-    "space_type": "wetland",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -22963,7 +22963,7 @@
     "locality": "杭州西湖风景名胜区-报先寺",
     "record_count": 6,
     "species_count": 6,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -23045,7 +23045,7 @@
     "locality": "临安 (30.31158, 119.44445)",
     "record_count": 5,
     "species_count": 5,
-    "space_type": "forest",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -23127,7 +23127,7 @@
     "locality": "CN-浙江杭州-观前村",
     "record_count": 5,
     "species_count": 5,
-    "space_type": "forest",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -23209,7 +23209,7 @@
     "locality": "打鸟陈",
     "record_count": 5,
     "species_count": 5,
-    "space_type": "water",
+    "space_type": "cropland",
     "best_months": [
       1,
       2,
@@ -23291,7 +23291,7 @@
     "locality": "天目山路 (30.2626, 120.0906)",
     "record_count": 5,
     "species_count": 5,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -23455,7 +23455,7 @@
     "locality": "林隐西庐民宿",
     "record_count": 5,
     "species_count": 5,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -23537,7 +23537,7 @@
     "locality": "G329, 杭州市, 浙江省, CN (30.208, 119.531)",
     "record_count": 5,
     "species_count": 5,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -23619,7 +23619,7 @@
     "locality": "竹丝路 (30.12949, 120.07926)",
     "record_count": 5,
     "species_count": 5,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -23701,7 +23701,7 @@
     "locality": "富邦酒店",
     "record_count": 5,
     "species_count": 5,
-    "space_type": "water",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -23783,7 +23783,7 @@
     "locality": "北高峰",
     "record_count": 5,
     "species_count": 3,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -23865,7 +23865,7 @@
     "locality": "张家山",
     "record_count": 5,
     "species_count": 5,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -23947,7 +23947,7 @@
     "locality": "西湖大学",
     "record_count": 5,
     "species_count": 5,
-    "space_type": "water",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -24029,7 +24029,7 @@
     "locality": "艾博生物医药",
     "record_count": 5,
     "species_count": 2,
-    "space_type": "water",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -24111,7 +24111,7 @@
     "locality": "长桥公园",
     "record_count": 5,
     "species_count": 5,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -24193,7 +24193,7 @@
     "locality": "良渚邱家桥",
     "record_count": 5,
     "species_count": 5,
-    "space_type": "water",
+    "space_type": "cropland",
     "best_months": [
       1,
       2,
@@ -24275,7 +24275,7 @@
     "locality": "高桥港(仓前段)游步道, 杭州市 CN-浙江省 (30.3214,120.0058)",
     "record_count": 5,
     "species_count": 5,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -24357,7 +24357,7 @@
     "locality": "三台山路, 杭州市 CN-浙江省 30.23141, 120.12952",
     "record_count": 5,
     "species_count": 5,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -24439,7 +24439,7 @@
     "locality": "滨江工业遗址公园, 杭州市 CN-浙江省 (30.1565,120.1369)",
     "record_count": 5,
     "species_count": 5,
-    "space_type": "water",
+    "space_type": "bare",
     "best_months": [
       1,
       2,
@@ -24521,7 +24521,7 @@
     "locality": "之江中心公园 (30.1637, 120.0957)",
     "record_count": 5,
     "species_count": 5,
-    "space_type": "other_urban",
+    "space_type": "bare",
     "best_months": [
       1,
       2,
@@ -24603,7 +24603,7 @@
     "locality": "丰华公园绿道, 杭州市 CN-浙江省 (30.3421,120.2235)",
     "record_count": 4,
     "species_count": 4,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -24685,7 +24685,7 @@
     "locality": "西湖-品梅苑 (30.2572, 120.1169)",
     "record_count": 4,
     "species_count": 4,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -24767,7 +24767,7 @@
     "locality": "杭州市, 浙江省, CN (30.133, 120.196)",
     "record_count": 4,
     "species_count": 4,
-    "space_type": "water",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -24849,7 +24849,7 @@
     "locality": "江口大厦绿化带, 杭州市 CN-浙江省 (30.1638,120.0830)",
     "record_count": 4,
     "species_count": 4,
-    "space_type": "unknown",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -24931,7 +24931,7 @@
     "locality": "萧山--河上镇",
     "record_count": 4,
     "species_count": 4,
-    "space_type": "unknown",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -25013,7 +25013,7 @@
     "locality": "浦沿沿河",
     "record_count": 4,
     "species_count": 4,
-    "space_type": "water",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -25095,7 +25095,7 @@
     "locality": "西大线 (30.35940, 119.44435)",
     "record_count": 4,
     "species_count": 4,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -25177,7 +25177,7 @@
     "locality": "雷峰塔",
     "record_count": 4,
     "species_count": 4,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -25259,7 +25259,7 @@
     "locality": "杭州 (30.206, 120.085)",
     "record_count": 4,
     "species_count": 4,
-    "space_type": "forest",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -25341,7 +25341,7 @@
     "locality": "西湖街道, 杭州市 CN-浙江省 30.20225, 120.12535",
     "record_count": 4,
     "species_count": 4,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -25423,7 +25423,7 @@
     "locality": "蔡家湾停车场, 杭州市 CN-浙江省 30.32318, 120.02446",
     "record_count": 4,
     "species_count": 4,
-    "space_type": "water",
+    "space_type": "cropland",
     "best_months": [
       1,
       2,
@@ -25505,7 +25505,7 @@
     "locality": "杭州市, 浙江省, CN (30.199, 120.127)",
     "record_count": 4,
     "species_count": 4,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -25587,7 +25587,7 @@
     "locality": "梅家坞茶村",
     "record_count": 4,
     "species_count": 4,
-    "space_type": "forest",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -25669,7 +25669,7 @@
     "locality": "锦南街道, 杭州市 CN-浙江省 30.19042, 119.73369",
     "record_count": 4,
     "species_count": 4,
-    "space_type": "other_urban",
+    "space_type": "bare",
     "best_months": [
       1,
       2,
@@ -25751,7 +25751,7 @@
     "locality": "六和塔",
     "record_count": 4,
     "species_count": 4,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -25833,7 +25833,7 @@
     "locality": "中国美术学院",
     "record_count": 4,
     "species_count": 4,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -25915,7 +25915,7 @@
     "locality": "虎跑路, 杭州市 CN-浙江省 30.21230, 120.13595",
     "record_count": 4,
     "species_count": 4,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -25997,7 +25997,7 @@
     "locality": "Lin'an, Hangzhou CN-Zhejiang (30.2360,119.4647)",
     "record_count": 3,
     "species_count": 2,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -26079,7 +26079,7 @@
     "locality": "紫荆花北路88号, 杭州市 CN-浙江省 30.29932, 120.09308",
     "record_count": 3,
     "species_count": 3,
-    "space_type": "water",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -26161,7 +26161,7 @@
     "locality": "浙江科技学院",
     "record_count": 3,
     "species_count": 3,
-    "space_type": "campus",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -26243,7 +26243,7 @@
     "locality": "青云骑行道",
     "record_count": 3,
     "species_count": 3,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -26325,7 +26325,7 @@
     "locality": "清芷坞路 (30.2580, 120.1243)",
     "record_count": 3,
     "species_count": 3,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -26407,7 +26407,7 @@
     "locality": "杭州市, 浙江省, CN (30.258, 120.155)",
     "record_count": 3,
     "species_count": 3,
-    "space_type": "water",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -26489,7 +26489,7 @@
     "locality": "淳安 (29.73524, 119.16274)",
     "record_count": 3,
     "species_count": 3,
-    "space_type": "water",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -26571,7 +26571,7 @@
     "locality": "剑门景区",
     "record_count": 3,
     "species_count": 3,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -26653,7 +26653,7 @@
     "locality": "黄梅坞",
     "record_count": 3,
     "species_count": 3,
-    "space_type": "built_up",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -26735,7 +26735,7 @@
     "locality": "九溪烟树",
     "record_count": 3,
     "species_count": 1,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -26817,7 +26817,7 @@
     "locality": "杭州东站东广场",
     "record_count": 3,
     "species_count": 3,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -26899,7 +26899,7 @@
     "locality": "冠山公园, 杭州市 CN-浙江省 (30.1616,120.1847)",
     "record_count": 3,
     "species_count": 3,
-    "space_type": "water",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -26981,7 +26981,7 @@
     "locality": "宋城",
     "record_count": 3,
     "species_count": 3,
-    "space_type": "other_urban",
+    "space_type": "grassland",
     "best_months": [
       1,
       2,
@@ -27063,7 +27063,7 @@
     "locality": "新业路, 杭州市 CN-浙江省 (30.2506,120.2062)",
     "record_count": 3,
     "species_count": 3,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -27145,7 +27145,7 @@
     "locality": "杭州师范大学仓前校区",
     "record_count": 3,
     "species_count": 3,
-    "space_type": "water",
+    "space_type": "cropland",
     "best_months": [
       1,
       7,
@@ -27227,7 +27227,7 @@
     "locality": "黄龙洞",
     "record_count": 3,
     "species_count": 3,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -27309,7 +27309,7 @@
     "locality": "钱塘江",
     "record_count": 3,
     "species_count": 3,
-    "space_type": "water",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -27391,7 +27391,7 @@
     "locality": "杭州西湖风景名胜区-江洋畈生态公园, 杭州市 CN-浙江省 (30.2067,120.1403)",
     "record_count": 3,
     "species_count": 3,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -27473,7 +27473,7 @@
     "locality": "玉皇山",
     "record_count": 3,
     "species_count": 3,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -27555,7 +27555,7 @@
     "locality": "15号 岳帅桥, 杭州市, 浙江省, CN (30.295, 120.177)",
     "record_count": 3,
     "species_count": 2,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -27637,7 +27637,7 @@
     "locality": "浙江科技大学小和山校区",
     "record_count": 3,
     "species_count": 3,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -27719,7 +27719,7 @@
     "locality": "贴沙河绿道, 杭州市 CN-浙江省 (30.2618,120.1896)",
     "record_count": 3,
     "species_count": 3,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -27883,7 +27883,7 @@
     "locality": "湍口镇",
     "record_count": 2,
     "species_count": 2,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -27965,7 +27965,7 @@
     "locality": "backyard",
     "record_count": 2,
     "species_count": 2,
-    "space_type": "water",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -28047,7 +28047,7 @@
     "locality": "钱江源国家公园",
     "record_count": 2,
     "species_count": 2,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -28129,7 +28129,7 @@
     "locality": "杭州市, CN (30.239, 120.468)",
     "record_count": 2,
     "species_count": 2,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -28211,7 +28211,7 @@
     "locality": "悦恺公寓, 杭州市 CN-浙江省 30.39146, 120.25744",
     "record_count": 2,
     "species_count": 2,
-    "space_type": "water",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -28293,7 +28293,7 @@
     "locality": "杭州市, CN (29.543, 119.381)",
     "record_count": 2,
     "species_count": 2,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -28457,7 +28457,7 @@
     "locality": "杭州 (30.103, 120.098)",
     "record_count": 2,
     "species_count": 2,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -28539,7 +28539,7 @@
     "locality": "大路 (30.3648, 120.0269)",
     "record_count": 2,
     "species_count": 1,
-    "space_type": "other_urban",
+    "space_type": "bare",
     "best_months": [
       1,
       2,
@@ -28703,7 +28703,7 @@
     "locality": "老浙大横路",
     "record_count": 2,
     "species_count": 2,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -28785,7 +28785,7 @@
     "locality": "东清巷, 杭州市 CN-浙江省 (30.2596,120.1786)",
     "record_count": 2,
     "species_count": 2,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -28867,7 +28867,7 @@
     "locality": "钱江路141号, 杭州市 CN-浙江省 (30.2498,120.2078)",
     "record_count": 2,
     "species_count": 2,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -28949,7 +28949,7 @@
     "locality": "杭州 (30.196, 120.089)",
     "record_count": 2,
     "species_count": 2,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -29031,7 +29031,7 @@
     "locality": "翠苑三区",
     "record_count": 2,
     "species_count": 2,
-    "space_type": "water",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -29113,7 +29113,7 @@
     "locality": "千顷塘",
     "record_count": 2,
     "species_count": 2,
-    "space_type": "forest",
+    "space_type": "grassland",
     "best_months": [
       1,
       2,
@@ -29195,7 +29195,7 @@
     "locality": "艮山西路, 杭州市 CN-浙江省 (30.2758,120.1922)",
     "record_count": 2,
     "species_count": 1,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -29277,7 +29277,7 @@
     "locality": "受降镇",
     "record_count": 2,
     "species_count": 2,
-    "space_type": "unknown",
+    "space_type": "cropland",
     "best_months": [
       1,
       2,
@@ -29359,7 +29359,7 @@
     "locality": "萧山--罗峰寺",
     "record_count": 2,
     "species_count": 2,
-    "space_type": "water",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -29441,7 +29441,7 @@
     "locality": "之江路157号 (30.17241, 120.09678)",
     "record_count": 2,
     "species_count": 2,
-    "space_type": "unknown",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -29523,7 +29523,7 @@
     "locality": "杭州市民中心",
     "record_count": 2,
     "species_count": 1,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -29605,7 +29605,7 @@
     "locality": "灵隐寺-华严殿 (30.24267, 120.10069)",
     "record_count": 2,
     "species_count": 2,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -29687,7 +29687,7 @@
     "locality": "千岛湖镇, 杭州市 CN-浙江省 (29.5812,119.0021)",
     "record_count": 2,
     "species_count": 2,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -29769,7 +29769,7 @@
     "locality": "罗山坞",
     "record_count": 2,
     "species_count": 2,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -29851,7 +29851,7 @@
     "locality": "滨盛路3315号, 杭州市 CN-浙江省 (30.1936,120.1788)",
     "record_count": 2,
     "species_count": 2,
-    "space_type": "water",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -29933,7 +29933,7 @@
     "locality": "银爵世纪公寓",
     "record_count": 2,
     "species_count": 2,
-    "space_type": "water",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -30015,7 +30015,7 @@
     "locality": "浙江 杭州市 西湖_, CN",
     "record_count": 2,
     "species_count": 2,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -30097,7 +30097,7 @@
     "locality": "里后营村",
     "record_count": 2,
     "species_count": 2,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -30179,7 +30179,7 @@
     "locality": "__寺",
     "record_count": 2,
     "species_count": 2,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -30261,7 +30261,7 @@
     "locality": "G60沪昆高速 (30.2743, 120.3564)",
     "record_count": 2,
     "species_count": 2,
-    "space_type": "water",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -30343,7 +30343,7 @@
     "locality": "西径山风景区",
     "record_count": 2,
     "species_count": 2,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -30425,7 +30425,7 @@
     "locality": "新城_隽",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "water",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -30507,7 +30507,7 @@
     "locality": "富春路, 杭州市 CN-浙江省 30.24203, 120.20917",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "water",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -30589,7 +30589,7 @@
     "locality": "周公坞村",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -30671,7 +30671,7 @@
     "locality": "浯溪村",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -30753,7 +30753,7 @@
     "locality": "紫金文苑",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "water",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -30835,7 +30835,7 @@
     "locality": "横山岭",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -30917,7 +30917,7 @@
     "locality": "山沟沟景区",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -30999,7 +30999,7 @@
     "locality": "南苕溪银月廊桥",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -31081,7 +31081,7 @@
     "locality": "萧山新街中心公园",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -31163,7 +31163,7 @@
     "locality": "椅子坞水库",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -31245,7 +31245,7 @@
     "locality": "石塘山",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -31327,7 +31327,7 @@
     "locality": "留和路306号, 杭州市 CN-浙江省 (30.2212,120.0321)",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "campus",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -31409,7 +31409,7 @@
     "locality": "告岭村",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -31491,7 +31491,7 @@
     "locality": "浙江科技大学(小和山校区)湖心亭, 杭州市 CN-浙江省 (30.2190,120.0283)",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "unknown",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -31573,7 +31573,7 @@
     "locality": "白象湾湿地",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "water",
+    "space_type": "cropland",
     "best_months": [
       1,
       2,
@@ -31655,7 +31655,7 @@
     "locality": "锦文雅苑",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "water",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -31737,7 +31737,7 @@
     "locality": "大明山",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "unknown",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -31819,7 +31819,7 @@
     "locality": "朗郡庭园",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -31901,7 +31901,7 @@
     "locality": "新登镇, 杭州市 CN-浙江省 30.02490, 119.69135",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -31983,7 +31983,7 @@
     "locality": "新华书店仓库",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "other_urban",
+    "space_type": "cropland",
     "best_months": [
       1,
       2,
@@ -32065,7 +32065,7 @@
     "locality": "桐庐立山国际中心",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -32147,7 +32147,7 @@
     "locality": "浙江大学玉泉校区光电学院 (30.26324, 120.12294)",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -32229,7 +32229,7 @@
     "locality": "浙江工业大学",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -32311,7 +32311,7 @@
     "locality": "永盛路, 杭州市, 浙江省, CN (30.238, 120.469)",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -32475,7 +32475,7 @@
     "locality": "MAX电竞公寓(杭州世茂滨江店), 杭州市 CN-浙江省 30.18808, 120.14644",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "water",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -32557,7 +32557,7 @@
     "locality": "北山街, 杭州市, 浙江省, CN (30.259, 120.156)",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -32639,7 +32639,7 @@
     "locality": "杭州市, 浙江省, CN (30.237, 120.421)",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -32721,7 +32721,7 @@
     "locality": "杭州市, 浙江省, CN (30.227, 120.227)",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "water",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -32803,7 +32803,7 @@
     "locality": "杏梅尖",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -32885,7 +32885,7 @@
     "locality": "龙井月桂峰",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -32967,7 +32967,7 @@
     "locality": "九溪公园, 杭州市 CN-浙江省 (30.2014,120.1138)",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -33049,7 +33049,7 @@
     "locality": "临平南站",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "water",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -33131,7 +33131,7 @@
     "locality": "西湖街道, 杭州市 CN-浙江省 30.20236, 120.10827",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -33213,7 +33213,7 @@
     "locality": "振宁路, 杭州市 CN-浙江省 (30.2144,120.2477)",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "water",
+    "space_type": "cropland",
     "best_months": [
       1,
       2,
@@ -33295,7 +33295,7 @@
     "locality": "20 丹枫路, Hang Zhou Shi, Zhe Jiang Sheng, CN (30.225, 120.231)",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "water",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -33377,7 +33377,7 @@
     "locality": "学军中学紫金港校区",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "water",
+    "space_type": "grassland",
     "best_months": [
       1,
       2,
@@ -33459,7 +33459,7 @@
     "locality": "Hupao Park - Hongyi Jingshe, Hangzhou CN-Zhejiang (30.2107,120.1304)",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -33541,7 +33541,7 @@
     "locality": "Ruiquan Rock Tea House (Huanglong Sports Center Branch), Hangzhou CN-Zhejiang 30.26682, 120.13332",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -33623,7 +33623,7 @@
     "locality": "Xihu, Hangzhou CN-Zhejiang 30.24286, 120.13441",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "water",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -33787,7 +33787,7 @@
     "locality": "大慈岩景区",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -33951,7 +33951,7 @@
     "locality": "华星时代广场(西北门), 杭州市 CN-浙江省 30.27759, 120.12444",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -34033,7 +34033,7 @@
     "locality": "下沙--钱塘江滨绿道",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "water",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -34115,7 +34115,7 @@
     "locality": "环城东路辅路, 杭州市 CN-浙江省 (30.2498,120.1863)",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -34197,7 +34197,7 @@
     "locality": "石山亚运公园",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -34279,7 +34279,7 @@
     "locality": "qzl的店",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "water",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -34361,7 +34361,7 @@
     "locality": "彭埠大桥",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "water",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -34443,7 +34443,7 @@
     "locality": "戴村",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "other_urban",
+    "space_type": "cropland",
     "best_months": [
       1,
       2,
@@ -34525,7 +34525,7 @@
     "locality": "杭州青龙峡漂流探险景区",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -34607,7 +34607,7 @@
     "locality": "奶奶窝里",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -34689,7 +34689,7 @@
     "locality": "青石坪",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -34771,7 +34771,7 @@
     "locality": "188号 岳帅桥, 杭州市, 浙江省, CN (30.295, 120.177)",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -34853,7 +34853,7 @@
     "locality": "姚家坪",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -34935,7 +34935,7 @@
     "locality": "湖畔花园",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -35017,7 +35017,7 @@
     "locality": "Hangzhou, CN (30.215, 120.127)",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -35099,7 +35099,7 @@
     "locality": "千岛湖--鬼城",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -35181,7 +35181,7 @@
     "locality": "千岛湖--其岭",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "forest",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -35345,7 +35345,7 @@
     "locality": "Hang Zhou Shi, Zhe Jiang Sheng, CN (30.255, 120.172)",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -35427,7 +35427,7 @@
     "locality": "千岛湖--章家村",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -35509,7 +35509,7 @@
     "locality": "三里塘路, 杭州市, 浙江省, CN (30.301, 120.17)",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -35591,7 +35591,7 @@
     "locality": "义桥镇, 杭州市 CN-浙江省 (30.0958,120.2058)",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "water",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -35673,7 +35673,7 @@
     "locality": "界首乡",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "water",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -35755,7 +35755,7 @@
     "locality": "虎啸峡景区",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -35837,7 +35837,7 @@
     "locality": "杭州市长青小学",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -35919,7 +35919,7 @@
     "locality": "临平--独鸭线",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "water",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -36001,7 +36001,7 @@
     "locality": "Hangzhou Wantong Tube Industry Co., Ltd., Hangzhou CN-Zhejiang (30.2659,120.2513)",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "water",
+    "space_type": "cropland",
     "best_months": [
       1,
       2,
@@ -36083,7 +36083,7 @@
     "locality": "杭州市澎汇小学",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -36247,7 +36247,7 @@
     "locality": "之江文化中心",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -36329,7 +36329,7 @@
     "locality": "东新路",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -36411,7 +36411,7 @@
     "locality": "杭州景成实验学校",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -36493,7 +36493,7 @@
     "locality": "市民中心河道",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "water",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -36657,7 +36657,7 @@
     "locality": "Jiande, Hangzhou CN-Zhejiang 29.50570, 119.31541",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -36739,7 +36739,7 @@
     "locality": "G60 沪昆高速 (30.2045,120.3578)",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -36821,7 +36821,7 @@
     "locality": "Tong Wu Lu, Hang Zhou Shi, Zhe Jiang Sheng, CN (30.192, 120.051)",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,
@@ -36903,7 +36903,7 @@
     "locality": "紫竹峰",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "forest",
+    "space_type": "cropland",
     "best_months": [
       1,
       2,
@@ -36985,7 +36985,7 @@
     "locality": "建德服务区",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "other_urban",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -37067,7 +37067,7 @@
     "locality": "四岭水库",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "forest",
+    "space_type": "built_up",
     "best_months": [
       1,
       2,
@@ -37149,7 +37149,7 @@
     "locality": "吴山",
     "record_count": 1,
     "species_count": 1,
-    "space_type": "other_urban",
+    "space_type": "tree_cover",
     "best_months": [
       1,
       2,

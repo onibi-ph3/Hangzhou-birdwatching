@@ -1,14 +1,12 @@
 import { mapBubbles, SPACE_TYPES } from './realData'
 
 export const PLACE_TYPE_COLORS = {
-  wetland: '#8FBF75',
-  water: '#7BAFA6',
-  forest: '#79A85E',
-  park: '#A7BE67',
-  campus: '#9BAA84',
-  grassland: '#B6C875',
-  built_up: '#A8B0A0',
-  other_urban: '#B8BFAF',
+  tree_cover: '#7EA94E',
+  grassland: '#A8C76A',
+  cropland: '#C9A84A',
+  built_up: '#9BA89A',
+  bare: '#B8A88A',
+  water: '#6AABB8',
 }
 
 export const recommendedPlaces = mapBubbles.map((place) => ({

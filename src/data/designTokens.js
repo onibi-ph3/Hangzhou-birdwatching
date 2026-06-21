@@ -26,14 +26,12 @@ export const DATA_COLORS = {
 }
 
 export const SPACE_TYPES = {
-  wetland: { label: '湿地', color: '#CFE6B8', bg: '#EEF7E4' },
-  water: { label: '水体', color: '#B9DDE5', bg: '#EDF7F9' },
-  forest: { label: '森林 / 林地', color: '#B8D99B', bg: '#EEF7E6' },
-  park: { label: '公园', color: '#DDEBC8', bg: '#F3F8EA' },
-  campus: { label: '校园', color: '#D8DDD2', bg: '#F3F5EF' },
-  grassland: { label: '草地', color: '#C9E6A9', bg: '#F1F8E8' },
-  built_up: { label: '建成区', color: '#C9D0C5', bg: '#F0F2ED' },
-  other_urban: { label: '其他城市空间', color: '#D3D8CF', bg: '#F4F5F1' },
+  tree_cover: { label: '林地', color: '#7EA94E', bg: '#EEF7E6' },
+  grassland: { label: '草地', color: '#A8C76A', bg: '#F1F8E8' },
+  cropland: { label: '农田', color: '#C9A84A', bg: '#FFF8E6' },
+  built_up: { label: '建成区', color: '#9BA89A', bg: '#F0F2ED' },
+  bare: { label: '裸地/稀疏植被', color: '#B8A88A', bg: '#F5F2EC' },
+  water: { label: '水体', color: '#6AABB8', bg: '#EDF7F9' },
 }
 
 export const birdGroupStyle = {

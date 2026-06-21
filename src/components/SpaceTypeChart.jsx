@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import './SpaceTypeChart.css'
 import Tooltip from './Tooltip'
 import {
+  SPACE_TYPES,
   spaceTypeSummary,
   mapBubbles,
   RARITY_COLORS,
@@ -95,28 +96,28 @@ export default function SpaceTypeChart({ state, actions }) {
             <div className="bird-standard-card__intro">
               <h4>分类标准是什么</h4>
               <p>
-                本模块用于说明不同城市空间类型与观鸟记录之间的关系。当前分类说明为占位内容，后续会补充正式的数据来源、划分依据与解释口径。
+                本模块将杭州观鸟地点按 ESA WorldCover 2021 卫星遥感土地覆盖数据分为林地、草地、农田、建成区、裸地/稀疏植被、水体六类空间类型，
+                比较不同空间类型下的观鸟记录数与物种丰富度。
               </p>
             </div>
             <div className="bird-standard-card__note">
-              <h5>分类依据</h5>
-              <p>暂按水体、森林/林地、公园、校园、湿地、建成区等常见观鸟空间进行整理，便于比较记录数与物种丰富度。</p>
+              <h5>数据说明</h5>
+              <p>数据根据观鸟记录获得，表达观鸟者的观测活跃度与物种丰富度，不代表严谨的鸟类分布与数量。</p>
             </div>
             <div className="bird-standard-index" aria-label="空间类型与说明">
-              {['水体', '森林 / 林地', '公园', '校园', '湿地', '建成区'].map((label) => (
-                <div className="bird-standard-index__row" key={label}>
-                  <span
-                    className="bird-standard-index__group"
-                    style={{ '--group-color': '#7BAFA6', '--group-bg': '#DDF1EC' }}
-                  >
-                    {label}
-                  </span>
-                  <span className="bird-standard-index__orders">
-                    <span className="bird-standard-index__pill">临时说明</span>
-                    <span className="bird-standard-index__pill">待补充</span>
-                  </span>
-                </div>
-              ))}
+              {spaceTypeSummary.map((d) => {
+                const st = SPACE_TYPES[d.space_type]
+                return (
+                  <div className="bird-standard-index__row" key={d.space_type}>
+                    <span
+                      className="bird-standard-index__group"
+                      style={{ '--group-color': st?.color || '#7EA94E', '--group-bg': st?.bg || '#F1F7E7' }}
+                    >
+                      {d.label}
+                    </span>
+                  </div>
+                )
+              })}
             </div>
           </aside>
         </div>

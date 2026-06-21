@@ -12,7 +12,7 @@
       11,
       12
     ],
-    "dominant_space_type": "water",
+    "dominant_space_type": "tree_cover",
     "dominant_bird_type": "songbird",
     "is_recommended": true,
     "functional_group_pct": {
@@ -44,7 +44,7 @@
       11,
       12
     ],
-    "dominant_space_type": "other_urban",
+    "dominant_space_type": "built_up",
     "dominant_bird_type": "songbird",
     "is_recommended": true,
     "functional_group_pct": {
@@ -108,7 +108,7 @@
       10,
       11
     ],
-    "dominant_space_type": "water",
+    "dominant_space_type": "built_up",
     "dominant_bird_type": "songbird",
     "is_recommended": true,
     "functional_group_pct": {
@@ -140,7 +140,7 @@
       5,
       10
     ],
-    "dominant_space_type": "other_urban",
+    "dominant_space_type": "tree_cover",
     "dominant_bird_type": "songbird",
     "is_recommended": true,
     "functional_group_pct": {
@@ -172,7 +172,7 @@
       8,
       12
     ],
-    "dominant_space_type": "water",
+    "dominant_space_type": "tree_cover",
     "dominant_bird_type": "songbird",
     "is_recommended": true,
     "functional_group_pct": {
@@ -204,7 +204,7 @@
       11,
       12
     ],
-    "dominant_space_type": "other_urban",
+    "dominant_space_type": "water",
     "dominant_bird_type": "songbird",
     "is_recommended": true,
     "functional_group_pct": {
@@ -236,7 +236,7 @@
       11,
       12
     ],
-    "dominant_space_type": "water",
+    "dominant_space_type": "tree_cover",
     "dominant_bird_type": "songbird",
     "is_recommended": true,
     "functional_group_pct": {
@@ -268,7 +268,7 @@
       7,
       10
     ],
-    "dominant_space_type": "forest",
+    "dominant_space_type": "tree_cover",
     "dominant_bird_type": "songbird",
     "is_recommended": true,
     "functional_group_pct": {
@@ -300,7 +300,7 @@
       7,
       8
     ],
-    "dominant_space_type": "forest",
+    "dominant_space_type": "tree_cover",
     "dominant_bird_type": "songbird",
     "is_recommended": true,
     "functional_group_pct": {
@@ -332,7 +332,7 @@
       11,
       12
     ],
-    "dominant_space_type": "water",
+    "dominant_space_type": "cropland",
     "dominant_bird_type": "songbird",
     "is_recommended": true,
     "functional_group_pct": {
@@ -364,7 +364,7 @@
       11,
       12
     ],
-    "dominant_space_type": "forest",
+    "dominant_space_type": "tree_cover",
     "dominant_bird_type": "songbird",
     "is_recommended": true,
     "functional_group_pct": {
@@ -396,7 +396,7 @@
       5,
       7
     ],
-    "dominant_space_type": "forest",
+    "dominant_space_type": "tree_cover",
     "dominant_bird_type": "songbird",
     "is_recommended": true,
     "functional_group_pct": {
@@ -428,7 +428,7 @@
       11,
       12
     ],
-    "dominant_space_type": "water",
+    "dominant_space_type": "tree_cover",
     "dominant_bird_type": "waterfowl",
     "is_recommended": true,
     "functional_group_pct": {
@@ -556,7 +556,7 @@
       11,
       12
     ],
-    "dominant_space_type": "other_urban",
+    "dominant_space_type": "tree_cover",
     "dominant_bird_type": "songbird",
     "is_recommended": false,
     "functional_group_pct": {
@@ -588,7 +588,7 @@
       4,
       7
     ],
-    "dominant_space_type": "other_urban",
+    "dominant_space_type": "cropland",
     "dominant_bird_type": "songbird",
     "is_recommended": false,
     "functional_group_pct": {
@@ -620,7 +620,7 @@
       5,
       8
     ],
-    "dominant_space_type": "water",
+    "dominant_space_type": "cropland",
     "dominant_bird_type": "songbird",
     "is_recommended": false,
     "functional_group_pct": {
@@ -684,7 +684,7 @@
       11,
       12
     ],
-    "dominant_space_type": "campus",
+    "dominant_space_type": "tree_cover",
     "dominant_bird_type": "songbird",
     "is_recommended": false,
     "functional_group_pct": {
@@ -748,7 +748,7 @@
       8,
       9
     ],
-    "dominant_space_type": "campus",
+    "dominant_space_type": "built_up",
     "dominant_bird_type": "songbird",
     "is_recommended": false,
     "functional_group_pct": {
@@ -780,7 +780,7 @@
       10,
       11
     ],
-    "dominant_space_type": "forest",
+    "dominant_space_type": "tree_cover",
     "dominant_bird_type": "songbird",
     "is_recommended": false,
     "functional_group_pct": {
@@ -844,7 +844,7 @@
       6,
       11
     ],
-    "dominant_space_type": "water",
+    "dominant_space_type": "bare",
     "dominant_bird_type": "songbird",
     "is_recommended": false,
     "functional_group_pct": {
@@ -876,7 +876,7 @@
       7,
       8
     ],
-    "dominant_space_type": "forest",
+    "dominant_space_type": "tree_cover",
     "dominant_bird_type": "songbird",
     "is_recommended": false,
     "functional_group_pct": {
@@ -908,7 +908,7 @@
       10,
       12
     ],
-    "dominant_space_type": "other_urban",
+    "dominant_space_type": "cropland",
     "dominant_bird_type": "songbird",
     "is_recommended": false,
     "functional_group_pct": {
@@ -940,7 +940,7 @@
       9,
       12
     ],
-    "dominant_space_type": "forest",
+    "dominant_space_type": "tree_cover",
     "dominant_bird_type": "songbird",
     "is_recommended": false,
     "functional_group_pct": {
@@ -1004,7 +1004,7 @@
       4,
       11
     ],
-    "dominant_space_type": "water",
+    "dominant_space_type": "tree_cover",
     "dominant_bird_type": "songbird",
     "is_recommended": false,
     "functional_group_pct": {
@@ -1036,7 +1036,7 @@
       10,
       11
     ],
-    "dominant_space_type": "other_urban",
+    "dominant_space_type": "bare",
     "dominant_bird_type": "songbird",
     "is_recommended": false,
     "functional_group_pct": {
@@ -1068,7 +1068,7 @@
       5,
       10
     ],
-    "dominant_space_type": "water",
+    "dominant_space_type": "tree_cover",
     "dominant_bird_type": "songbird",
     "is_recommended": false,
     "functional_group_pct": {
@@ -1100,7 +1100,7 @@
       4,
       12
     ],
-    "dominant_space_type": "water",
+    "dominant_space_type": "tree_cover",
     "dominant_bird_type": "songbird",
     "is_recommended": false,
     "functional_group_pct": {
@@ -1132,7 +1132,7 @@
       3,
       9
     ],
-    "dominant_space_type": "other_urban",
+    "dominant_space_type": "tree_cover",
     "dominant_bird_type": "wading",
     "is_recommended": false,
     "functional_group_pct": {
@@ -1164,7 +1164,7 @@
       10,
       12
     ],
-    "dominant_space_type": "other_urban",
+    "dominant_space_type": "tree_cover",
     "dominant_bird_type": "songbird",
     "is_recommended": false,
     "functional_group_pct": {
@@ -1196,7 +1196,7 @@
       8,
       9
     ],
-    "dominant_space_type": "water",
+    "dominant_space_type": "built_up",
     "dominant_bird_type": "songbird",
     "is_recommended": false,
     "functional_group_pct": {
@@ -1228,7 +1228,7 @@
       10,
       12
     ],
-    "dominant_space_type": "other_urban",
+    "dominant_space_type": "built_up",
     "dominant_bird_type": "songbird",
     "is_recommended": false,
     "functional_group_pct": {
@@ -1292,7 +1292,7 @@
       4,
       5
     ],
-    "dominant_space_type": "unknown",
+    "dominant_space_type": "tree_cover",
     "dominant_bird_type": "songbird",
     "is_recommended": false,
     "functional_group_pct": {
@@ -1324,7 +1324,7 @@
       6,
       8
     ],
-    "dominant_space_type": "other_urban",
+    "dominant_space_type": "built_up",
     "dominant_bird_type": "songbird",
     "is_recommended": false,
     "functional_group_pct": {
@@ -1356,7 +1356,7 @@
       11,
       12
     ],
-    "dominant_space_type": "other_urban",
+    "dominant_space_type": "water",
     "dominant_bird_type": "songbird",
     "is_recommended": false,
     "functional_group_pct": {
@@ -1388,7 +1388,7 @@
       10,
       11
     ],
-    "dominant_space_type": "water",
+    "dominant_space_type": "built_up",
     "dominant_bird_type": "songbird",
     "is_recommended": false,
     "functional_group_pct": {
@@ -1420,7 +1420,7 @@
       4,
       11
     ],
-    "dominant_space_type": "forest",
+    "dominant_space_type": "tree_cover",
     "dominant_bird_type": "songbird",
     "is_recommended": false,
     "functional_group_pct": {
@@ -1452,7 +1452,7 @@
       8,
       10
     ],
-    "dominant_space_type": "water",
+    "dominant_space_type": "tree_cover",
     "dominant_bird_type": "songbird",
     "is_recommended": false,
     "functional_group_pct": {
@@ -1484,7 +1484,7 @@
       3,
       11
     ],
-    "dominant_space_type": "water",
+    "dominant_space_type": "bare",
     "dominant_bird_type": "songbird",
     "is_recommended": false,
     "functional_group_pct": {
@@ -1548,7 +1548,7 @@
       9,
       10
     ],
-    "dominant_space_type": "water",
+    "dominant_space_type": "cropland",
     "dominant_bird_type": "songbird",
     "is_recommended": false,
     "functional_group_pct": {
