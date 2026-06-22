@@ -14,6 +14,7 @@ const ZOOM_SCALE = 2
 const ZOOM_ANCHOR_X = 0.4
 const ZOOM_ANCHOR_Y = 0.48
 const BASE_VIEW_BOX = { x: 0, y: 0, width: VB_W, height: VB_H }
+const publicDataUrl = (fileName) => `${import.meta.env.BASE_URL}data/${fileName}`
 const VISIBLE_SPACE_TYPES = ['forest', 'wetland']
 const MONTHS = Array.from({ length: 12 }, (_, index) => index + 1)
 
@@ -276,11 +277,11 @@ export default function BirdMap({ state, actions, entered }) {
     let cancelled = false
 
     Promise.all([
-      fetch('/data/hangzhou_boundary.geojson').then((res) => {
+      fetch(publicDataUrl('hangzhou_boundary.geojson')).then((res) => {
         if (!res.ok) throw new Error(`Boundary fetch failed: ${res.status}`)
         return res.json()
       }),
-      fetch('/data/hangzhou_space_types.geojson').then((res) => {
+      fetch(publicDataUrl('hangzhou_space_types.geojson')).then((res) => {
         if (!res.ok) throw new Error(`Space types fetch failed: ${res.status}`)
         return res.json()
       }),
